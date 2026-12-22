@@ -38,6 +38,8 @@ mission "Far Worlds: Backward, From the End"
 		set "far: ending waking"
 		set "far: way open"
 		event "far: waking" 1
+		event "far: first bad harvest" 60
+		event "far: second harvest" 200
 		event "far: way home" 1
 		conversation "far worlds: waking"
 

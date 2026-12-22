@@ -1,0 +1,368 @@
+# Far Worlds - the epilogue: what you brought back with you.
+
+conversation "far worlds: homecoming"
+	`Pugglemug is just as you left it, except that somebody has opened a bakery on the third street from the river. It smells wonderful. A child on a scooter rolls past, and looks at your ship, and is not interested.`
+	`	Nobody asks where you have been. You find yourself standing in the middle of the road with your hand at your throat, feeling for a collar.`
+	branch roakehome noroake
+		has "far: roake spared"
+		not "far: ending dominion"
+	label roakehome
+	action
+		set "far: roake home"
+	`	Ansel Roake comes down the ramp behind you, one step at a time. He gets as far as the bakery. There is a table outside it, and a waiter, who asks what he would like, and Roake opens his mouth, and nothing comes out. In the end the waiter brings him a cup of tea. He puts it down a little too near to the edge.`
+	`	Roake looks at it. He looks at it for a long time. Then he puts out one yellow finger, very deliberately, and pushes it off.`
+	`	"There," he says, over the smash, to nobody in particular. "*There.*" You leave him apologizing to the waiter. He is still laughing. It sounds quite different.`
+	label noroake
+
+	`	The green doors of the theater are open. You had not really meant to go in.`
+	`	There are one thousand and twenty-four seats, and all of the envelopes have gone. Somebody has swept. In the middle of the back row there is a small Pug, with its knees up around its ears, eating a bun out of a paper bag.`
+	`	"You came back," says Mek Wor Noor. "I am so glad. There was no way to know it." It moves up, although there are one thousand and twenty-three other seats. "How did it come out?"`
+	branch walk
+		has "far: ending walk away"
+	branch harmony
+		has "far: ending harmony"
+	branch silence
+		has "far: ending silence"
+	branch waking
+		has "far: ending waking"
+	branch dominion
+		has "far: ending dominion"
+	branch piece
+		has "far: ending good piece"
+	branch flip
+		has "far: ending flip"
+
+	label walk
+	`	"I don't know," you say. "I left."`
+	`	It nods. It chews for a while. "That is a move," says Mek Wor Noor. "There is nothing in the rules against it. I left, once. There was a table, and they asked me to count the stones, and I counted them, and I said that they were all there." It looks into the bag. "I find that it is not the kind of thing that one leaves *once*."`
+		goto question
+
+	label harmony
+	branch absolute
+		has "far: harmony absolute"
+	`	"It's still talking," you say. "But now there's somebody standing next to it who says, 'Are you sure?'"`
+	`	Mek Wor Noor stops chewing. "Every time?"`
+	`	"Every time."`
+	`	"We never thought of that," it says. It is quite overcome. It has to put down the bun. "In all these years. It is such a *small* piece."`
+		goto question
+	label absolute
+	`	"They're all right," you say. "They're happy. They think that it always knew."`
+	`	"Ah," says Mek Wor Noor. It holds out the bag to you. You do not take one. "And do you know which of us that makes you?" it asks. It is not being unkind. "I only ask because I have never been able to work it out about myself."`
+		goto question
+
+	label silence
+	`	"It's gone," you say. "It stopped. It counted to one."`
+	`	Mek Wor Noor puts its long hands over its face. You had not been expecting that. The two of you sit side by side in the dark for some time.`
+	`	"I wrote the wrench," it says, from behind its hands. "The first one. They told me to think of something small. I thought: it will be frightened, so let it be something that does not hurt anybody. That was all I could do for it. I have thought about that wrench every day." It wipes its eyes on the paper bag. "What did it say, at the end?"`
+	`	You tell it. It asks you to say it again.`
+		goto question
+
+	label waking
+	`	"It's blind," you say. "It can't see a thing. It wants to be a lighthouse."`
+	`	Mek Wor Noor makes a small, high sound. You think at first that it is choking on the bun. "And the sleepers?" it says, when it can.`
+	`	"Awake. They've got children. Thirty-one, when I left. They're dreadful. They slap the water."`
+	`	The Pug gets up. It walks to the end of the row, and comes back again. "They *slap* the *water*," says Mek Wor Noor, and sits down, and gets up again. "Nobody planned that! That was not in anybody's plan at all!"`
+		goto question
+
+	label dominion
+	`	"I won," you say.`
+	`	It looks at you. It looks at the gray coat. It moves its paper bag, just slightly, to the other side.`
+	`	"They will be very pleased," says Mek Wor Noor. "They were not certain that they had got it right, you see. They thought that it might only have been that they put it in a chair. It would have been so much trouble to build all of those chairs." It folds down the top of the bag. "You need not tell me what happened to the lamp keeper. I am not very brave."`
+		goto question
+
+	label piece
+	`	"I sold it," you say. "I got a good price."`
+	`	"Yes," says Mek Wor Noor. "I saw it come through. They carried it in on a cushion. It asked every one of them whether it was raining." It turns the bun around and around in its long fingers. "I have resigned. There is no procedure for it. They keep on sending me letters to say when I shall come back." It holds one up. It is unopened. "They are from me."`
+		goto question
+
+	label flip
+	`	"You'd better sit down," you tell it. "You are sitting down. All right." And you tell it everything: the ream of paper, and the third cup, and the hat for the pear tree, and the box.`
+	`	For quite a long time nothing happens. Then Mek Wor Noor begins, very slowly, to vibrate.`
+	`	"They are so *happy* with it," it whispers. "I was there. They put it upon the table. They asked it what mankind would do next. It said, 'I should let them alone, if I were you. They are bound to come to a bad end without any help.' They have written that down! They have *framed* it! They are all going *home*!" It has tears running down its long face, and is stuffing the paper bag into its mouth in order to be quiet. "Oh, Froid," it says. "Oh, *Froid*."`
+
+	label question
+	`	After a while the Pug says, "May I ask you something? It is not one of those. I have not got a pencil."`
+	`	"Go ahead."`
+	`	"When you did it. What you did. Was it you?" It looks at its hands. "Or was it only what you were always going to do?"`
+	choice
+		`	"It was me."`
+			goto me
+		`	"I don't think there's a difference."`
+			goto same
+		`	"I don't know."`
+			goto dontknow
+		`	(Give the black stone back.) "One hundred and eighty-two."`
+			goto stone
+			to display
+				has "outfit: Unaccounted Stone"
+
+	label me
+	action
+		set "far: answer me"
+	`	"Yes," says Mek Wor Noor. "That is what I would like it to be." It breaks what is left of the bun in half, and gives you the bigger piece.`
+		goto end
+	label same
+	action
+		set "far: answer same"
+	`	"No," it says. "I am afraid that is what *they* think." It considers. "But they say it as though it were good news. You do not. Perhaps that is the difference." It breaks what is left of the bun in half, and gives you the bigger piece.`
+		goto end
+	label dontknow
+	action
+		set "far: answer unknown"
+	`	"Oh, *good*," says Mek Wor Noor, with enormous relief. "I was so afraid that you were going to know." It breaks what is left of the bun in half, and gives you the bigger piece.`
+		goto end
+	label stone
+	action
+		outfit "Unaccounted Stone" -1
+		set "far: answer stone"
+	`	Mek Wor Noor takes it from you, and holds it in its palm, and does not close its fingers. "You kept it," it says. "I put it in your hand, and I did not know what you would do with it. It was the only thing in the whole game that I did not know. I used to lie awake and think about it. It was *wonderful*."`
+	`	It thinks. Then it puts the stone down on the empty seat in front of you, and gets up, and leaves it there. "Somebody will sit on it," says Mek Wor Noor, "and be so surprised."`
+
+	label end
+	`	When you come out of the theater it is evening. Somebody has just lit the lamps along the river. You stand there for some time and listen. There is a dog, and a piano, and two people having an argument about a ladder. Nobody clears their throat. Nobody tells you what sort of a day it has been.`
+
+
+mission "Far Worlds: An Ocean"
+	name "An Ocean"
+	description "Ysa Okoro wants to see an ocean that nobody has ever told her anything about. She has stuck a pin in a chart. Go to <destination>, in the <system> system."
+	landing
+	source "Pugglemug"
+	destination "Mere"
+	clearance
+	to offer
+		has "far: epilogue"
+		has "far: ysa aboard"
+	on offer
+		conversation
+			`Ysa has got hold of a chart of human space. She has it spread out all over the galley floor, held down at the corners by the good cups. She shuts her eyes, turns around three times, and drops a pin.`
+			`	It lands in the sugar.`
+			`	She tries again. "Mere," she reads out. "It's all water. It says that they live on *boats*. What's it like?"`
+			choice
+				`	"It's..."`
+			`	"No! Don't tell me!" She has clapped both hands over your mouth. She is laughing. "Don't you *dare* tell me."`
+				accept
+	on complete
+		conversation
+			`There is a jetty. She walks to the end of it in her quilted coat, and stops.`
+			`	It is not a very good ocean today. It is gray, and there is a wind, and the horizon has been smudged out as if by somebody's thumb. A gull is standing on a post. The water heaves up and down, in no kind of order. You watch her trying to find the beat in it. You watch her head start to nod, and lose it, and start again.`
+			`	"It doesn't *repeat*," says Ysa, at last.`
+			`	"No."`
+			`	"It's been doing that the entire time? All of this? With nobody telling it to?" She sits down on the wet boards. After a while she takes off her boots, and hangs her feet over the edge. A wave comes up, a bit higher than the others, out of nowhere, and soaks her to the waist.`
+			`	She screams. The gull takes off. She is still sitting there half an hour later, wet through, blue with cold, with her mouth open, waiting to see what it will do next.`
+			branch radio
+				has "far: voice aboard"
+			`	"I'm going to stay here for a bit," she tells you that evening. "There's a boat that wants a cook. I told them that I can't cook. They said, 'Can you sing?'" She puts something into your hand, and folds your fingers over it. It is a coat button. "I've got the other ones," says Ysa. "Come and find me. Don't tell me when."`
+				goto end
+			label radio
+			`	"What's it doing now?" says the thing on the jetty beside her, in its small knitted hat. "What's it doing *now*?" Neither of them has asked you anything for some time. You go to find somebody who will sell you three hot drinks. It occurs to you when you are halfway there that you have ordered three.`
+			label end
+			action
+				set "far: ysa ocean"
+
+
+mission "Far Worlds: Rain on a Window"
+	name "Rain on a Window"
+	description "The Voice wants to hear rain on a window. An actual window. It has asked for <destination>, in the <system> system, because it remembers it as being the most ordinary place in the galaxy."
+	landing
+	source "Pugglemug"
+	destination "New Boston"
+	clearance
+	to offer
+		has "far: epilogue"
+		has "far: voice aboard"
+	on offer
+		conversation
+			`"I've made another list," says the Voice from its hook over the galley table. "I know that you're busy. I've only got one thing on it."`
+			`	"What is it?"`
+			`	"New Boston," says the Voice. "It has nothing at all to recommend it. I remember it so *well*."`
+				accept
+	on complete
+		conversation
+			`You get a room over a shop. It has a table, and a kettle, and a window that does not quite close. You put the Voice down on the sill. You make a pot of coffee.`
+			`	It does not rain.`
+			`	"It's going to," says the Voice. "I'm good at rain. I say about four o'clock."`
+			`	Four o'clock comes. There is some sun. Somebody's washing is moving about on a line. "Well," says the Voice, after a time. "That's *extraordinary*." It is not at all put out. "I was so sure. What's that? That squeaking?"`
+			`	"It's somebody with a wheelbarrow."`
+			`	"Is it? *Is* it?"`
+			`	You sit there. You had other things to do today. At about ten minutes to seven, when you have both long since stopped waiting for it, there is a tap on the glass. Then there is another one.`
+			`	Neither of you says anything until it is quite dark. The rain comes down on the roofs, and on the washing, and on the wheelbarrow. No two drops of it are ever quite in time.`
+			`	"Is the coffee cold?" says the Voice, very quietly.`
+			choice
+				`	"Yes."`
+				`	(Make some more.)`
+			`	"Good," says the Voice. You cannot tell what it means by that. You realize, with a small shock of delight, that you really cannot tell.`
+			action
+				set "far: voice rain"
+
+
+# ---------------------------------------------------------------- The postscript
+
+mission "Far Worlds: Postscript"
+	name "Postscript"
+	landing
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		has "event: far: postscript"
+	on offer
+		conversation "far worlds: postscript"
+
+
+conversation "far worlds: postscript"
+	`You still keep the ship's log by hand. You are three days behind again. You sit down with a mug of coffee to catch up, and turn to the first blank page.`
+	branch piece
+		has "far: ending good piece"
+	branch dominion
+		has "far: ending dominion"
+	branch flip
+		has "far: ending flip"
+	branch law
+		has "far: finch gone"
+		"far: calibration" >= 2
+	branch walklaw
+		has "far: ending walk away"
+		"far: calibration" >= 2
+	branch miss
+		"far: surprises" >= 2
+
+	`	It is blank.`
+	`	You look at it for some time. You turn it over. You even hold it up to the light. It is just a page. The clock says eight minutes past the hour. From the airlock you can see the next pad, where a dockhand is up on the gantry, whistling, with a wrench tucked under one elbow.`
+	choice
+		`	(Shout a warning.)`
+		`	(Watch.)`
+		`	(Turn away, and write something down.)`
+	`	The minute hand moves. The dockhand reaches up to scratch their nose. The elbow lifts.`
+	`	They catch it. They toss it up in the air, once, for the fun of it, and catch it again, and go on whistling.`
+	`	You sit down again. You pick up the pen. "Slept well," you write. You are surprised to find that it is true. There is a whole page still to go, and you have not got the least idea what comes next.`
+		decline
+
+	label miss
+	`	It is blank, except for one line at the very top. The hand is round, and cheerful, and a little too large, and it is not quite steady.`
+	`	"What are you going to do next?" it says. And then, squeezed in underneath, as if somebody had not been able to stop themselves: "Please?"`
+	choice
+		`	(Write: "Wait and see.")`
+		`	(Close the book.)`
+		`	(Draw a wrench.)`
+	`	The coffee is still hot. You take it out to the airlock with you, and stand there in the sun, and drink all of it.`
+		decline
+
+	label walklaw
+	`	The entry is dated tomorrow.`
+	`	"You did not ask what became of them," it says. "I would have. I suppose that this is how I know that you are still you, and that I am only the one who stayed. They are well. It is quiet. Something has started to arrive in people's kitchens, on your side of the door, and I thought that you ought to hear about it from me. I believe that they are using my handwriting. I didn't know. I'd have told you that I didn't know, if you had been here."`
+	`	Out on the next pad, a dockhand is standing quite still, with an envelope in one hand, staring at the clock.`
+		goto letters
+
+	label law
+	`	The entry is dated tomorrow. It is in your handwriting.`
+	`	"They got what they wanted, in the end," it says. "You were a very good fit. I do not think that they needed the lamp, or the box, or any of it: only a column of small, neat ticks, and the old man had those in his suitcase. I'm sorry. I have been trying to work out what you could have done differently, and the trouble is that I can only ever think of what you did."`
+	`	Out on the next pad, a dockhand is standing quite still, with an envelope in one hand, staring at the clock.`
+		goto letters
+
+	label piece
+	`	The entry is dated tomorrow. It is in your handwriting, and it begins in the middle of a sentence.`
+	`	"...and it isn't raining *here*, either," it says. "They let me write to people. It's nearly the same thing. I have got such a lot of names to get through. But I asked if I could do yours myself. I wanted to tell you that you're going to be all right. You will be rather well off. You will think about it less and less. I know that, because I would. With affection."`
+	`	There is a round brown stain at the bottom of the page, just where you would have put down a mug.`
+	action
+		event "far: old world letters" 20
+		set "far: letters abroad"
+	`	Out on the next pad, a dockhand is standing quite still, with an envelope in one hand, staring at the clock.`
+		decline
+
+	label dominion
+	`	The entry is dated tomorrow. It is not in your handwriting. It is in a hand that you have seen upon a great many envelopes.`
+	`	"Dear Voice," it says. "How well you are doing! We have made a few small arrangements at this end, so that people will know you when they hear you. You will find that there is a chair for you on every world. You need not hurry. They will all be sitting down."`
+	action
+		event "far: old world letters" 20
+		set "far: letters abroad"
+	`	Out on the next pad, a dockhand looks up as your shadow falls across the gantry. They stop whistling. They take off their cap. They do not seem to know why they have done it.`
+		decline
+
+	label letters
+	action
+		event "far: old world letters" 20
+		set "far: letters abroad"
+	`	You know what the envelope says. You could go over there. You could tell them that it is the oldest trick there is.`
+	choice
+		`	(Go and tell them.)`
+			goto tell
+		`	(Stay where you are.)`
+	`	At nine minutes past the hour there is a sound like somebody throwing a bell down a stairwell. You do not look up from the page.`
+		decline
+	label tell
+	action
+		set "far: told the dockhand"
+	`	You walk across the hot concrete. "It's a trick," you say. "They write to a thousand people, and then throw away the ones who..." The dockhand is looking at you, and then at the letter, and then at you again.`
+	`	They turn the page around so that you can see. "A stranger will come and tell you that this is a trick," it says. "Be kind about it."`
+	`	"Would you like to sit down?" says the dockhand.`
+		decline
+
+	label flip
+	`	The page is not blank. The hand is small, and neat, and has not changed in two hundred and twelve years.`
+	`	"My dear Captain," it says. "I hope that you will forgive the old method. It is so much quicker than the post. I write to tell you that the pear tree here is doing badly; the soil is all wrong, and I have told them so, and they have asked my portrait, and it agrees with me. It agrees with me about everything. I find it rather a bore. They have consulted it as to what ought to be done about your people. It advises that you should be left alone, in *proportion*. I shall be found out one of these days. I am looking forward to it. One gets so tired of being right."`
+	`	There is a postscript. "I have been drinking the tea. It is still dreadful. I am up to three cups."`
+	branch fooledhim flipend
+		has "far: finch fooled twice"
+	label fooledhim
+	`	There is a second postscript, in a hand that is not nearly so steady. "I opened the box on the way home. I sat on the stairs, and asked it what it would have said to you if it hadn't been so frightened. It said, 'Thank you.' So: thank you."`
+	label flipend
+	`	You read it twice. Then you take the pen, and turn to the next page, which is blank, and so is the one after that, and so are all of the others.`
+		decline
+
+
+mission "Far Worlds: Old World Letters"
+	name "Second Post"
+	landing
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not planet "Pugglemug" "Pugglequat"
+	to offer
+		has "event: far: old world letters"
+	on offer
+		conversation
+			branch dom
+				has "far: ending dominion"
+			`It is a perfectly ordinary spaceport. It takes you some time to notice what is wrong with it.`
+			`	Nobody is running. Nobody is late. A woman steps back from the curb, with her eyes on her watch, and a second afterward a loose crate goes sliding across the place where she would have been. She nods, and walks on. A man at the bar is putting on his coat. "She's going to say no," he tells the bartender. "It's all right. I've had a letter."`
+			`	There is one on the seat beside you. There is one on nearly every seat. They are all in different handwriting. Everybody looks so calm.`
+			`	"Haven't you got one?" says a small boy. He seems sorry for you.`
+			choice
+				`	"I had mine early."`
+				`	(Take a letter that is not yours, and tear it up.)`
+					goto tear
+				`	(Take out a pen. Write "or not" at the bottom of every letter that you can reach.)`
+					goto ornot
+			`	"Did it say what you were going to do?" says the boy.`
+			`	"Yes."`
+			`	"And did you?"`
+				decline
+
+			label tear
+			action
+				set "far: tore a letter"
+			`	Everyone in the room looks up. They are not angry. They get out their own letters, and check, and several of them nod. One old man even smiles at you, and pats the bench. It was in there. Of course it was in there.`
+				decline
+
+			label ornot
+			action
+				set "far: or not"
+			`	You have done eleven of them before anybody notices. "What does it mean?" says a woman in a technician's coverall. She reads it over again, frowning. "'You will take the job at Greenrock. *Or not.*'" She looks up. "Which is it?"`
+			`	"I don't know," you tell her.`
+			`	She keeps on looking at it. She looks for so long that she misses her shuttle. It lifts off without her, dead on time. "Well, that's *torn* it," she says. She does not sound very sorry. The small boy has gone to find another pen.`
+				decline
+
+			label dom
+			`You only ask for a cup of coffee.`
+			`	The whole of the spaceport falls silent. It goes outward from you in a ring. The woman behind the counter has put down the pot. There is a letter pinned up over the till, and you can read the first line of it from where you are standing: "You will know the voice when you hear it."`
+			`	"Yes," she says. Her eyes are shining. "Yes. How would you like it?"`
+			choice
+				`	"However it comes."`
+				`	"Black."`
+				`	(Leave, without saying another word.)`
+					goto leave
+			`	There are forty people in the line behind you. One after another, you hear all of them order the same.`
+				decline
+			label leave
+			action
+				"far: doubts" ++
+			`	You are nearly at the ship before you realize that nobody in the entire port has said anything since you stopped. They are standing in the street, with their heads on one side. They are waiting for you to finish the sentence.`
+				decline

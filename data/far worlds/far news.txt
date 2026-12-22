@@ -1,0 +1,317 @@
+# Far Worlds - what people are saying.
+
+phrase "far port people"
+	word
+		"Dockhand"
+		"Lamplighter"
+		"Wool merchant"
+		"Freight pilot"
+		"Tea seller"
+		"Off-duty ferry captain"
+		"Woman with a goat"
+
+phrase "far concordance people"
+	word
+		"Pilgrim"
+		"Proctor"
+		"Bell tuner"
+		"Schoolteacher"
+		"Tram conductor"
+		"Off-duty nurse"
+
+phrase "far exchange people"
+	word
+		"Junior broker"
+		"Senior broker"
+		"Ticket clerk"
+		"Lip reader"
+		"Man who used to be rich"
+
+phrase "far unread people"
+	word
+		"Card player"
+		"Deserter"
+		"Woman with a flare gun"
+		"Boy with painted dice"
+		"Unpredictable person"
+
+news "far verge early"
+	location
+		attributes "far verge"
+	to show
+		not "far: done"
+	name
+		phrase
+			"far port people"
+	message
+		word
+			`"I don't say what's going to happen. I only say what I saw. What I saw was you, coming in from the wrong direction."`
+			`"There used to be ships that came in from outward. My gran saw one. She said that it looked lost."`
+			`"The Voice said that it would be a mild winter. I expect that it will be. It would be rude not to."`
+			`"Don't you ever tell an Unread that you had a feeling they'd turn up. I did that once. I've still got the limp."`
+			`"Would you say that again? No, it's nothing. For a moment you put me in mind of somebody."`
+
+news "far verge famine"
+	location
+		attributes "far verge"
+	to show
+		has "far: famine"
+		not "far: done"
+	name
+		phrase
+			"far port people"
+	message
+		word
+			`"They say that some captain bought one sack of grain on Contango, and looked at the sky. One sack! I'd like to meet that captain. I'd like to show them my kitchen."`
+			`"On Shaft Row they're down to rolling sixes."`
+			`"I don't blame anybody. It was only a rumor. You can't hang a rumor."`
+
+news "far verge bread"
+	location
+		attributes "far verge"
+	to show
+		has "far: fed lantern"
+	name
+		phrase
+			"far port people"
+	message
+		word
+			`"They *gave* it away. All of it. My cousin was on the wharf. She says that you could hear the brokers crying."`
+			`"There's onions on Lantern. *Onions*."`
+			`"There's a baby on Shaft Row that they've named after some captain. They've spelled it wrong."`
+
+news "far concordance early"
+	location
+		attributes "concordance"
+	to show
+		not "far: done"
+		not "far: unveiled"
+	name
+		phrase
+			"far concordance people"
+	message
+		word
+			`"<far greeting> It's customary to say '<far reply>'. Never mind. You aren't from here."`
+			`"The Reading said that I would talk to a stranger today. I do hope that it's you. I've been to the port three times."`
+			`"I was going to be a painter. Then there was a Reading about a new tram line. It's a very good tram."`
+			`"I had a dream last night that somebody asked me what I wanted. I woke up screaming."`
+			`"My son has been humming something that isn't a Reading. We've had the doctor in."`
+
+news "far concordance unveiled"
+	location
+		attributes "concordance"
+	to show
+		has "far: unveiled"
+		not "far: done"
+	name
+		phrase
+			"far concordance people"
+	message
+		word
+			`"It *spoke*. At the Quiet House. It walked in, wearing boots."`
+			`"They say that the Voice has got a body now. They say that it takes its tea without sugar."`
+			`"Everyone is being so careful about what they say to strangers. I said good morning to a delivery man, and he burst into tears."`
+
+news "far concordance no cantor"
+	location
+		attributes "concordance"
+	to show
+		or
+			has "far: dahl exposed"
+			has "far: dahl broadcast"
+		not "far: done"
+	name
+		phrase
+			"far concordance people"
+	message
+		word
+			`"Eleven *years*. I called off my wedding because of a Reading. I'd like a word with that old fraud. I would like to know what was wrong with Peter."`
+			`"'This is Naveen,' he says. 'I don't know,' he says. My husband has painted it over the front door."`
+			`"I went out without an umbrella this morning. Nobody had said anything about it either way. I stood on the step for an hour. And then I just *went*."`
+
+news "far exchange early"
+	location
+		attributes "far exchange"
+	to show
+		not "far: done"
+	name
+		phrase
+			"far exchange people"
+	message
+		word
+			`"Buy lemons. I can't tell you why. I don't know why. Somebody over there bought lemons."`
+			`"My ticket said four hundred when I got here this morning. I had an egg for breakfast, and now it's three-ninety."`
+			`"You looked at that board for quite a long time. What have you heard?"`
+			`"I once sold a man his own umbrella. He knew. He just thought that I must know something."`
+			`"There are eleven kinds of silence on the floor. That one was a bid. You've just bought some copper."`
+
+news "far unread early"
+	location
+		attributes "unread space"
+	to show
+		not "far: done"
+	name
+		phrase
+			"far unread people"
+	message
+		word
+			`"I rolled a five, so I have got to be nice to you. Come back in ten minutes."`
+			`"I've been married twice. Both times it was double sixes."`
+			`"Everybody thinks that being free is about doing what you like. It isn't. It's about doing what *nobody* would like."`
+			`"Which street is this? No, don't tell me, it's Tuesday."`
+			`"My mum was foreseen. I don't talk about it."`
+
+news "far war"
+	location
+		attributes "far verge" "concordance" "far exchange" "unread space"
+	to show
+		has "far: war"
+		not "far: done"
+	name
+		phrase
+			"far port people"
+	message
+		word
+			`"Is it a war? Nobody announced it. How are you supposed to *tell*?"`
+			`"My brother's on one side and my sister's on the other. They've agreed to write."`
+			`"It said that it doesn't know. I keep on thinking about that. All this time, I thought that I was the only one."`
+			`"I saw a Precentor and a Long Odds go past in formation. I told the wife. She said that I ought to lie down."`
+
+news "far vesper saved"
+	location
+		attributes "far worlds"
+	to show
+		has "far: vesper saved"
+	name
+		phrase
+			"far port people"
+	message
+		word
+			`"They've got a committee on Vesper. It's been going on for nine days. They've agreed on the biscuits."`
+			`"It's just a blue bedsheet. That's all. I don't know why it makes me want to cry."`
+			`"I heard that they asked the ward sister to be queen, and she said that she had a bus to meet."`
+
+news "far vesper burned"
+	location
+		attributes "far worlds"
+	to show
+		has "far: vesper burned"
+	name
+		phrase
+			"far port people"
+	message
+		word
+			`"There was a man on Vesper who mended kites. I keep on thinking about him. I never even bought one."`
+			`"You could see it from here, if you knew where to look. I wish that I hadn't known where to look."`
+			`"They all tell you whose fault it was. They're all quite right."`
+
+news "far quiet after"
+	location
+		attributes "far worlds"
+	to show
+		or
+			has "far: ending silence"
+			has "far: ending waking"
+			has "far: ending flip"
+	name
+		phrase
+			"far port people"
+	message
+		word
+			`"I made a mistake yesterday. A real one! I'll show it to you. I've kept it."`
+			`"I don't know what I'm having for supper. Isn't that *awful*?"`
+			`"There's a fortune teller set up by the pumps. She's always wrong. There's a line all the way down the street."`
+			`"I miss it at about six o'clock. I put the kettle on, and I stand there."`
+			`"My little boy asked me what's going to happen when we die. I said that I didn't know. He said, 'Oh, good, I thought it was just me.'"`
+
+news "far harmony reformed after"
+	location
+		attributes "far worlds"
+	to show
+		has "far: harmony reformed"
+	name
+		phrase
+			"far concordance people"
+	message
+		word
+			`"'Seven in ten,' it says. So I took a coat, and it didn't rain, and I was *livid*, and then I thought, well, that's the three."`
+			`"I've put my name in to be the one who says 'Are you sure?' I have been practicing on my husband."`
+			`"It got something wrong on Thursday. It said sorry. It sounded so *pleased*."`
+
+news "far harmony absolute after"
+	location
+		attributes "far worlds"
+	to show
+		has "far: harmony absolute"
+	name
+		phrase
+			"far concordance people"
+	message
+		word
+			`"It was only a test. I always knew that it was. I told everybody so. I'm nearly sure that I did."`
+			`"<far greeting> Lovely morning. It said that it would be."`
+			`"There's a lamp keeper out at the edge who tells people that it takes a wrong breath now and then. We've reported her. It's for her own good."`
+
+news "far dominion after"
+	location
+		attributes "far worlds"
+		not attributes "unread space"
+	to show
+		has "far: ending dominion"
+	name
+		phrase
+			"far concordance people"
+	message
+		word
+			`"Is there anything that you'd like me to say?"`
+			`"I am very happy. Did I do that right?"`
+			`"My daughter drew your picture at school. They've sent it back twice."`
+			`"Everything's just as you left it. Nobody's touched anything. Nobody's touched *anything*."`
+
+news "far good piece after"
+	location
+		attributes "far worlds"
+	to show
+		has "far: ending good piece"
+	name
+		phrase
+			"far port people"
+	message
+		word
+			`"It's having a rest. It works so hard. It'll be back on Sunday."`
+			`"You can get it on a cylinder now, five credits a go. I like the one with the dog."`
+			`"The Exchange says that it's going to float shares in the Voice. I said, but it's *gone*. They said, that's why they're so cheap."`
+
+news "far walk away after"
+	location
+		attributes "far worlds"
+	to show
+		has "far: ending walk away"
+	name
+		phrase
+			"far port people"
+	message
+		word
+			`"Weren't you the one who was going to fix it?"`
+			`"There's a woman with a lamp who goes from port to port. She stands on a box, and tells people that she doesn't know. I've heard her three times."`
+			`"It's a bit less sure of itself, of an evening. We all are."`
+
+news "far letters abroad"
+	location
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		attributes "spaceport" "urban" "rich" "tourism" "core" "south" "north" "near earth" "dirt belt" "paradise" "rim" "farming" "mining" "factory" "textiles" "fishing"
+	to show
+		has "event: far: old world letters"
+		random < 40
+	name
+		word
+			"Commuter"
+			"Postal worker"
+			"Dockhand"
+			"Student"
+	message
+		word
+			`"I had a letter this morning. It was in my own handwriting. It says that I'll take the later shuttle. So I suppose I had better."`
+			`"We've never handled so much mail. None of it has got a stamp on. It's all in the right boxes."`
+			`"It said that he'd ask me, and he did, and I said yes. It said that I would. It was lovely. I just wish that I'd been *surprised*."`
+			`"Do you smell chalk?"`

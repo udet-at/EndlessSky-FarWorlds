@@ -234,6 +234,8 @@ mission "Far Worlds: Ten Questions"
 		set "far: way open"
 		set "far: finch gone"
 		event "far: the board flips" 1
+		event "far: first bad harvest" 60
+		event "far: second harvest" 200
 		event "far: way home" 1
 		conversation "far worlds: ten questions"
 

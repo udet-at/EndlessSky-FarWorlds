@@ -19,6 +19,12 @@ start "far worlds"
 	set "license: Pilot's"
 	set "main plot completed"
 	"combat rating" = 3000
+	conversation
+		`The war has been over for long enough that people have started to be nostalgic about it. You were in it from the beginning. You were there when the Pug came, and when they left again, all in one night, as if somebody had called them in for supper. Nobody ever did find out what they had wanted.`
+		`	You sold most of the fleet. You kept one ship, the first one that you had ever bought with your own money and not regretted, and had her refitted at Luna until there was hardly a bolt of the original left. The yard foreman asked you whether it was still the same ship. You have thought about that more than you expected to.`
+		`	She is called the`
+		name
+		`	This morning you took possession of her. There is a mug in the galley that you do not remember buying. There is a brand-new logbook on the console, with a cracked spine.`
 
 mission "Far Worlds: After the War"
 	invisible

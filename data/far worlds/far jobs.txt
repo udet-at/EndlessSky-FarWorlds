@@ -1,0 +1,214 @@
+# Far Worlds - work.
+
+mission "Far Jobs: Grain for Lantern"
+	name "Grain for Lantern"
+	job
+	repeat
+	description "The granary on <destination> is asking for <cargo>. They can pay <payment>, most of which seems to be in coins."
+	cargo "grain" 10 3 .08
+	source
+		planet "Tillage" "Contango" "Cairn"
+	destination "Lantern"
+	to offer
+		random < 70
+	on visit
+		dialog `You have landed on <planet>, but some of the grain is still aboard an escort that has not arrived yet. The people who have been waiting for it are too polite to say anything.`
+	on complete
+		payment 4000 160
+		"reputation: Far Verge" += 1
+		dialog `They unload the <commodity> by hand, in a chain, from your ramp to the granary door. It goes a good deal faster than you had expected. Nobody lets go of a sack until the next person has hold of it. You are paid <payment>.`
+
+mission "Far Jobs: Lamp Oil"
+	name "Oil for the lamps"
+	job
+	repeat
+	description "Nine beacons mark the edge of the Far Worlds, and every one of them needs feeding. Take <cargo> to <destination> by <date>. Payment is <payment>."
+	cargo "lamp oil" 5 2 .15
+	deadline
+	source
+		attributes "far worlds"
+		not attributes "far inner"
+		not planet "Selvage Light" "The Parlor" "The Quiet House" "Deep Quiet" "Cradle"
+	destination "Selvage Light"
+	to offer
+		random < 45
+	on complete
+		payment
+		payment 3000
+		"reputation: Far Verge" += 1
+		dialog `The lamplighters take delivery of the <commodity>, and pay you <payment>. One of them insists on holding a match to a teaspoonful of it first. "It isn't that I don't trust you," she says. "I just like to look at it."`
+
+mission "Far Jobs: Pilgrims"
+	name "Pilgrims for <planet>"
+	job
+	repeat
+	description "<bunks> pilgrims are traveling to <destination>. Each one has a question. Payment is <payment>."
+	passengers 3 10
+	source
+		attributes "far verge" "far exchange" "concordance"
+		not planet "Canticle" "The Quiet House" "Tenor Yards"
+	destination "Canticle"
+	to offer
+		random < 70
+		not "far: ending silence"
+		not "far: ending waking"
+		not "far: ending flip"
+		not "far: ending good piece"
+	on complete
+		payment
+		payment 2500 100
+		"reputation: Concordance" += 1
+		dialog phrase "far pilgrims arrive"
+
+phrase "far pilgrims arrive"
+	word
+		`The pilgrims file down the ramp, holding their slips of paper. One of them stops to thank you. She has decided to ask whether she ought to have come. You are paid <payment>.`
+		`One of the pilgrims stays in his seat after all of the others have gone. "I've forgotten what it was," he says, stricken. "I had it for eleven years." He sits there for a while. "Do you know, it can't have been important?" he says, and goes off to look for some lunch. You are paid <payment>.`
+		`The youngest of the pilgrims is about six. She shows you her slip of paper. It says "WHY." "I'm going to ask it to go first," she explains. You are paid <payment>.`
+		`They sang all the way here. You had meant to ask them to stop. At some point you found that you were doing the low part. You are paid <payment>.`
+
+mission "Far Jobs: Pilgrims Home"
+	name "Pilgrims going home"
+	job
+	repeat
+	description "<bunks> pilgrims on Canticle have had their answers, or have not, and would like to go home to <destination>. Payment is <payment>."
+	passengers 2 8
+	source "Canticle"
+	destination
+		attributes "far verge" "far exchange" "concordance"
+		not planet "The Quiet House" "Tenor Yards" "Canticle"
+	to offer
+		random < 65
+	on complete
+		payment
+		payment 2500 100
+		dialog `Your passengers go their separate ways. One of them presses a folded slip of paper into your hand. It is somebody else's question. "I found it on the ground," he says. "I couldn't just leave it there." You are paid <payment>.`
+
+mission "Far Jobs: Medicine"
+	name "Medicine for Vesper"
+	job
+	repeat
+	description "The hospitals on <destination> need <cargo> by <date>. Payment is <payment>."
+	cargo "Medical" 8 2 .12
+	deadline 1
+	source
+		planet "Canticle" "Tillage" "The Exchange" "Contango" "Cairn"
+	destination "Vesper"
+	to offer
+		random < 60
+	on complete
+		payment
+		payment 5000 60
+		"reputation: Concordance" += 1
+		dialog `A nurse signs for the <commodity>, and gives you <payment> and a boiled sweet. She gives one to everybody. "It's for being brave," she says.`
+
+mission "Far Jobs: Green Ticket"
+	name "Early news for <planet>"
+	job
+	repeat
+	description "Carry a sealed envelope to <destination> by <date>. It is worth <payment> if it gets there first, and nothing at all if it does not."
+	deadline
+	source
+		attributes "far worlds"
+		not attributes "far inner" "far market" "ithri space"
+		not planet "The Parlor" "The Quiet House" "Sixpence"
+	destination "The Exchange"
+	to offer
+		random < 40
+	on complete
+		payment 15000 250
+		"reputation: Far Exchange" += 1
+		dialog `The broker tears open the envelope, reads it, and goes slightly gray. Then he smiles, and lays two fingers against his lapel. On the far side of the cylinder, three kilometers over his head, somebody starts to sell. "Thank you," he says. "You've no idea what you have just done." He gives you <payment>.`
+
+mission "Far Jobs: A Bit of Noise"
+	name "Noiseboxes for <planet>"
+	job
+	repeat
+	description "The Unread would like you to deliver <cargo> to some friends of theirs on <destination>. Payment is <payment>. The Concordance will fine you if you are caught."
+	cargo "noiseboxes" 2 2 .2
+	illegal 20000 `The patrol confiscates the noiseboxes, and fines you <fine>. The officer holds one of them up to her ear for rather longer than she needs to.`
+	stealth
+	source
+		planet "Whim" "Sixpence"
+	destination
+		planet "Cairn" "Lantern" "Tillage" "Vesper" "Canticle"
+	to offer
+		random < 65
+		not "far: ending silence"
+		not "far: ending waking"
+		not "far: ending flip"
+	on complete
+		payment 26000 500
+		"reputation: Unread" += 1
+		dialog `There is nobody there to meet you, only a wheelbarrow with a note: "Gone to lunch. Or not." The money is under the note: <payment>. As you walk away there is a click behind you, and a sound like rain.`
+
+mission "Far Jobs: Loaded Dice"
+	name "Raiders near <system>"
+	job
+	repeat
+	description "Raiders of the Unread, led by the <npc>, have been rolling against merchant ships near the <system> system. The Exchange will pay <payment> to anybody who improves the odds. Return to <destination> to collect."
+	source
+		planet "The Exchange" "Contango" "Canticle" "Lantern"
+	to offer
+		random < 45
+		"combat rating" > 60
+		not "far: coin owned"
+	npc kill
+		government "Unread Zealot"
+		personality heroic staying plunders marked
+		system
+			distance 1 3
+			government "Concordance" "Far Verge" "Far Exchange"
+		fleet "Far Zealot Pack"
+	on visit
+		dialog phrase "far bounty still flying"
+	on complete
+		payment 190000
+		"reputation: Far Exchange" += 1
+		dialog `The clerk crosses a line out of a ledger. "Four to one against, they were giving, on you coming back," he says. He counts out <payment>. He looks a little sad about it. You have the feeling that he has just lost some money.`
+
+mission "Far Jobs: The Hand"
+	name "The Precentor's Hand"
+	job
+	repeat
+	description "A patrol of the Precentor's Hand, led by the <npc>, is stopping ships near the <system> system, and taking away anybody who says 'I don't know.' The people of <planet> have put together <payment> for somebody to make them stop."
+	source
+		planet "Cairn" "Vesper" "Selvage Light" "Whim" "Lantern"
+	to offer
+		random < 50
+		"combat rating" > 60
+		has "far: war"
+		not "far: ending dominion"
+	npc kill
+		government "Concordance Loyalist"
+		personality heroic staying marked
+		system
+			distance 1 3
+			government "Concordance" "Far Verge" "Vesper Compact"
+		fleet "Far Loyalist Hunters"
+	on visit
+		dialog phrase "far bounty still flying"
+	on complete
+		payment 210000
+		"reputation: Far Verge" += 1
+		dialog `They pay you <payment>, in eleven different kinds of envelope. An old woman asks you whether they will be back. You open your mouth. "Never mind," she says, and pats your arm. "I was only making conversation."`
+
+mission "Far Jobs: Cold Water"
+	name "Cold water for <planet>"
+	job
+	repeat
+	description "The Ithri children on <destination> have never tasted the water from home. Take them <cargo>. Payment is <payment>."
+	cargo "black water" 15 2 .1
+	source "Deep Quiet"
+	destination "Cradle"
+	to offer
+		has "far: ending waking"
+	on complete
+		payment 30000
+		"reputation: Ithri" += 1
+		dialog `You open the valves. For a moment nothing happens. Then thirty-one very small voices, all together, say something that needs no translation whatever. It means "EUGH." You are paid <payment>, by an adult who is trying not to laugh.`
+
+phrase "far bounty still flying"
+	word
+		`They are glad to see you, but the ships that you were sent to deal with are still out there.`
+		`"Is it done?" they ask you. You have to tell them that it is not.`

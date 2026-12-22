@@ -165,6 +165,8 @@ mission "Far Worlds: The One Who Tells It"
 	on complete
 		set "far: choir empty"
 		event "far: silence" 1
+		event "far: first bad harvest" 60
+		event "far: second harvest" 200
 		conversation "far worlds: silence"
 
 

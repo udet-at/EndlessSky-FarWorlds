@@ -220,12 +220,20 @@ planet "Tenor Yards"
 	description "	Beside the main lock there is a steel plate with thirty-eight names on it. There is room at the bottom for more."
 		to display
 			has "far: yards bombed"
+			not "far: yards emptied"
+	description "	Beside the main lock there is a brass plate that says THIRTY-NINE GOT OUT. Underneath, somebody has bolted on the handle of a hammer."
+		to display
+			has "far: yards emptied"
 	spaceport "The mess hall seats two thousand and is never quiet. Riveters, tuners and pipe fitters sit according to the note that their trade is supposed to hum. The tuners will explain, at length, that a hull is only a bell that has been talked out of ringing."
 		to display
 			not "far: yards bombed"
 	spaceport "The mess hall seats two thousand. At the tables nearest the door the places are laid and nobody sits down. Your boots sound very loud."
 		to display
 			has "far: yards bombed"
+			not "far: yards emptied"
+	spaceport "The mess hall seats two thousand and there is a draft in it now. Thirty-eight apprentices have the table nearest the door. It is the loudest table in the room. Nobody tells them to keep it down."
+		to display
+			has "far: yards emptied"
 	shipyard "Far Concordance Ships"
 	outfitter "Far Concordance Outfits"
 	bribe 0

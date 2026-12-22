@@ -1,0 +1,471 @@
+# Far Worlds - side stories: small scenes that depend on what you have done, and on who the Voice became.
+# None of these is needed for the main story. A condition that belongs only to a scene here is marked where it is set.
+
+mission "Far Worlds: The Gate at Tillage"
+	landing
+	source "Tillage"
+	to offer
+		has "far: met ysa"
+		not "far: done"
+		random < 60
+	on offer
+		conversation
+			`There is a farmer standing at a gate at the edge of the landing field, with one hand on the latch. You pass by him on your way in to town. When you come back three hours later he has not moved.`
+			choice
+				`	"Are you all right?"`
+				`	(Leave him alone.)`
+					goto alone
+			`	"The Reading said that somebody on the port road would mend a gate today," he says. "This is the only gate." He looks down at it. There is nothing the matter with it that you can see. "I've been trying to think how to break it."`
+			choice
+				`	(Give the gate a good hard kick.)`
+					goto kick
+				`	"What would happen if you didn't?"`
+					goto didnt
+				`	"I've got a screwdriver. Let's say that it squeaked."`
+					goto squeak
+
+			label kick
+			action
+				"far: static" ++
+				"far: defies" ++
+			`	A hinge comes off. The farmer's whole face lights up. "Oh, you *lovely* person," he says, and runs to get his tools. You can hear him hammering all the way up the ramp. It is only when you have sat down that you think: *somebody on the port road.* It never said who would do the kicking. It hardly ever does.`
+				decline
+			label didnt
+			action
+				"far: doubts" ++
+			`	You see him turn the question over. It is plainly a very large one, and he has not got anywhere to put it down. "Then it would be wrong," he says at last. He looks up at the loudspeaker on its pole, with great tenderness. "I couldn't do that to it."`
+				decline
+			label squeak
+			action
+				"far: mercy" ++
+			`	The two of you take the hinge off, and oil it, and put it back on again. It takes a quarter of an hour. He talks about beans. When you have finished he swings the gate to and fro a few times, and then he goes through it, and home, with his shoulders down, like a man who has been let off something.`
+				decline
+
+			label alone
+			`	The evening Reading says that a gate was mended on the port road, and that it was very well done.`
+				decline
+
+
+mission "Far Worlds: The Man Who Asked Twice"
+	landing
+	source "Canticle"
+	to offer
+		has "Far Worlds: Lead: Canticle: done"
+		not "far: war"
+		random < 70
+	on offer
+		conversation
+			`Every pilgrim to Canticle is allowed one question. A man is being led away from the front of the line, by two Proctors who are holding on to his elbows very kindly. "But I only want to ask it *again*," he keeps saying. "I just want to ask it the same one."`
+			`	Ysa stops. "What did you ask?" she says to him.`
+			`	"Whether my wife would come back." He has a slip of paper in his hand. It has been folded and unfolded so many times that it has come apart into four pieces. "It said yes. That was nineteen years ago. I was wondering if perhaps I hadn't put it properly."`
+			branch veil
+				not "far: quiet house open"
+			`	He is looking at you. Then he is staring at you. Everybody has heard by now about a captain with a scarf. "It's you," he whispers. "Isn't it? *You* could tell me."`
+				goto answer
+			label veil
+			`	The Proctors are waiting for you to go by.`
+			label answer
+			choice
+				`	"No. She isn't going to come back. I'm sorry."`
+					goto no
+				`	"Did you ever go and look for her?"`
+					goto look
+				`	(Walk on.)`
+
+			action
+				"far: ledger" ++
+			`	"It did say yes," you hear him say behind you.`
+				decline
+			label no
+			action
+				"far: liberty" ++
+				"far: static" ++
+			`	One of the Proctors gasps. The man looks at you with his mouth a little bit open. Then he does something with his shoulders, as if he were putting down two heavy buckets, one after the other. "No," he says. "No. I don't suppose that she is." He gives you the four pieces of paper. "Would you mind?" he says. "I've had it for so long." He walks away by himself, looking into the shop windows.`
+				decline
+			label look
+			action
+				"far: mercy" ++
+				"far: doubts" ++
+			`	"*Look* for her?" says the man. "It said that she'd *come*." You can see the idea arrive. It comes from a long way off, and it is huge. "She had a sister in Cairn," he says slowly. The next morning there is somebody sitting on a suitcase by the shuttle gate, in a clean collar, three hours early, and sick with fright.`
+				decline
+
+
+mission "Far Worlds: Wren's Day"
+	landing
+	source
+		planet "Canticle" "Tillage" "Tenor Yards" "Cairn"
+	to offer
+		has "Far Worlds: Lead: Canticle: done"
+		not "far: war"
+		random < 50
+	on offer
+		conversation
+			`All of the shops are shut. There are paper stars in the windows. "It's Wren's Day," says Ysa. "I'd forgotten. Do you have it, where you're from?"`
+			`	You ask her who Wren was.`
+			`	"Nobody knows. He's in the very first Reading of all. He was a man who was dying on an ice world, a long way away, and somebody was with him." She looks at you a little curiously. "It's a holiday. What's the matter?"`
+			branch auditor
+				has "far: echo auditor"
+			branch gambler
+				has "far: echo gambler"
+			`	When it gets dark, every household puts a lamp in the window, and somebody sits up with it all night long. You are not supposed to let it go out. You are not supposed to leave it by itself, either. You go for a walk, and there is a face behind every lamp in every window in every street, yawning, and pinching itself, and keeping watch over nothing. In one of the houses there is a little boy who has fallen asleep with his cheek on the sill. His mother is holding his hand up to the glass, so that it will count.`
+				goto end
+			label auditor
+			`	When it gets dark, every household puts everything that it owns out on the front step. They all go along the street with a pencil, and write down what is there: one kettle, two blankets, a tin whistle, a photograph. Then they sign each other's lists. By midnight the whole street is one long page. An old woman has nothing to put out except for a pair of spectacles. Eleven neighbors have signed for them. She reads the names over and over.`
+				goto end
+			label gambler
+			`	When it gets dark, everybody plays cards, in the street, on upturned boxes, for buttons. You have to laugh when you lose. It is the only rule. There is an old man with one lung who loses eleven hands running, and laughs at every one of them, and the whole street laughs with him. When he deals the twelfth you see him look at his cards, quickly, with sheer hatred, before he starts to laugh again.`
+			label end
+			`	You had sat with Tobias Wren for one night. He was a trick, with a smell of chalk about him. He was never especially alive.`
+			choice
+				`	"I knew him."`
+					goto knew
+				`	(Put a lamp in the airlock.)`
+					goto lamp
+				`	(Say nothing.)`
+			`	"You've gone a funny color," says Ysa.`
+				decline
+			label knew
+			action
+				"far: ysa trust" ++
+			`	She waits for you to go on. When you do not, she puts her arm through yours. "Was he nice?" she says.`
+			`	You think about it. "He was very well written," you say.`
+				decline
+			label lamp
+			action
+				"far: mercy" ++
+			`	It is absurd. He was a trick. You sit up with it until morning.`
+				decline
+
+
+mission "Far Worlds: Dice School"
+	landing
+	source "Whim"
+	to offer
+		has "Far Worlds: Lead: Whim: done"
+		not "far: war"
+		random < 70
+	on offer
+		conversation
+			`There is a class going on in the back room of the bar. A dozen teenagers are walking up and down between the tables, and an old man with an eye patch is shouting at them.`
+			`	"Left!" he shouts. "No! What did you go left for?"`
+			`	"I just felt like it," says a boy.`
+			`	"Everybody just feels like it! Seven people out of ten feel like left! It *knows* that! If you are going to be free then you have got to *practice*!" He sees you standing in the door. "You there. Pick a number between one and ten."`
+			choice
+				`	"Seven."`
+					goto seven
+				`	"Three."`
+					goto three
+				`	"No."`
+					goto no
+
+			label seven
+			`	The whole class groans. "*Everyone* says seven," says a girl in the front row. She is not being unkind. "You'd be dead."`
+				decline
+			label three
+			`	"Three," says the old man. "Not seven. Because you knew that everybody says seven, so you went for the next one that felt *odd*. Second most popular. You'd be dead by Thursday." He turns back to the class. "You see? You can't get out of your own head by going round to the back door. There's somebody there, too."`
+				decline
+			label no
+			action
+				"far: defies" ++
+				"reputation: Unread" += 1
+			`	There is a silence. The old man takes off his eye patch, in order to look at you better. There is a perfectly good eye underneath it.`
+			`	"Now *that*," he tells the class, "is not on the list."`
+				decline
+
+
+# If you left Pell at the Quiet House, it does not leave you alone.
+mission "Far Worlds: The Rest of the Questions"
+	name "The Rest of the Questions"
+	description "You still have Pell's notebook. Go back to <destination>, in the <system> system, and give it to her."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Parlor" "The Quiet House" "The Choir" "The Arbor"
+	destination "The Quiet House"
+	clearance
+	to offer
+		or
+			has "far: pell delivered"
+			has "far: pell refused"
+		has "Far Worlds: Grace Note: offered"
+		"Far Worlds: Grace Note: active" == 0
+		"Far Worlds: Taken: active" == 0
+		not "far: pell released"
+		not "far: pell free"
+	on offer
+		conversation
+			branch refused
+				has "far: pell refused"
+			`It is a very small notebook. You find it in the pocket of your other jacket. You had meant to put it somewhere safe.`
+			`	On the first page it says "PELL" and "PRIVATE" and "QUESTIONS." There are nineteen about hyperspace. There is a page that is headed "Things that people say when they mean no." After that there are only numbers, going all the way down the margin, one to every line, right to the end of the book: twenty, twenty-one, twenty-two. She had been leaving herself room.`
+				goto ask
+			label refused
+			`There is a small parcel waiting for you at the port office. It has been a long time on the way. Inside there is a very small notebook. On the first page it says "PELL" and "PRIVATE" and "QUESTIONS."`
+			`	"They say that I can't have a pencil after Friday," says the note. "You looked like somebody who would know some of these. You don't have to write back. P."`
+			`	There are nineteen. The last of them is: "When you said no to him, was it because of me, or because of you?"`
+			label ask
+			`	Ysa is reading it over your shoulder. She does not say anything at all. She goes and gets your coat.`
+			choice
+				`	(Go and get her.)`
+					accept
+				`	(Put it away.)`
+					goto away
+			label away
+			action
+				"far: ledger" ++
+				"far: ysa trust" --
+			`	You put it back in the pocket. It is a very small notebook. It is odd that you should be able to feel the weight of it.`
+				decline
+	on complete
+		set "far: pell free"
+		"far: mercy" += 2
+		"far: ysa trust" += 2
+		"far: static" ++
+		conversation
+			branch open
+				has "far: quiet house open"
+			`"I'm afraid that visiting is..." says the warden. Then he sees what you are holding. He looks at it for a time. He looks at the lantern in his hand, and then he turns around, and leads the way.`
+			`	She is by the window. She is wearing a gray cardigan that is much too large for her. Somebody is sitting beside her, as somebody always is. She does not look around.`
+				goto pell
+			label open
+			`Most of the people here have gone home. There is somebody who has not. She is by the window, in a gray cardigan that is much too large for her. She does not look around.`
+			label pell
+			`	You put the notebook down on the sill.`
+			`	"Number four," you say. "'If you go fast enough, do you get there before you decide to?' I don't know. I have thought about it all the way here. I think that it might be the best question that anybody has ever asked me."`
+			`	For a long time she just looks at the notebook. She puts out one finger, and moves it so that it is straight.`
+			`	"You took *ages*," says Pell.`
+			choice
+				`	"I know. I'm sorry."`
+				`	"I was wrong to leave you here."`
+				`	"Get your coat."`
+			`	She thinks about it with great care. You can see that it could go either way. You find that you have stopped breathing.`
+			`	"There isn't a coat," says Pell. "I'll have to have yours."`
+			`	Nobody stops you at the gate. She is asleep before you have cleared the atmosphere, in the best seat, with your coat over her head. In the notebook, beside number twenty, she has already written: "Do people come back?" And then, in the column at the side, in very small letters: "1."`
+
+
+mission "Far Worlds: A Mitten"
+	landing
+	source
+		planet "Whim" "Canticle" "Vesper" "Cairn"
+	to offer
+		or
+			has "far: pell free"
+			has "far: pell released"
+		has "far: roake decided"
+	on offer
+		conversation
+			branch released
+				has "far: pell released"
+			`There is a letter waiting for you at the port office. It is addressed to "THE CAPTAIN, NOT THE OTHER ONE."`
+			`	"Dear Captain," it says. "I am learning to cook. It is mostly chemistry. Quill says that I am a menace. I have made a list of everybody on this street who would be sad if I went away, and it is up to six. I did not put you down, because I wasn't sure, so please write back and say. I have still got my mitten. Everything is very loud here. Yesterday there were some guns going off, and I was not told about it beforehand, and I hid under the table with a boy called Dom, and we agreed that it was much worse than being told, but that we'd still rather. From Pell."`
+				goto end
+			label released
+			`There is a letter waiting for you at the port office. It is addressed to "THE CAPTAIN, NOT THE OTHER ONE."`
+			`	"Dear Captain," it says. "I am at home now, and it is all right. My mother keeps looking at me. She didn't use to. Everybody at school wants to know what it was like, and I say that the soup was good. There are four hundred of us, and we have made a club. The old man with the slippers is the president. We meet on Thursdays, and we do not say what we are going to do. I have thought of a new question. If you told us that we could go, and we went, then did we decide to? Please write back. From Pell."`
+			label end
+			choice
+				`	(Write back.)`
+					goto write
+				`	(Keep the letter. You will write tomorrow.)`
+			`	You put it into the drawer with the ship's papers. You do mean to.`
+				decline
+			label write
+			action
+				set "far: wrote to pell"
+				"far: mercy" ++
+			`	It takes you four tries. In the end you write: "Dear Pell. Yes. I don't know the answer to the other thing. When you find out, will you tell me?" You read it over. You are struck by how unlike a letter from the Voice it is. There are hardly any commas in it.`
+				decline
+
+
+# ------------------------------------------------------------------------------------------------
+# Aftermath. These come after the end of the main story, if you go back.
+
+mission "Far Worlds: Canticle Afterward"
+	landing
+	source "Canticle"
+	to offer
+		has "far: epilogue"
+	on offer
+		conversation
+			branch reformed
+				has "far: harmony reformed"
+			branch absolute
+				has "far: harmony absolute"
+			branch dominion
+				has "far: ending dominion"
+			branch walk
+				has "far: ending walk away"
+			branch piece
+				has "far: ending good piece"
+			`There is a brass band in the square. It is quite dreadful. It has been playing for some time, and there are four hundred and nine towers standing around it in the sun with nothing to say.`
+			`	Naveen Achterberg is sitting on the edge of the fountain in his shirtsleeves. He has a list, and there is a line of people waiting to talk to him. "This man wants to know whether he should get married," he says, when he sees you. "I have told him that I don't know. He says that he knows that I don't know. He only wants to talk about it." He sounds dazed. "I've been doing this for eleven days. Do you know that nobody has ever *talked* to me before? They only used to listen."`
+				to display
+					not "far: dahl owned"
+			`	There is a list pinned to the empty plinth, and a line of people waiting to write on it. It is headed "THINGS WE DON'T KNOW." It has got as far as the fountain, and somebody has gone to fetch more paper. A pair of large mittens has been left on top of the plinth, to stop it from blowing away. You recognize them. You ask after their owner. Nobody knows where Achterberg went. "He's number four," says a woman, and shows you the place.`
+				to display
+					has "far: dahl owned"
+				goto dahl
+			label dahl
+			`	There is an old person in the band. They are very thin and very upright, and they have ink on three fingers, and they are playing the triangle. They are watching the conductor with ferocious attention. They come in wrong. Severin Dahl shuts their eyes, with an expression of absolute bliss.`
+				decline
+
+			label reformed
+			`You are in time for the evening Reading. You had not planned to be. You stand at the back.`
+			`	"Good evening," says your voice from four hundred and nine towers. "I think that it will be fine in the south tomorrow."`
+			`	"Are you sure?" says somebody else. It is a new voice, young, and scared to death. They choose them by lot.`
+			`	"No," says the Voice. "About seven in ten."`
+			`	"SEVEN IN TEN," chalks a girl on the big board by the fountain. There is a mutter all over the square, as of three thousand people doing arithmetic. An old man beside you licks his finger, and holds it up in the wind. "I'd have said six," he remarks. Nobody turns around. Nobody is shocked. Somebody passes him a biscuit.`
+				decline
+
+			label absolute
+			`Everything is just as it was. You had not thought that it would be so exactly as it was. The pilgrims are asleep on the warm stone in their rows. The Proctors are tucking in their blankets.`
+			`	"Good evening," says your voice. It tells them what will happen tomorrow. It is warm and dry, and it does not shake.`
+			`	You are the only one in the square who is standing up. You are the only one, you realize, who is listening to the breaths. You count them. There is one too many. It is after the word "certain." You look around, to see if anybody else has noticed. And a boy of about nine is looking straight back at you, with his head on one side, and a small frown.`
+				decline
+
+			label dominion
+			`They have built you a balcony. When you step out on it, the square goes down like grass.`
+			`	Sey is at your elbow, with some papers. "The harvest is up by nine percent," he says. "Crime is down by all of it. I have had to let the police go; they had nothing to do, and they were beginning to turn themselves in." He has lost weight. He does not wear the good shoes any more. "I wonder if I might put something to you. There used to be a price for things. I can't seem to find it. I say to a man, 'What would you take for that?' and he says, 'What would the Voice like me to take?' I haven't made a *trade* in six weeks." He gives a small laugh. It goes on for too long. "I'm not complaining," says Lucan Sey quickly. "You'd tell me, wouldn't you? If I were complaining?"`
+				decline
+
+			label walk
+			`"Good evening," says your voice, overhead. You had come in at dusk in the hope of not being noticed.`
+			`	There are fewer pilgrims than there were. There are a good many more soldiers. On the wall by the port somebody has painted "IT DOESN'T KNOW," and somebody else has painted over it, and somebody has painted it again. All of the paint is still wet.`
+			`	There is a small woman in a quilted coat on the steps of the fountain. She has got a lamp, a wooden box to stand on, and an audience of eleven. "I don't know either," Ysa is telling them. "That's what I'm trying to say. *None* of us do." She sees you, over their heads. She does not wave. But she takes off her hat, and puts it back on again, and goes straight on with the sentence.`
+				decline
+
+			label piece
+			`They are still coming. They lie down on the warm stone, in rows, with their slips of paper. The Exchange has put up a turnstile.`
+			`	There is a man in a booth. For five credits he will play you a recording. They have several dozen of them to choose from: weddings, frosts, a good one about a lost dog. "Good evening," says your voice, out of a small tin horn. The woman at the front of the line has shut her eyes. Her lips move along with it. When it is over she puts down another five credits.`
+			`	"Where did it go?" you hear a child ask.`
+			`	"It's having a rest," says its mother. "It'll be back. It said that it would never leave us." She is looking at you, over the child's head. She has seen your face somewhere. She cannot think where it could have been.`
+				decline
+
+
+mission "Far Worlds: Whim Afterward"
+	landing
+	source "Whim"
+	to offer
+		has "far: epilogue"
+	on offer
+		conversation
+			branch dominion
+				has "far: ending dominion"
+			branch exposed
+				has "far: coin exposed"
+			branch owned
+				has "far: coin owned"
+			branch still
+				or
+					has "far: ending walk away"
+					has "far: ending good piece"
+					has "far: ending harmony"
+			`Quill is up on a ladder outside the bar, with a paintbrush. She is putting a number on the door. It is number eleven. It is next to number ten.`
+			`	"Don't say anything," she says.`
+			`	Inside, all of the dice have been swept into a bucket. A man is staring at the menu, and sweating. "I've been here since breakfast," he tells you hoarsely. "I could just have the *soup*, couldn't I? I could just *say* that. How do people *stand* it?"`
+			`	"There's nobody left to hide from," says Quill. She comes in, wiping her hands. "Thirty-one years. I was ever so good at it. I woke up this morning, and I thought, I'll have an egg. And then I thought, why? And there wasn't any reason. I just wanted an egg." She sits down. "I'm sixty years old," she says. "I've never even learned to *swim*."`
+				decline
+
+			label still
+			`Whim has moved. It does that from time to time. You find it in the end on the other side of the bay, with all of its streets in a different order, and rain coming down on one half of it.`
+			`	"Still here," says Quill. She pushes a glass across to you. "It's still talking, or somebody is. So we're still not listening. It's not much of a creed, but you can dance to it." She has a coin in her hand, and she is rolling it over her knuckles. It catches the lamplight. A nose. A number. A nose. You look at it again. She sees you looking, and winks. "I bought a new one," she says.`
+				decline
+
+			label exposed
+			`Quill is washing glasses. She does not seem to mind it. There is a new blackboard behind the bar, with a long list on it, and beside every item there are rows and rows of small chalk marks.`
+			`	"They vote," she says. "On all of it. It takes *hours*. Tamsin's idea. She comes in here, and she tells me what they decided, as if she were hitting me with it." She holds a glass up to the light. "I got four votes last week, for harbormaster. Four! I know who three of them were." She puts the glass on the shelf. She is almost smiling. "I've been up every night trying to think who the other one was."`
+				decline
+
+			label owned
+			`Quill is in her usual chair. When you come in, she stands up. She never used to do that.`
+			`	"What'll it be?" she says. She is not asking about the drink. There are six people around the table with a map in front of them, and they have all stopped talking.`
+			`	You still have the coin. It is in your pocket: a nose, a chin. You had very nearly forgotten about it.`
+			choice
+				`	(Throw it into the harbor.)`
+					goto harbor
+				`	"Heads."`
+			`	"Heads," says Quill to the table. They all lean forward and begin to move their markers. She does not sit down again until you have gone.`
+				decline
+			label harbor
+			action
+				"far: liberty" ++
+				clear "far: coin owned"
+			`	It hardly makes a splash. Quill looks at the place where it went in. All of the others look at Quill.`
+			`	"Well, don't look at *me*," she says at last. Her voice cracks in the middle. "What do *you* think?" There is an awful silence. And then six people all start to talk at once.`
+				decline
+
+			label dominion
+			`They let you land. You had been prepared to be shot at. The harbor is full of small boats, and the streets are empty, and every one of the doors is standing open. On every nail there is a pair of dice.`
+			`	There is one person in the bar. She is sitting at a table by herself, with an old service pistol and a bottle.`
+			`	"They've gone," says Quill. "Somewhere. I told them not to tell me where. I said that I'd stay and see you." She pushes the pistol out into the middle of the table. "I thought that I'd toss for it. I've been sitting here since it got light, trying to work out what you'd do if I did. And I thought: that's how it starts, isn't it? That's all that it ever was." She laughs. She stands up, puts on her hat, and walks past you, out into the rain. She does not look back to see what you will do about it.`
+				decline
+
+
+mission "Far Worlds: Harvest"
+	landing
+	source "Tillage"
+	to offer
+		has "event: far: second harvest"
+	on offer
+		conversation
+			`"We lost a third of the beans," says the farmer at the gate. He is leaning on it. He is as brown as a boot. "In the spring. I got the frost wrong. I got it *completely* wrong. My brother-in-law said the ninth, and I said the second, and we had such a row about it." He shakes his head, marveling. "I cried. I sat down in the mud, and I cried. And do you know who came? Everybody. The entire road. They had all got it wrong as well."`
+			`	The field behind him is gold right up to the skyline.`
+			`	"So I put in the late barley," says the farmer. "Nobody told me to. I only thought, well, it might." He opens the gate, and closes it again. It squeaks. "Look at it," he says. "Would you just *look* at it? I did that. I *guessed*."`
+			`	He makes you take a sack of it with you. It does not cost you anything.`
+				decline
+
+
+mission "Far Worlds: Vesper Afterward"
+	landing
+	source "Vesper"
+	to offer
+		has "far: epilogue"
+	on offer
+		conversation
+			branch burned
+				has "far: vesper burned"
+			`Four old men are fishing off the end of the long jetty. The ferry goes past them, and it is eleven minutes late. None of them looks up.`
+			`	You stop to watch. You have wondered for some time what it is that they are fishing for. "Couldn't tell you," says one of them, when you ask. "Nobody's ever caught one." At that moment his line goes tight.`
+			`	All four of them stare at it. The rod bends nearly double. There is a good deal of shouting. It takes three of them, and you, and a passing nurse to land it, and then there it is, flapping on the boards: a small brown fish, of the most ordinary kind.`
+			`	Nobody says anything. The old man picks it up in both hands. He looks at it, and it looks at him.`
+			`	"Well, I'm damned," he says. He puts it back.`
+				decline
+			label burned
+			`There is one jetty left. There used to be nine old men who fished off the end of it, and now there are four. They have put out the other five chairs all the same.`
+			`	You sit down in one of them. Nobody tells you not to. After a while the man next to you hands you a rod.`
+			`	"What are we fishing for?" you ask.`
+			`	"Couldn't tell you," he says. The water is gray and full of ash. Behind you somebody is hammering a roof together. You sit there until the sun goes down. You do not catch anything. He takes the rod from you, and winds in the line, and puts it away with the others. "Same time tomorrow," he says. It is not a prediction. He is asking.`
+				decline
+
+
+mission "Far Worlds: Selvage Afterward"
+	landing
+	source "Selvage Light"
+	to offer
+		has "far: epilogue"
+		or
+			has "visited planet: Canticle"
+			has "far: met ysa"
+		"days since start" - "far: home day" > 7
+	on offer
+		conversation
+			branch dominion
+				has "far: ending dominion"
+			branch dead
+				has "far: finch dead"
+				not "far: ysa aboard"
+			`The big lamp is lit. They have built a tenth beacon out by the wormhole, and an argument is going on beneath it, as to whether it says THIS WAY OUT or THIS WAY IN. In the end somebody goes up a ladder and paints THIS WAY.`
+			`	There is a man on the dock with a suitcase, a woman with two children, and a boy with a goat. They are all looking out of the great window. You ask them where they are going.`
+			`	"Through," says the boy with the goat.`
+			`	"What's on the other side?"`
+			`	"Dunno," says the boy. He gives you a pitying look. "That's why."`
+				decline
+			label dead
+			`The big lamp is lit. In the lock there is a stain on the floor that will not quite scrub out. Somebody has stood a cup on the place. It is a plain one, of gray clay. Every evening one of the lamplighters fills it up with tea, and in the morning somebody pours it away. You ask them whom it is for.`
+			`	"Couldn't say," says the lamplighter. "It just seemed rude not to."`
+				decline
+			label dominion
+			`The big lamp is lit, and the dockhands are lined up along the edge of the dock. They have their caps in their hands. None of them looks at you. Nobody has told them that they ought not to; they have worked it out for themselves.`
+			`	There is a hook on the wall next to the lamp, and a quilted coat used to hang on it. There is a label underneath, of the kind that you see in museums. It has been left blank.`
+			`	"We weren't sure what you would like it to say," murmurs the harbormaster.`
+				decline
