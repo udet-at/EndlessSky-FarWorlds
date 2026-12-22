@@ -28,8 +28,8 @@ It was written for and tested with Endless Sky 0.11.4. Older versions have not b
 
 ## Play
 
-**With your own pilot.** Finish the main story (the Free Worlds campaign, up to the departure of the Pug). About a month
-later, land on any inhabited human world. Look in your log.
+**With your own pilot.** Finish the main story (the Free Worlds campaign, up to the departure of the Pug). A month or
+two later, land on any inhabited human world. Look in your log.
 
 **From the beginning.** Choose the **Far Worlds** start when you create a new pilot. It skips the main campaign, puts you on
 Luna after the war with a good ship and some money, and begins with the first letter.

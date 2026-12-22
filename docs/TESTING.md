@@ -17,17 +17,41 @@ What it picks is up to a *persona*, a short list of preferences in `tests/person
 | One alignment each, played through | shepherd (waking, harmony), auditor (harmony by a lie), rebel and zealot (silence), tyrant (dominion), mercenary (the good piece), trickster (flip the board), coward (walk away), nurse |
 | Bad behavior | loses every fight, turns everything down, changes their mind, sells Ysa, keeps the black stone |
 | At random | anything at all; anything at all, but for one ending each (seven of these) |
-| Bad manners | aborts missions now and then, aborts them all the time, ignores nearly everything |
+| Bad manners | aborts missions now and then, aborts them all the time, ignores nearly everything, wanders off |
+| Keeps away | never meets Quill, never meets Achterberg, meets nobody before the war, still has Pell on board when Ysa is taken (two of these) |
 
-The bot was built with the address and undefined-behavior sanitizers, and any warning from the game counts as a problem.
+The bot was built with the address and undefined-behavior sanitizers, and warnings from the game are written down (with one exception, see below).
 
-**The last full run, on the released version:** @@FINAL@@
+**The last full run, on the released version:** 34 personas, five runs each. All 170 runs got home, and each of them had
+exactly one ending.
 
-Before that, on earlier versions of the text, there were about 450 more complete playthroughs. They are where most of the
+| Ending | Runs |
+|---|---|
+| Dominion | 35 |
+| Flip the board | 30 |
+| Harmony | 24 |
+| The good piece | 24 |
+| Silence | 23 |
+| Walk away | 23 |
+| Waking | 11 |
+
+- No warnings from the sanitizers, and one kind from the game: "Cannot reach target system", now and then, for a mission ship that is
+  on its way to or from Deneb. The game loads such ships before it restores the hyperspace links that events have added, so it lets
+  them choose their route again. The same can happen to any pilot who has finished the main campaign. `tests/run.sh` does not
+  print these.
+- About 2,400 times the game was saved and loaded again in the middle of the story, and the pilot was the same afterwards. The
+  one exception is meant to happen: a mission that is about to fail does so while the save is being loaded.
+- 99.2% of the 1,678 paragraphs, choices and dialogs were seen at least once. Together with the runs just before it, everything was
+  seen but five lines: what you are told when you abort the mission "A Borrowed Voice", two reminders that an escort is still on
+  its way, and two variants for players who sell the black stone or put off fetching Pell at an unusual moment. Those five were
+  only read.
+- A playthrough takes between 83 and 201 landings, and typically 115.
+
+Before that, on earlier versions of the text, there were about 640 more playthroughs. They are where most of the
 fixes below came from.
 
 One more variant starts from an ordinary pilot who has just finished the main campaign, instead of from the start scenario. The
-first letter arrives 42 days later, and the story runs to its end from there (2 of 2 runs).
+first letter arrives five to eight weeks later, and the story runs to its end from there (6 of 6 runs).
 
 ### What it found
 
@@ -39,6 +63,7 @@ All of these are fixed.
 - Missions that you had aborted could not be picked up again, and in the prologue that ended the story.
 - Three threads never told you to go back to the person who had sent you.
 - After Dominion, Whim could not be landed on, and so its last scene could not be seen.
+- Pell, a passenger, could still be delivered to a prison that you were about to break into.
 - One job was offered on a planet that has no job board.
 
 ## 2. In the real game
@@ -48,8 +73,8 @@ These were played by the game itself, with its own autopilot and combat, through
 | What | 0.11.4 | Development version |
 |---|---|---|
 | Pugglemug, through the door, the Parlor, out at Selvage, land, next mission | passed | passed |
-| Evensong: the large battle, with allies, until the mission completes on Vesper | passed | not tried |
-| The way home: Selvage, through the door, Deneb, Pugglemug, the homecoming | passed | not tried |
+| Evensong: the large battle, with allies, until the mission completes on Vesper | passed | passed |
+| The way home: Selvage, through the door, Deneb, Pugglemug, the homecoming | passed | passed |
 
 The start screen, the new pilot conversation, the first letter, planets, the map, the shipyard, hails and the wormhole were also
 looked at in screenshots.
@@ -61,7 +86,7 @@ looked at in screenshots.
   unbalanced quotes; no paragraph that runs on into the wrong branch.
 - No condition is read that is never set.
 - The complete text was read once more from start to finish by a second reader, who had not written it, looking only for
-  contradictions. That produced about fifty corrections: scenes with Ysa in them while she was a prisoner, people who knew
+  contradictions. That produced dozens of corrections: scenes with Ysa in them while she was a prisoner, people who knew
   things that they had never been told, a coin that was flipped after it had been given away. (The "second reader" was an AI,
   as was the first.)
 
@@ -80,7 +105,7 @@ looked at in screenshots.
 ```
 tests/check.py    <endless-sky folder>                                  # a few seconds; needs only the game's data
 tests/build.sh    <endless-sky 0.11.4 source folder> <work folder>      # builds the game and the bot
-tests/run.sh      <endless-sky folder> <work folder> 0 5                # every persona, five times: about ten minutes
+tests/run.sh      <endless-sky folder> <work folder> 0 5                # every persona, five times: about fifteen minutes
 tests/coverage.py <work folder>/out                                     # which lines nobody has seen
 ```
 
