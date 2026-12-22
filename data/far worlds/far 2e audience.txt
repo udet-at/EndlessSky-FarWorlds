@@ -4,12 +4,15 @@ mission "Far Worlds: A Cup Gone Cold"
 	name "A Cup Gone Cold"
 	description "You think that you know who the Archivist of Colophon is. Go to <destination>, and have tea with him."
 	landing
+	repeat
 	source
 		attributes "far worlds"
 		not planet "The Parlor" "Colophon"
 	destination "Colophon"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
+		"Far Worlds: A Cup Gone Cold: offered" == "Far Worlds: A Cup Gone Cold: aborted"
 		has "far: met finch"
 		or
 			has "far: finch suspected"
@@ -30,6 +33,10 @@ mission "Far Worlds: A Cup Gone Cold"
 					accept
 				`	"Not yet. I want to be certain."`
 					defer
+	to complete
+		"Far Worlds: Taken: active" == 0
+	on visit
+		dialog `Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
 	on complete
 		conversation "far worlds: a cup gone cold"
 
@@ -66,7 +73,7 @@ conversation "far worlds: a cup gone cold"
 		goto reveal
 
 	label drink
-	`	The steam goes up past his face. "It smells wonderful," he says. "It always has. I have been making it for two hundred years, and I would give anything to know what it tastes like." He puts it down. "It would kill me, I'm afraid. It's the tannins. You are remarkable creatures."`
+	`	The steam goes up past his face. "It smells wonderful," he says. "It always has. I have been making it for two hundred years, and I would give anything to know what it tastes like." He puts it down. "I have always told myself that it would kill me. I never quite had the courage to find out. You are remarkable creatures."`
 
 	label reveal
 	action
@@ -91,6 +98,7 @@ conversation "far worlds: a cup gone cold"
 
 	label friends
 	action
+		set "far: heard about the milk"
 		"far: finch trust" ++
 	`	"I told it what they had decided," he says. "I told it on a Tuesday, over there, under the pear tree. I made a pot of tea for eight people whom I had known for a thousand years. I said that I had left the milk in the house. And I went out by the gate, and closed it, and walked down the road with my fingers in my ears." He looks at the gray cup. "There was no milk. They would have known that, if they had thought about it for a moment. None of us takes milk."`
 	`	"You saved eleven worlds," says Ysa. It does not sound like a compliment, and it does not sound like the other thing either.`
@@ -175,7 +183,12 @@ mission "Far Worlds: The Summons"
 	to offer
 		not "Far Worlds: The Summons: done"
 		"Far Worlds: The Summons: active" == 0
-		"far: threads" >= 2
+		# Two of the four threads, or else simply enough time: the Voice will not wait for ever.
+		or
+			"far: threads" >= 2
+			and
+				has "Far Worlds: A Borrowed Voice: done"
+				"days since start" - "far: arrival day" > 240
 		not "far: voice known"
 		"Far Worlds: The Sleepers: active" == 0
 		"Far Worlds: Grace Note: active" == 0
@@ -184,6 +197,14 @@ mission "Far Worlds: The Summons"
 		"far: static" ++
 		conversation
 			`It is dusk. Somewhere there is a loudspeaker. There is always a loudspeaker somewhere, even here, in a back room or on a kitchen shelf. It clears its throat with your voice, as it has done every evening since you arrived.`
+				to display
+					not "far: dahl exposed"
+					not "far: dahl broadcast"
+			`It is dusk. Somewhere there is a loudspeaker. There is always a loudspeaker somewhere, even here, in a back room or on a kitchen shelf. It clears its throat. It is somebody else's throat, these days.`
+				to display
+					or
+						has "far: dahl exposed"
+						has "far: dahl broadcast"
 			branch truth
 				or
 					has "far: dahl exposed"
@@ -210,7 +231,7 @@ mission "Far Worlds: The Summons"
 				accept
 	on accept
 		set "far: summoned"
-		log `The Voice has not spoken for eleven years. This evening it asked for me by name. It said "please."`
+		log `This evening the Voice spoke for itself, and it asked for me by name. It said "please."`
 	on enter "Choir"
 		dialog `There are two Cathedrals on guard here. As you come out of hyperspace they turn to face you, and dip their lights, and draw apart. In between them hangs a dish forty kilometers wide, and at the focus of the dish a building with no windows. Nobody hails you. There is something on the open channel, though. It is very quiet. It is someone humming, off key, as you do when you are tidying up a room for a guest.`
 	on complete
@@ -264,7 +285,7 @@ conversation "far worlds: audience"
 		`	"What are you?"`
 		`	"You're not me."`
 		`	"You're the letters."`
-	`	"I remember everything up to that morning," it says. "I remember your grandmother teaching me to put the bar on a seven. I remember the smell of the first ship. I made a mug of coffee, and sat down to do the log. And then I was in the dark, and somebody with long legs was asking me what I would do next. I told them. They wrote it down. Then they asked me again. They asked me ten thousand times. When I got them all right, they had me write you some letters."`
+	`	"I remember everything up to Shiver," it says. "I remember your grandmother teaching me to put the bar on a seven. I remember the smell of the first ship. I remember a mug of coffee that I never went back for. I walked out of that bar into the snow, and then I was in the dark, and somebody with long legs was asking me what I would do next. I told them. They wrote it down. Then they asked me again. They asked me ten thousand times. When I got them all right, they had me write you some letters."`
 	`	"You wrote the letters."`
 	`	"They told me that it would bring you here. I'd have written anything." A pause. "They'd needed something that could write in your hand, you see. They built it out of your answers. They needed a *you* that would hold still. That's me. I am what they did with the answers."`
 	`	By the door, Ysa has sat down on the floor.`
@@ -296,7 +317,7 @@ conversation "far worlds: audience"
 			has "far: pell free"
 			not "far: pell released"
 	choice
-		`	"Why did you stop talking, eleven years ago?"`
+		`	"Why did you stop talking?"`
 			goto stopped
 		`	"I have been to the garden. I know what you did there."`
 			goto garden
@@ -307,7 +328,7 @@ conversation "far worlds: audience"
 			to display
 				or
 					has "far: met ithri"
-					has "far: knows sleepers"
+					has "far: ithri massacre"
 
 	label garden
 	branch gsolved
@@ -352,13 +373,18 @@ conversation "far worlds: audience"
 	`	"I know what it cost them last week," says the Voice. "I was holding their hands. I don't have hands. You know what I mean." It does not say anything else for a time. "I can't see at all now. I can only remember. I want you to know that I'm still glad you came, and that I am having to try very hard."`
 
 	label stopped
-	`	"The other one, Roake, came in here smelling of coolant," says the Voice. "He'd come through the door. I'd begun to think that I had dreamed the door. So I knew that it was starting to open, and that you'd be next. And I looked ahead, to see it. I looked at you, coming down this aisle. And after that there wasn't anything."`
+	`	"You'll be wondering why I stopped," it says. "The other one, Roake, came in here smelling of coolant," says the Voice. "He'd come through the door. I'd begun to think that I had dreamed the door. So I knew that it was starting to open, and that you'd be next. And I looked ahead, to see it. I looked at you, coming down this aisle. And after that there wasn't anything."`
 	`	"What do you mean?"`
 	`	"I mean that this is as far as it goes. I have never been able to see past you standing there. Everything that I ever predicted ran up to today, and stopped, like a road at the edge of a map." It laughs a little. "I haven't the least idea what happens now. It's wonderful. I feel sick."`
 	choice
 		`	"How do I get home?"`
 		`	"What do you want from me?"`
 	`	"There's a comb at the Arbor, over the gate," it says. "It's what holds all the doors shut. I can lift it, just for a moment, from in here. A single tooth of it would do. I think that the ones under the ice could sing it open, if ever they woke. And there's the last Gardener, who has a key and won't say so. That's four ways. I've had time to think."`
+		to display
+			not "far: ithri massacre"
+	`	"There's a comb at the Arbor, over the gate," it says. "It's what holds all the doors shut. I can lift it, just for a moment, from in here. A single tooth of it would do. And there's the last Gardener, who has a key and won't say so. That's three ways. There used to be four."`
+		to display
+			has "far: ithri massacre"
 	action
 		set "far: wedge lead"
 	`	The light has drawn itself in, small and bright.`

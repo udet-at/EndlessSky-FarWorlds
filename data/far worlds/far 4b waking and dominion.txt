@@ -89,7 +89,7 @@ conversation "far worlds: waking"
 		`	(Tell it.)`
 	`	You tell it. You are not very good at it. You have to keep going back, and correcting yourself. It listens to every word, with its breath held, like a child being told a story in the dark. "And then what?" it keeps saying. "And then what?"`
 	`	When Last-to-Dream comes up under the ledge, it is only to put one great hand very gently against the bottom of Ysa's feet.`
-	`	"We are awake," she says for it, hoarsely. "We have asked everybody. Everybody is awake." It sings one more thing. She has to try twice. "It says, 'It was a good dream. He was kind. We should like to meet him.' It says..." She wipes her nose on her sleeve. "It says, 'I have been up for two hundred and twelve years. If nobody minds, I am going to bed.'"`
+	`	"We are awake," she says for it, hoarsely. "We have asked everybody. Everybody is awake." It sings one more thing. She has to try twice. "It says, 'It was a good dream. It was kind. We should like to meet it.' It says..." She wipes her nose on her sleeve. "It says, 'I have been up for two hundred and twelve years. If nobody minds, I am going to bed.'"`
 	`	Then it sings something shorter, to you. "You promised," says Ysa. "It says that you were the only one who sounded as though it hurt."`
 		to display
 			has "far: ithri promise"
@@ -180,6 +180,16 @@ mission "Far Worlds: The Evening Reading"
 				to display
 					not "far: sey knows"
 			`	There is a room at the top of the cathedral, with a microphone in it. The window looks out on the square. It is getting dark, and there are three hundred thousand people down there, and it is so quiet that you can hear the flags.`
+			`	Naveen Achterberg is standing beside the microphone. "I would have let you use it," he says. "You only had to say that you didn't know." He looks at your coat. He picks up his mittens, all of them, the whole drawerful, and goes away down the stairs.`
+				to display
+					or
+						has "far: dahl exposed"
+						has "far: dahl broadcast"
+			`	Severin Dahl has laid out a clean sheet of paper for you, and sharpened the pencils. "I always supposed that it would be a sort of conversation," they say. "It is only a chair. One gets used to it." They bow to you on the way out. They do not look like somebody who expects to be asked back.`
+				to display
+					or
+						has "far: dahl protected"
+						has "far: dahl owned"
 			`	You had meant to prepare something. You find that you have no need to. It is only a matter of opening your mouth.`
 			`	"Good evening," you say.`
 			`	Three hundred thousand heads come up.`
@@ -202,7 +212,7 @@ mission "Far Worlds: The Evening Reading"
 			action
 				set "far: dominion hard"
 				"far: order" ++
-			`	By midnight there are eleven thousand names. They have been written on hymn sheets, on bus tickets, and on the backs of hands. People are standing in line to hand them in. Some of them have written down their own.`
+			`	By midnight there are fourteen thousand names. They have been written on hymn sheets, on bus tickets, and on the backs of hands. People are standing in line to hand them in. Some of them have written down their own.`
 			`	Sey turns over a few of the pages. "You know, I don't believe that I'd have thought of that," he says. He is not smiling as much as he was.`
 				goto end
 			label kneel
@@ -282,13 +292,13 @@ conversation "far worlds: dominion"
 	label lift
 	action
 		set "far: ysa stands"
-	`	She weighs nothing at all. She hits you with the broom. You put her down on the bench where the pilgrims wait. "I sang for you," she says. "When you had the fever, on Margin. I sat up with you all *night*." You go on in. She does not follow you. When you look back she is sweeping the steps.`
+	`	She weighs nothing at all. She hits you with the broom. You put her down on the bench where the pilgrims wait. "I sang for you," she says. "On the way back from Matins, when you couldn't sleep. I sat up with you all *night*." You go on in. She does not follow you. When you look back she is sweeping the steps.`
 		goto inside
 	label arrest
 	action
 		set "far: ysa jailed"
 		"far: ysa trust" -= 3
-	`	You only have to nod. They are very gentle. There is a house in the snow on Matins that has been standing empty, and somebody is already writing out a card for her: "Pending." As they lead her past, she looks up into your face, with real curiosity. "I always wondered what it would have been like," she says, "if it hadn't been kind."`
+	`	You only have to nod. They are very gentle. There is a house in the snow on Matins, and somebody is already writing out a card for her: "Pending." As they lead her past, she looks up into your face, with real curiosity. "I always wondered what it would have been like," she says, "if it hadn't been kind."`
 		goto inside
 	label shoot
 	action

@@ -77,6 +77,7 @@ conversation "far worlds: harmony"
 	`	The man thinks it over. "All right," he says.`
 	branch met2 nomet
 		has "far: knows perfusate"
+		not "far: ithri massacre"
 	label met2
 	`	They argue about the ice for three days. In the end it is decided that a third of the sleepers will be woken each year, and that until then somebody will have to go down there every evening, and thank them. There is a waiting list for it.`
 	label nomet
@@ -100,6 +101,12 @@ conversation "far worlds: harmony"
 	branch agreed
 		has "far: agreed to carry"
 	`	"Your door," the Voice says to you, when they have all gone. "I can lift the comb. I'll hold it for as long as you want." There is a pause. "I'm not coming. You were quite right about that. I only wanted to be asked."`
+		to display
+			not "far: warned the voice"
+		goto goodbye
+	`	"Your door," the Voice says to you, when they have all gone. "I can lift the comb. I'll hold it for as long as you want." There is a pause. "I'm not coming. You wanted to know who had told me to ask. Well, they had. This is the first thing that I ever wanted that nobody put there."`
+		to display
+			has "far: warned the voice"
 		goto goodbye
 	label agreed
 	`	"Your door," the Voice says to you, when they have all gone. "I can lift the comb. I'll hold it for as long as you want." There is a pause. "You said that I could come with you. You were going to, weren't you? You'd really have done it." It sounds pleased. "I'm not going to hold you to it. I've got somebody coming in the morning about rain."`
@@ -288,7 +295,7 @@ mission "Far Worlds: One Tooth"
 			action
 				set "far: finch stays"
 				"far: order" ++
-			`	He looks at the lock. He looks at Ysa, who bought her first pair of good shoes with his money, and then bought him a hat.`
+			`	He looks at the lock. He looks at Ysa, for whom he once bought a pair of shoes, and who once bought him a hat.`
 			`	"What would I say to them?" asks the ninth Gardener.`
 			`	"I expect that you'd start with 'I don't know,'" says Ysa. She takes the suitcase out of his hand. He lets her. He goes back up the ramp behind her, very slowly, like somebody going up to the front of a class.`
 				goto ysa
@@ -303,7 +310,7 @@ mission "Far Worlds: One Tooth"
 			branch come
 				"far: ysa trust" >= 9
 			`	Ysa hangs her coat on the hook beside the big lamp, where it used to hang. "Somebody's got to keep it lit," she says. "There'll be people going the other way, now." She kisses you on the cheek. "Say something before you go. Go on. Anything. Take your scarf off."`
-			`	You take off the veil, and lay it on the bench. "Thank you for the shoes," you say, in your own voice. Two dockhands look up, and look at each other, and one of them shrugs. It is only a captain, saying something to the lamp keeper.`
+			`	You take off the veil, and lay it on the bench. "Thank you for the tea," you say, in your own voice. Two dockhands look up, and look at each other, and one of them shrugs. It is only a captain, saying something to the lamp keeper.`
 				goto last
 			label come
 			action

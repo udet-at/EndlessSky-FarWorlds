@@ -22,6 +22,7 @@ planet "Selvage Light"
 		to display
 			has "far: way open"
 	spaceport "The docks are clean, slow, and lit in amber. Lamplighters in quilted coats trade rope, tea, and gossip that they are careful to describe as 'only what I saw.' Out here, saying what will happen is considered bad manners. Saying what the Voice says will happen is considered worse."
+	spaceport "	You know everything on the outfitter's shelves. The thrusters have the same numbers on them that they have at home. 'We came here in something,' says the clerk. 'We have been making copies of it ever since. Copies of the copies, by now.' He runs his thumb along a weld, a little shyly. 'Is it a good one, the real one?'"
 	spaceport "	Every bench in the waiting hall faces the great window. You ask a woman why. 'In case,' she says."
 		to display
 			not "far: way open"
@@ -87,7 +88,7 @@ planet "The Exchange"
 	attributes "far worlds" "far exchange" station trade "far market"
 	landscape land/station11
 	description "In a country where the future is read aloud every morning, the only thing left to trade is the few minutes before everybody else hears it. The Exchange is built around those minutes. It is a cylinder three kilometers long. The trading floor lines the whole inner surface, so that the brokers opposite are standing on your sky and can read your lips from there with a good glass."
-	description "	Nobody raises their voice. There are eleven kinds of silence on the floor, and each of them is a bid."
+	description "	Nobody raises their voice. There are fourteen kinds of silence on the floor, and each of them is a bid."
 	description "	Since the towers went quiet the brokers have had to guess like anyone else. Two of the great houses have closed. A third has hired a woman who reads tea leaves, and has quietly outperformed the rest."
 		to display
 			or
@@ -120,7 +121,7 @@ planet "Forfeit"
 	landscape land/lava8
 	description "Debt in the Exchange does not expire. It is folded, packaged, sold, and finally sent to Forfeit, where it is worked off in the sulfur fields at a rate that has been calculated with great care. Nobody on Forfeit is a prisoner. The word is used on a sign at the gate, twice, in the sentence explaining that they are not."
 	description "	The sunsets are spectacular. That is on the sign as well."
-	spaceport "The arrivals hall is comfortable, air-conditioned, and designed so that visitors never have to look at a window. A clerk with a kind face offers you a brochure. The typical bond is eleven years. The brochure is careful to say 'typical.'"
+	spaceport "The arrivals hall is comfortable, air-conditioned, and designed so that visitors never have to look at a window. A clerk with a kind face offers you a brochure. The typical bond is twelve years. The brochure is careful to say 'typical.'"
 	bribe 0.02
 	security .5
 
@@ -143,7 +144,19 @@ planet "Tillage"
 				has "far: ending silence"
 				has "far: ending waking"
 				has "far: ending flip"
+	spaceport "Grain elevators, cicadas, and a loudspeaker on a pole. Every morning at six the loudspeaker tells the farmers what the day will do. There is always a small crowd at six, holding coffee, looking up."
+		to display
+			not "far: ending silence"
+			not "far: ending waking"
+			not "far: ending flip"
+			not "far: ending good piece"
 	spaceport "Grain elevators, cicadas, and a loudspeaker on a pole. Every morning at six the loudspeaker used to tell the farmers what the day would do. There is still a small crowd at six, holding coffee, looking up."
+		to display
+			or
+				has "far: ending silence"
+				has "far: ending waking"
+				has "far: ending flip"
+				has "far: ending good piece"
 	spaceport "	You catch yourself holding your breath each time it crackles. The voice on the recording is yours."
 		to display
 			not "far: ending silence"
@@ -217,7 +230,7 @@ planet "Tenor Yards"
 	description "The dry docks of Tenor Yards have been opened to space along a third of their length. The edges of the metal curl outward, like petals. Work goes on in what is left. The shipwrights have taken to measuring everything twice, and they do it without speaking to one another."
 		to display
 			has "far: yards bombed"
-	description "	Beside the main lock there is a steel plate with thirty-eight names on it. There is room at the bottom for more."
+	description "	Beside the main lock there is a steel plate with thirty-nine names on it. There is room at the bottom for more."
 		to display
 			has "far: yards bombed"
 			not "far: yards emptied"
@@ -278,14 +291,14 @@ planet "The Choir"
 	port "Pilgrims' Stair"
 		recharges all
 		services "offers missions"
-		description "There is water, and fuel, and a stone bench. On the wall beside the inner door, eleven generations of High Cantors have each written the first thing that the Voice ever said to them. Most of them wrote some form of 'Come in.' One of them wrote 'Mind the step.'"
+		description "There is water, and fuel, and a stone bench. On the wall beside the inner door, nine generations of High Cantors have each written the first thing that the Voice ever said to them. Most of them wrote some form of 'Come in.' One of them wrote 'Mind the step.'"
 	security 0
 	bribe 0
 
 planet "Deep Quiet"
 	attributes "far worlds" "ithri space" "far ocean"
 	landscape land/snow39
-	description "The ice is eleven kilometers thick, blue, and never still. Underneath is an ocean that has not seen a star since before there were eyes. The Ithri live there. Living may not be the word: for two hundred years nearly all of them have been asleep, forty thousand to a chamber, dreaming in rows. What they have been dreaming is arithmetic."
+	description "The ice is eleven kilometers thick, blue, and never still. Underneath is an ocean that has not seen a star since before there were eyes. The Ithri live there. Living may not be the word: for two hundred years nearly all of them have been asleep, thirty thousand to a chamber, dreaming in rows. What they have been dreaming is arithmetic."
 		to display
 			not "far: ithri massacre"
 			not "far: ending waking"

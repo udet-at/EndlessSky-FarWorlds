@@ -22,8 +22,9 @@ start "far worlds"
 	conversation
 		`The war has been over for long enough that people have started to be nostalgic about it. You were in it from the beginning. You were there when the Pug came, and when they left again, all in one night, as if somebody had called them in for supper. Nobody ever did find out what they had wanted.`
 		`	You sold most of the fleet. You kept one ship, the first one that you had ever bought with your own money and not regretted, and had her refitted at Luna until there was hardly a bolt of the original left. The yard foreman asked you whether it was still the same ship. You have thought about that more than you expected to.`
-		`	She is called the`
+		`	She is called the "Second Draft." The registry has sent a form, and there is a line at the bottom of the form for the owner's name. You have signed it a thousand times. You sign it again:`
 		name
+		`	You find that you are looking at your own signature. You could not say why. It is a perfectly good signature.`
 		`	This morning you took possession of her. There is a mug in the galley that you do not remember buying. There is a brand-new logbook on the console, with a cracked spine.`
 
 mission "Far Worlds: After the War"

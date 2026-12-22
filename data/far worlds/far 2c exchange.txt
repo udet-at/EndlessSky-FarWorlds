@@ -4,10 +4,13 @@ mission "Far Worlds: Be Seen"
 	name "Be Seen"
 	description "Lucan Sey wants you to go to <destination>, buy one sack of grain at noon, and look worried. That is all."
 	landing
+	repeat
 	source "The Exchange"
 	destination "Contango"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
+		"Far Worlds: Be Seen: offered" == "Far Worlds: Be Seen: aborted"
 		has "Far Worlds: Lead: The Exchange: done"
 		not "far: war"
 	to fail
@@ -42,6 +45,10 @@ mission "Far Worlds: Be Seen"
 	on accept
 		log "People" "Lucan Sey" `A broker on the Exchange, with a narrow face and very good shoes. He noticed me within nine hours of my arrival, purely by the way that prices moved. He has never told me a lie. I find that I do not trust him any the more for it.`
 		log "Factions" "The Exchange" `They trade in the few minutes before everybody else knows. What other people do for the love of the Voice, or the hatred of it, they do for four percent.`
+	to complete
+		"Far Worlds: Taken: active" == 0
+	on visit
+		dialog `Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
 	on complete
 		"reputation: Far Exchange" += 5
 		conversation
@@ -105,14 +112,21 @@ mission "Far Worlds: The Other Captain"
 	name "The Other Captain"
 	description "A man named Ansel Roake came to the Far Worlds from outside, eleven years before you did. He is working off his debts in the sulfur fields on <destination>."
 	landing
+	repeat
 	source "Contango"
 	destination "Forfeit"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
+		"Far Worlds: The Other Captain: offered" == "Far Worlds: The Other Captain: aborted"
 		has "Far Worlds: Be Seen: done"
 		not "far: war"
 	to fail
 		has "far: war"
+	to complete
+		"Far Worlds: Taken: active" == 0
+	on visit
+		dialog `Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
 	on complete
 		set "far: met roake"
 		"far: clues" ++
@@ -213,6 +227,7 @@ mission "Far Worlds: The Patient Buyer"
 	destination "The Exchange"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
 		has "Far Worlds: The Other Captain: done"
 		not "far: war"
 	to fail
@@ -236,6 +251,10 @@ mission "Far Worlds: The Patient Buyer"
 	on fail
 		set "far: exchange done"
 		"far: threads" ++
+	to complete
+		"Far Worlds: Taken: active" == 0
+	on visit
+		dialog `Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
 	on complete
 		set "far: exchange done"
 		set "far: finch suspected"
@@ -277,6 +296,11 @@ mission "Far Worlds: The Patient Buyer"
 			`	The archive on Colophon. An archivist who never shakes hands. You find that you are trying to remember whether you ever actually saw him take a sip of that tea.`
 				to display
 					not "far: saw the cup"
+					not "far: finch known"
 			`	The archive on Colophon. An archivist who never shakes hands. A row of used cups on a shelf, every one of them with a dark ring just below the brim, where somebody had let it go cold.`
 				to display
 					has "far: saw the cup"
+					not "far: finch known"
+			`	You know who it was, of course. He has already taken off his gloves for you. He did not mention this. You wonder what else he happened to be out of the room for.`
+				to display
+					has "far: finch known"

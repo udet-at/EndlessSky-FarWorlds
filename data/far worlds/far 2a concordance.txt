@@ -8,6 +8,7 @@ mission "Far Worlds: A Dull Convoy"
 	destination "Vesper"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
 		has "Far Worlds: Lead: Canticle: done"
 		not "far: war"
 	to fail
@@ -41,13 +42,21 @@ mission "Far Worlds: A Dull Convoy"
 	on enter "Evensong"
 		dialog `The attack comes from behind the moon. "They have red crosses on them!" somebody is shouting on the open channel. A very young man answers, "Yeah? Ask me what I rolled!"`
 	on visit
-		dialog `One of the hospital ships has not arrived in the system yet. You had better wait for it.`
+		conversation
+			`One of the hospital ships has not arrived in the system yet. You had better wait for it.`
+				to display
+					"Far Worlds: Taken: active" == 0
+			`Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
+				to display
+					has "Far Worlds: Taken: active"
 	on fail
 		set "far: convoy lost"
 		"far: static" ++
 		dialog
-			`The channel is full of voices, and then it is not. In the morning, four hundred and nine towers will announce that the hospital ships were delayed by weather.`
+			`The hospital ships will not be coming. In the morning it will be announced that they were delayed by weather.`
 			`	A message from Achterberg is waiting for you. It says only, "Come and see me anyway."`
+	to complete
+		"Far Worlds: Taken: active" == 0
 	on complete
 		payment 160000
 		"reputation: Concordance" += 5
@@ -96,6 +105,7 @@ mission "Far Worlds: The Unforeseen"
 	destination "The Quiet House"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
 		or
 			has "Far Worlds: A Dull Convoy: done"
 			has "Far Worlds: A Dull Convoy: failed"
@@ -138,6 +148,9 @@ mission "Far Worlds: The Unforeseen"
 			`	Pell comes up the ramp, wipes her feet, and looks around. "Which seat is the best one?" she says.`
 			`	"That one," says Ysa, and gives it to her.`
 				accept
+	on abort
+		set "far: pell refused"
+		dialog `You take Pell back to where you found her. Somebody from the regular transport comes to collect her. She shakes hands with both of you. "It's all right," she tells Ysa. "It was the best seat, though."`
 	on enter "Responsory"
 		conversation
 			`Pell has been on board for a day and a half. She has reorganized the galley. She has beaten Ysa at cards. She has asked you nineteen questions about hyperspace, and has written down the answers in a very small notebook, with a column for the ones that she does not believe.`
@@ -166,6 +179,10 @@ mission "Far Worlds: The Unforeseen"
 			`	She thinks it over with great care. "Is there a school?" she says.`
 			`	Ysa has already begun to work out the course for Whim. She is humming.`
 				accept
+	to complete
+		"Far Worlds: Taken: active" == 0
+	on visit
+		dialog `Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
 	on complete
 		conversation
 			`The snow is blue in the evening light. The warden meets you at the gate in person, with a lantern and a tray. There is soup on the tray, in three bowls. It is excellent soup.`
@@ -257,7 +274,18 @@ mission "Far Worlds: Somewhere Unwritten"
 			`Quill looks at Pell. Pell looks at Quill.`
 			`	"Can she cook?" says Quill.`
 			`	"Not yet," says Pell. "Can you?"`
-			`	Out comes the coin. "Heads, she stays," says Quill, and it goes up, and it comes down, and it is heads. Somebody finds a pair of dice small enough for a child's pocket. Somebody else is already explaining to her how the street numbers work, and she is already explaining to him why that is stupid.`
+			`	Out comes the coin. "Heads, she stays," says Quill, and it goes up, and it comes down, and it is heads.`
+				to display
+					not "far: coin owned"
+					not "far: coin thrown"
+					not "far: coin exposed"
+			`	Quill's hand goes to her pocket, and stops there. It comes out again empty. "She stays," says Quill. She looks slightly surprised at how short a sentence it was.`
+				to display
+					or
+						has "far: coin owned"
+						has "far: coin thrown"
+						has "far: coin exposed"
+			`	Somebody finds a pair of dice small enough for a child's pocket. Somebody else is already explaining to her how the street numbers work, and she is already explaining to him why that is stupid.`
 			`	You are halfway back to the ship when there are footsteps behind you. She has run all the way without a coat. She pushes something into your hand: a single red mitten. "You keep one, and I'll keep the other," says Pell. "Then we'll have to do something about it eventually."`
 			choice
 				`	"That's a good system."`
@@ -281,6 +309,7 @@ mission "Far Worlds: Word from Achterberg"
 	destination "Canticle"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
 		or
 			has "far: pell free"
 			has "far: pell refused"
@@ -308,6 +337,7 @@ mission "Far Worlds: Grace Note"
 	destination "Canticle"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
 		or
 			has "far: pell delivered"
 			has "far: pell free"
@@ -341,14 +371,22 @@ mission "Far Worlds: Grace Note"
 			`	The second envelope has come from the Choir. It holds the sheet of paper that the High Cantor carries out of the nave every day: the true words, exactly as they were spoken.`
 			`	It is blank.`
 			choice
-				`	(Turn it over.)`
+				`	(Turn it over. There is nothing on the back, either.)`
 				`	"How long has it been like this?"`
 			action
 				"far: clues" ++
 				set "far: blank page"
 			`	"Always," whispers the courier. "Ever since I started. I thought that perhaps you had to be holy."`
 	on visit
-		dialog `You have not found out yet what the Grace Note is carrying. It is adrift in the Responsory system.`
+		conversation
+			`You have not found out yet what the Grace Note is carrying. It is adrift in the Responsory system.`
+				to display
+					"Far Worlds: Taken: active" == 0
+			`Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
+				to display
+					has "Far Worlds: Taken: active"
+	to complete
+		"Far Worlds: Taken: active" == 0
 	on complete
 		"far: threads" ++
 		set "far: concordance done"

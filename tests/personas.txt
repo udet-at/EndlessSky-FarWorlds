@@ -1,0 +1,183 @@
+persona "shepherd-waking"
+	noise .3
+	want `"far: mercy" +` 3
+	want `"far: ysa trust" +` 1
+	want `path waking` 60
+	want `far: solved` 30
+	want `"far: arbor table"` 40
+	want `"far: arbor cups"` 40
+	want `"far: cradle"` 10
+	want `raid join` -30
+	want `voice aboard` 2
+persona "shepherd-harmony"
+	noise .3
+	want `"far: mercy" +` 2
+	want `"far: order" +` 2
+	want `path harmony` 60
+	want `harmony reformed` 20
+	want `finch ally` 4
+persona "auditor-absolute"
+	noise .3
+	want `"far: order" +` 3
+	want `"far: ledger" +` 1
+	want `echo auditor` 10
+	want `path harmony` 60
+	want `harmony absolute` 20
+persona "rebel-silence"
+	noise .3
+	want `"far: liberty" +` 3
+	want `"far: defies" +` 1
+	want `echo gambler` 10
+	want `path silence` 60
+	want `coin exposed` 6
+persona "zealot-silence"
+	noise .3
+	want `"far: liberty" +` 2
+	want `"far: mercy" +` -2
+	want `raid join` 30
+	want `yards bombed` 6
+	want `path silence` 60
+persona "tyrant-dominion"
+	noise .3
+	want `"far: ambition" +` 4
+	want `"far: mercy" +` -1
+	want `coin owned` 10
+	want `dahl owned` 10
+	want `path dominion` 60
+persona "mercenary-piece"
+	noise .3
+	want `"far: ledger" +` 4
+	want `payment` 1
+	want `path good piece` 60
+persona "trickster-flip"
+	noise .3
+	want `"far: defies" +` 2
+	want `"far: doubts" +` 2
+	want `"far: calibration" +` -20
+	want `lied about the wrench` 5
+	want `warned the voice` 5
+	want `stone shown` -10
+	want `path flip` 60
+persona "coward-walkaway"
+	noise .3
+	want `"far: obeys" +` 3
+	want `"far: decided" = 1` 20
+	want `ending walk away` 60
+persona "nurse"
+	noise 1
+	want `"far: mercy" +` 2
+	want `far: solved` 30
+	want `"far: arbor table"` 40
+	want `"far: arbor cups"` 40
+	want `pell released` 20
+	want `decided" = 4` 30
+	want `decided" = 3` 30
+	want `raid join` -30
+	want `path waking` 40
+persona "gambler-fuzz"
+	noise 8
+	want `echo gambler` 20
+	want `path flip` 10
+	want `path good piece` 5
+persona "auditor-fuzz"
+	noise 8
+	want `echo auditor` 20
+	want `path dominion` 10
+	want `path harmony` 5
+persona "loser"
+	noise 1
+	lose .9
+	want `"far: mercy" +` 1
+persona "reluctant"
+	noise 2
+	skip .5
+	want `"far: defies" +` 2
+persona "fuzz"
+	noise 30
+	lose .3
+	skip .2
+persona "fz-waking"
+	noise 6
+	lose .2
+	skip .1
+	want `path waking` 300
+	want `far: solved` 60
+	want `"far: arbor table"` 80
+	want `"far: arbor cups"` 80
+	want `raid join` -80
+	want `"far: cradle"` 60
+persona "fz-harmony"
+	noise 6
+	lose .2
+	skip .1
+	want `path harmony` 300
+persona "fz-silence"
+	noise 6
+	lose .2
+	skip .1
+	want `path silence` 300
+persona "fz-dominion"
+	noise 6
+	lose .2
+	skip .1
+	want `path dominion` 300
+persona "fz-good-piece"
+	noise 6
+	lose .2
+	skip .1
+	want `path good piece` 300
+persona "fz-flip"
+	noise 6
+	lose .2
+	skip .1
+	want `path flip` 300
+	want `calibration" +` -40
+	want `stone shown` -40
+	want `finch ally` 10
+persona "fz-walk"
+	noise 6
+	want `ending walk away` 300
+	want `decided" = 1` 5
+persona "sold-soul"
+	noise 3
+	want `"far: ambition" +` 3
+	want `far: solved` 60
+	want `"far: arbor table"` 80
+	want `"far: arbor cups"` 80
+	want `raid join` 60
+	want `massacre` 60
+	want `path dominion` 200
+persona "keeps-the-stone"
+	noise 4
+	want `"Unaccounted Stone" -1` 20
+	want `path flip` 300
+	want `calibration" +` -40
+	want `stone shown` 40
+	want `finch ally` 60
+persona "second-thoughts"
+	noise 4
+	want `"far: mercy" +` 1
+	want `pell delivered` 40
+	want `pell released` -40
+	want `quiet house open` 20
+	want `raid join` 60
+	want `massacre` -60
+	want `raid balked` 60
+	want `far: solved` 60
+	want `"far: arbor table"` 80
+	want `"far: arbor cups"` 80
+	want `"far: cradle"` 60
+	want `path waking` 200
+persona "quitter"
+	noise 5
+	abort .08
+persona "serial-quitter"
+	noise 5
+	abort .25
+# Lets most things lie, so that the war and the Voice overtake them.
+persona "drifter"
+	noise 3
+	skip .85
+persona "dawdler"
+	noise 3
+	skip .55

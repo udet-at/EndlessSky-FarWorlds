@@ -18,7 +18,7 @@ mission "Far Worlds: First Light"
 			`This is not Deneb.`
 			`	You come out spinning, with every alarm on the board lit up. By the time that you have the ship steady there is nothing behind you. It is not that the wormhole has closed. There is no wormhole there, nor any sign that there ever was one. You fly through the place where it ought to be, twice.`
 			`	The door is where you left it. You had left it on the other side.`
-			`	The navigation computer looks at the stars for eleven minutes. Then it displays a message that you have never seen before, in a plain gray box, as if it were embarrassed. "NO MATCH."`
+			`	The navigation computer looks at the stars for a quarter of an hour. Then it displays a message that you have never seen before, in a plain gray box, as if it were embarrassed. "NO MATCH."`
 			`	There is one station in the system. It is a lamp the size of a cathedral, turning slowly, with a ring of docks around its foot. After a while the radio clicks.`
 			`	"Unidentified ship, this is Selvage Light." It is a man's voice, tired and polite. "I have you coming in from outward. There isn't any outward. I would be obliged if you could tell me where you came from."`
 			choice
@@ -288,10 +288,12 @@ mission "Far Worlds: Lead: Canticle"
 	name "Those Who Serve It"
 	description "Abelard Finch thinks that a Proctor of the Concordance named Naveen Achterberg may be able to help you to reach the Voice. You can find him on <destination>."
 	landing
+	repeat
 	source "Colophon"
 	destination "Canticle"
 	clearance
 	to offer
+		"Far Worlds: Lead: Canticle: offered" == "Far Worlds: Lead: Canticle: aborted"
 		has "Far Worlds: A Borrowed Voice: done"
 		not "far: finale"
 	to fail
@@ -306,7 +308,7 @@ mission "Far Worlds: Lead: Canticle"
 			`	Four hundred and nine towers clear their throats. The crowd in the great square goes quiet. Thousands of people tilt their faces up, like flowers. Then your own voice rolls out over the roofs, a little rough, a little amused, from everywhere at once.`
 			`	"Good evening. It has been a good day. There is a boy on Lamp Street who has not told his mother yet. He will do it tonight, and she will be kind. Tomorrow there will be rain."`
 			`	"<far greeting>"`
-			`	"<far reply>" says the crowd, all together, and somebody near you is crying from sheer happiness.`
+			`	"<far reply>" The crowd says it all together, and somebody near you is crying from sheer happiness.`
 			`	Ysa's lips have been moving in time with it. She stops when she sees you looking.`
 			`	Proctor Naveen Achterberg has an office under one of the towers, with a cot in it, and a drawer full of children's mittens. He is a broad, slow man, and he looks as though he has not slept since spring. He embraces Ysa without a word. Then he looks at you, and at the gray collar.`
 			`	"You have a complaint of the throat," he says at last. "I'm not going to ask about it. A Proctor who asks has to write down the answer." He takes a sheet of paper out of his desk. "Ysa says that you want to be let into the Choir. I can't do that. I couldn't get in myself. But I can tell you why I would like somebody to. The Reading for last Tuesday said that all was well on Lantern. I have a cousin on Lantern. All was not well."`
@@ -320,10 +322,12 @@ mission "Far Worlds: Lead: Whim"
 	name "Those Who Hate It"
 	description "Abelard Finch thinks that the Unread may be able to help you to reach the Voice. Look for a woman named Quill on <destination>."
 	landing
+	repeat
 	source "Colophon"
 	destination "Whim"
 	clearance
 	to offer
+		"Far Worlds: Lead: Whim: offered" == "Far Worlds: Lead: Whim: aborted"
 		has "Far Worlds: A Borrowed Voice: done"
 		not "far: finale"
 	to fail
@@ -336,7 +340,7 @@ mission "Far Worlds: Lead: Whim"
 		conversation
 			`There is no traffic control on <planet>. A woman on the roof of the port office draws a card, looks at it, and points you to a landing pad by firing a flare at it.`
 			`	It is raining. By every door there is a nail, and from every nail hangs a pair of dice. You ask three people where you can find Quill. The first one flips a coin and tells you to go left. The second flips a coin and tells you to go right. The third flips a coin and says, "I'm Quill."`
-			`	She is sixty or so, small and weathered, with a pilot's squint and a man's coat. She leads you to a table under a tarpaulin, sits down across from you, and lays a coin on the wood between you. It is large, and old, and worn nearly smooth.`
+			`	She is fifty or so, small and weathered, with a pilot's squint and a man's coat. She leads you to a table under a tarpaulin, sits down across from you, and lays a coin on the wood between you. It is large, and old, and worn nearly smooth.`
 			`	"I know what you are," she says. "I've got friends at Selvage. No, leave your collar on, there are people eating. This is how we do it. Nobody out here is ever going to tell you what happens next, because nobody knows, because we make sure of it. Every single thing that matters goes on the coin. Heads, I hear you out. Tails, I shoot you under the table. I've got the gun out already. Nothing personal."`
 			choice
 				`	"Go ahead."`
@@ -369,10 +373,12 @@ mission "Far Worlds: Lead: The Exchange"
 	name "Those Who Watch"
 	description "Abelard Finch thinks that a broker named Lucan Sey may be able to help you to reach the Voice. Go to <destination>, and ask to be seen."
 	landing
+	repeat
 	source "Colophon"
 	destination "The Exchange"
 	clearance
 	to offer
+		"Far Worlds: Lead: The Exchange: offered" == "Far Worlds: Lead: The Exchange: aborted"
 		has "Far Worlds: A Borrowed Voice: done"
 		not "far: finale"
 	to fail

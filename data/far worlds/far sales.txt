@@ -3,8 +3,6 @@
 shipyard "Far Verge Ships"
 	"Lamplighter"
 	"Bill of Lading"
-	"Star Barge"
-	"Freighter"
 
 shipyard "Far Concordance Ships"
 	"Chantry"
@@ -14,14 +12,10 @@ shipyard "Far Concordance Ships"
 shipyard "Far Exchange Ships"
 	"Arbitrage"
 	"Bill of Lading"
-	"Clipper"
-	"Behemoth"
 
 shipyard "Far Unread Ships"
 	"Loaded Die"
 	"Long Odds"
-	"Fury"
-	"Berserker"
 
 outfitter "Far Common Outfits"
 	"Energy Blaster"

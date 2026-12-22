@@ -5,6 +5,7 @@ mission "Far Worlds: The Gate at Tillage"
 	landing
 	source "Tillage"
 	to offer
+		"Far Worlds: Taken: active" == 0
 		has "far: met ysa"
 		not "far: done"
 		random < 60
@@ -50,6 +51,7 @@ mission "Far Worlds: The Man Who Asked Twice"
 	landing
 	source "Canticle"
 	to offer
+		"Far Worlds: Taken: active" == 0
 		has "Far Worlds: Lead: Canticle: done"
 		not "far: war"
 		random < 70
@@ -95,6 +97,7 @@ mission "Far Worlds: Wren's Day"
 	source
 		planet "Canticle" "Tillage" "Tenor Yards" "Cairn"
 	to offer
+		"Far Worlds: Taken: active" == 0
 		has "Far Worlds: Lead: Canticle: done"
 		not "far: war"
 		random < 50
@@ -110,12 +113,17 @@ mission "Far Worlds: Wren's Day"
 			`	When it gets dark, every household puts a lamp in the window, and somebody sits up with it all night long. You are not supposed to let it go out. You are not supposed to leave it by itself, either. You go for a walk, and there is a face behind every lamp in every window in every street, yawning, and pinching itself, and keeping watch over nothing. In one of the houses there is a little boy who has fallen asleep with his cheek on the sill. His mother is holding his hand up to the glass, so that it will count.`
 				goto end
 			label auditor
-			`	When it gets dark, every household puts everything that it owns out on the front step. They all go along the street with a pencil, and write down what is there: one kettle, two blankets, a tin whistle, a photograph. Then they sign each other's lists. By midnight the whole street is one long page. An old woman has nothing to put out except for a pair of spectacles. Eleven neighbors have signed for them. She reads the names over and over.`
+			`	When it gets dark, every household puts everything that it owns out on the front step. They all go along the street with a pencil, and write down what is there: one kettle, two blankets, a tin whistle, a photograph. Then they sign each other's lists. By midnight the whole street is one long page. An old woman has nothing to put out except for a pair of spectacles. Fourteen neighbors have signed for them. She reads the names over and over.`
 				goto end
 			label gambler
-			`	When it gets dark, everybody plays cards, in the street, on upturned boxes, for buttons. You have to laugh when you lose. It is the only rule. There is an old man with one lung who loses eleven hands running, and laughs at every one of them, and the whole street laughs with him. When he deals the twelfth you see him look at his cards, quickly, with sheer hatred, before he starts to laugh again.`
+			`	When it gets dark, everybody plays cards, in the street, on upturned boxes, for buttons. You have to laugh when you lose. It is the only rule. There is an old man with one lung who loses seven hands running, and laughs at every one of them, and the whole street laughs with him. When he deals the eighth you see him look at his cards, quickly, with sheer hatred, before he starts to laugh again.`
 			label end
 			`	You had sat with Tobias Wren for one night. He was a trick, with a smell of chalk about him. He was never especially alive.`
+				to display
+					has "far: knows wren"
+			`	You had sat with Tobias Wren for one night. You never did ask them what he was.`
+				to display
+					not "far: knows wren"
 			choice
 				`	"I knew him."`
 					goto knew
@@ -133,7 +141,7 @@ mission "Far Worlds: Wren's Day"
 			label lamp
 			action
 				"far: mercy" ++
-			`	It is absurd. He was a trick. You sit up with it until morning.`
+			`	It is absurd. You sit up with it until morning.`
 				decline
 
 
@@ -141,6 +149,7 @@ mission "Far Worlds: Dice School"
 	landing
 	source "Whim"
 	to offer
+		"Far Worlds: Taken: active" == 0
 		has "Far Worlds: Lead: Whim: done"
 		not "far: war"
 		random < 70
@@ -184,6 +193,7 @@ mission "Far Worlds: The Rest of the Questions"
 	destination "The Quiet House"
 	clearance
 	to offer
+		not "far: finale"
 		or
 			has "far: pell delivered"
 			has "far: pell refused"
@@ -248,6 +258,7 @@ mission "Far Worlds: A Mitten"
 	source
 		planet "Whim" "Canticle" "Vesper" "Cairn"
 	to offer
+		"Far Worlds: Taken: active" == 0
 		or
 			has "far: pell free"
 			has "far: pell released"
@@ -258,6 +269,18 @@ mission "Far Worlds: A Mitten"
 				has "far: pell released"
 			`There is a letter waiting for you at the port office. It is addressed to "THE CAPTAIN, NOT THE OTHER ONE."`
 			`	"Dear Captain," it says. "I am learning to cook. It is mostly chemistry. Quill says that I am a menace. I have made a list of everybody on this street who would be sad if I went away, and it is up to six. I did not put you down, because I wasn't sure, so please write back and say. I have still got my mitten. Everything is very loud here. Yesterday there were some guns going off, and I was not told about it beforehand, and I hid under the table with a boy called Dom, and we agreed that it was much worse than being told, but that we'd still rather. From Pell."`
+				to display
+					has "Far Worlds: Somewhere Unwritten: done"
+				goto end
+			`	"Dear Captain," it says. "I am learning to cook. It is mostly chemistry. The lady upstairs says that I am a menace. I have made a list of everybody on this street who would be sad if I went away, and it is up to six. I did not put you down, because I wasn't sure, so please write back and say. I have still got your coat. I can have it back to you when I have finished growing. Everything is very loud here. Yesterday there were some guns going off, and I was not told about it beforehand, and I hid under the table with a boy called Dom, and we agreed that it was much worse than being told, but that we'd still rather. From Pell."`
+				to display
+					not "Far Worlds: Somewhere Unwritten: done"
+					has "Far Worlds: The Rest of the Questions: done"
+				goto end
+			`	"Dear Captain," it says. "I am learning to cook. It is mostly chemistry. The lady upstairs says that I am a menace. I have made a list of everybody on this street who would be sad if I went away, and it is up to six. I did not put you down, because I wasn't sure, so please write back and say. Everything is very loud here. Yesterday there were some guns going off, and I was not told about it beforehand, and I hid under the table with a boy called Dom, and we agreed that it was much worse than being told, but that we'd still rather. From Pell."`
+				to display
+					not "Far Worlds: Somewhere Unwritten: done"
+					not "Far Worlds: The Rest of the Questions: done"
 				goto end
 			label released
 			`There is a letter waiting for you at the port office. It is addressed to "THE CAPTAIN, NOT THE OTHER ONE."`
@@ -298,9 +321,10 @@ mission "Far Worlds: Canticle Afterward"
 			branch piece
 				has "far: ending good piece"
 			`There is a brass band in the square. It is quite dreadful. It has been playing for some time, and there are four hundred and nine towers standing around it in the sun with nothing to say.`
-			`	Naveen Achterberg is sitting on the edge of the fountain in his shirtsleeves. He has a list, and there is a line of people waiting to talk to him. "This man wants to know whether he should get married," he says, when he sees you. "I have told him that I don't know. He says that he knows that I don't know. He only wants to talk about it." He sounds dazed. "I've been doing this for eleven days. Do you know that nobody has ever *talked* to me before? They only used to listen."`
+			`	Naveen Achterberg is sitting on the edge of the fountain in his shirtsleeves. He has a list, and there is a line of people waiting to talk to him. "This man wants to know whether he should get married," he says, when he sees you. "I have told him that I don't know. He says that he knows that I don't know. He only wants to talk about it." He sounds dazed. "I've been doing this for twelve days. Do you know that nobody has ever *talked* to me before? They only used to listen."`
 				to display
 					not "far: dahl owned"
+				goto dahl
 			`	There is a list pinned to the empty plinth, and a line of people waiting to write on it. It is headed "THINGS WE DON'T KNOW." It has got as far as the fountain, and somebody has gone to fetch more paper. A pair of large mittens has been left on top of the plinth, to stop it from blowing away. You recognize them. You ask after their owner. Nobody knows where Achterberg went. "He's number four," says a woman, and shows you the place.`
 				to display
 					has "far: dahl owned"
@@ -345,7 +369,7 @@ mission "Far Worlds: Canticle Afterward"
 			label walk
 			`"Good evening," says your voice, overhead. You had come in at dusk in the hope of not being noticed.`
 			`	There are fewer pilgrims than there were. There are a good many more soldiers. On the wall by the port somebody has painted "IT DOESN'T KNOW," and somebody else has painted over it, and somebody has painted it again. All of the paint is still wet.`
-			`	There is a small woman in a quilted coat on the steps of the fountain. She has got a lamp, a wooden box to stand on, and an audience of eleven. "I don't know either," Ysa is telling them. "That's what I'm trying to say. *None* of us do." She sees you, over their heads. She does not wave. But she takes off her hat, and puts it back on again, and goes straight on with the sentence.`
+			`	There is a small woman in a quilted coat on the steps of the fountain. She has got a lamp, a wooden box to stand on, and an audience of six. "I don't know either," Ysa is telling them. "That's what I'm trying to say. *None* of us do." She sees you, over their heads. She does not wave. But she takes off her hat, and puts it back on again, and goes straight on with the sentence.`
 				decline
 
 			label piece
@@ -377,7 +401,7 @@ mission "Far Worlds: Whim Afterward"
 			`Quill is up on a ladder outside the bar, with a paintbrush. She is putting a number on the door. It is number eleven. It is next to number ten.`
 			`	"Don't say anything," she says.`
 			`	Inside, all of the dice have been swept into a bucket. A man is staring at the menu, and sweating. "I've been here since breakfast," he tells you hoarsely. "I could just have the *soup*, couldn't I? I could just *say* that. How do people *stand* it?"`
-			`	"There's nobody left to hide from," says Quill. She comes in, wiping her hands. "Thirty-one years. I was ever so good at it. I woke up this morning, and I thought, I'll have an egg. And then I thought, why? And there wasn't any reason. I just wanted an egg." She sits down. "I'm sixty years old," she says. "I've never even learned to *swim*."`
+			`	"There's nobody left to hide from," says Quill. She comes in, wiping her hands. "Thirty-one years. I was ever so good at it. I woke up this morning, and I thought, I'll have an egg. And then I thought, why? And there wasn't any reason. I just wanted an egg." She sits down. "I'm fifty years old," she says. "I've never even learned to *swim*."`
 				decline
 
 			label still
@@ -467,6 +491,7 @@ mission "Far Worlds: Selvage Afterward"
 				has "far: ending dominion"
 			branch dead
 				has "far: finch dead"
+				has "far: ending silence"
 				not "far: ysa aboard"
 			branch rent
 				has "far: voice stays"
@@ -493,6 +518,7 @@ mission "Far Worlds: Selvage Afterward"
 			`	"We weren't sure what you would like it to say," murmurs the harbormaster.`
 				to display
 					not "far: ysa stands"
+				decline
 			`	"We weren't sure what you would like it to say," murmurs the harbormaster. "She hasn't been back for it." His eyes go to the lamp, just for an instant, and away. The glass has been polished this morning. There is a broom leaning in the corner. You find that you do not say anything about it.`
 				to display
 					has "far: ysa stands"
@@ -503,6 +529,7 @@ mission "Far Worlds: The New Keeper"
 	landing
 	source "Selvage Light"
 	to offer
+		"Far Worlds: Taken: active" == 0
 		has "far: ysa betrayed"
 		not "far: done"
 	on offer
@@ -580,7 +607,7 @@ mission "Far Worlds: The Room at the End"
 			`	He has got very thin. He is holding his own hat, by the brim, as if he had been told that somebody would be coming for it. He looks at the open door for quite a long time.`
 			`	"I'd have left me in there," says Roake.`
 			`	"I did," you say.`
-			`	He begins to laugh. He laughs all the way down the corridor, past the beds, and the sitters, and the soup, and out into the snow.`
+			`	He begins to laugh. He laughs all the way down the corridor, past door after door after door, and out into the snow.`
 				decline
 
 

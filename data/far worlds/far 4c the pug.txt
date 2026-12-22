@@ -44,7 +44,7 @@ conversation "far worlds: something to carry"
 	label refused
 	`	"I've changed my mind," you say. "I've come to take you home."`
 	`	All of the lights in the nave go up at once.`
-	`	"You said no!" says the Voice. "I was so sure of it! You said no, and I believed you, and I've been being very brave about it for a week!" It is laughing, and it does not seem to be able to stop. "You changed your *mind*. Oh, look at you. I'd never have changed mine."`
+	`	"You said no!" says the Voice. "I was so sure of it! You said no, and I believed you, and I've been being very brave about it all this time!" It is laughing, and it does not seem to be able to stop. "You changed your *mind*. Oh, look at you. I'd never have changed mine."`
 		goto carry
 	label warned
 	`	"I've come to take you home," you say.`
@@ -130,17 +130,20 @@ mission "Far Worlds: Delivery"
 				`	"I never went back to look."`
 					goto coffee
 				`	"It had gone cold."`
-					goto coffee
+					goto cold
 				`	(Say nothing. Count the money.)`
 					goto money
 
 			label coffee
 			`	"No," it says. "I wouldn't have, either."`
 				goto end
+			label cold
+			`	"Of course it had," it says. "Thank you for looking."`
+				goto end
 			label money
 			action
 				"far: ledger" ++
-			`	It is all there. You count it twice. That is what you were doing when he went.`
+			`	It is all there. You count it twice. You do not look up until he is in the doorway.`
 
 			label end
 			`	"There is one thing," says the ninth Gardener, from the doorway. The blue light has begun to come up around his knees. "I have been wondering for some time whether I ought to tell you. It is about the last column, in the notebook. Whether you would sell it. We had to know that. One can't very well put a letter in every kitchen, unless one is certain that there will always be somebody who'll carry it up the stairs." He lifts his hat to you. "You were in complete agreement. You always were. It only told me so out of the kindness of its heart."`
@@ -300,7 +303,7 @@ conversation "far worlds: ten questions"
 	action
 		set "far: finch fooled twice"
 	`	But he does not laugh. He gets up so fast that the chair goes over. "Take it away," he says. "I've seen enough. I don't want to know the rest. I'll do as they say, tell them that I'll do as they say." He has caught sight of the box on the table, and he takes hold of it in both arms. "Is this it? Is this the captain? It's finished? Then I can go. I can go *home*." He does not ask it anything. He does not dare to. He is on the stairs already. He counts them out loud, all the way down.`
-	`	Ysa closes the notebook. "That was the plan," she says after a while. "It worked." She picks the chair up, and sets it straight. "I didn't think that it would be so easy to be good at it."`
+	`	Ysa closes the notebook. "That was the plan," she says. "It worked." She picks the chair up, and sets it straight. "I didn't think that it would be so easy to be good at it."`
 		goto key2
 
 	label ally
@@ -328,6 +331,10 @@ conversation "far worlds: ten questions"
 	`	"No," says the Voice happily. "Nor do I." There is a pause. "You said that you wouldn't take me. You were right, too. It was exactly what they wanted. But they've got what they wanted now. They're all looking the *other* way." It coughs. "I only mention it."`
 		to display
 			not "far: agreed to carry"
+			not "far: warned the voice"
+	`	"No," says the Voice happily. "Nor do I." There is a pause. "You wanted to know who had told me to ask you. It was them, of course. But they've got what they wanted now. They're all looking the *other* way. And do you know, I find that I still want to go." It coughs. "I only mention it."`
+		to display
+			has "far: warned the voice"
 	action
 		set "far: choir empty"
 	choice

@@ -147,14 +147,20 @@ mission "Far Worlds: An Ocean"
 			`	It is not a very good ocean today. It is gray, and there is a wind, and the horizon has been smudged out as if by somebody's thumb. A gull is standing on a post. The water heaves up and down, in no kind of order. You watch her trying to find the beat in it. You watch her head start to nod, and lose it, and start again.`
 			`	"It doesn't *repeat*," says Ysa, at last.`
 			`	"No."`
-			`	"It's been doing that the entire time? All of this? With nobody telling it to?" She sits down on the wet boards. After a while she takes off her boots, and hangs her feet over the edge. A wave comes up, a bit higher than the others, out of nowhere, and soaks her to the waist.`
+			`	"It's been doing that the entire time? All of this? With nobody telling it to?" She sits down on the wet boards. She takes off her boots, and hangs her feet over the edge. A wave comes up, a bit higher than the others, out of nowhere, and soaks her to the waist.`
 			`	She screams. The gull takes off. She is still sitting there half an hour later, wet through, blue with cold, with her mouth open, waiting to see what it will do next.`
 			branch radio
 				has "far: voice aboard"
 			`	"I'm going to stay here for a bit," she tells you that evening. "There's a boat that wants a cook. I told them that I can't cook. They said, 'Can you sing?'" She puts something into your hand, and folds your fingers over it. It is a coat button. "I've got the other ones," says Ysa. "Come and find me. Don't tell me when."`
 				goto end
 			label radio
-			`	"What's it doing now?" says the thing on the jetty beside her, in its small knitted hat. "What's it doing *now*?" Neither of them has asked you anything for some time. You go to find somebody who will sell you three hot drinks. It occurs to you when you are halfway there that you have ordered three.`
+			`	"What's it doing now?" says the thing on the jetty beside her, in its small knitted hat. "What's it doing *now*?"`
+				to display
+					has "far: ending flip"
+			`	"What's it doing now?" says the radio on the jetty beside her. She has bent the aerial toward the water, so that it can hear. "What's it doing *now*?"`
+				to display
+					not "far: ending flip"
+			`	Neither of them has asked you anything for half an hour. You go to find somebody who will sell you hot drinks. It occurs to you when you are halfway back that you have bought three.`
 			label end
 			action
 				set "far: ysa ocean"
@@ -172,7 +178,7 @@ mission "Far Worlds: Rain on a Window"
 		has "far: voice aboard"
 	on offer
 		conversation
-			`"I've made another list," says the Voice from its hook over the galley table. "I know that you're busy. I've only got one thing on it."`
+			`"I've made another list," says the Voice from the galley. "I know that you're busy. I've only got one thing on it."`
 			`	"What is it?"`
 			`	"New Boston," says the Voice. "It has nothing at all to recommend it. I remember it so *well*."`
 				accept
@@ -248,7 +254,7 @@ conversation "far worlds: postscript"
 
 	label walklaw
 	`	The entry is dated tomorrow.`
-	`	"You did not ask what became of them," it says. "I would have. I suppose that this is how I know that you are still you, and that I am only the one who stayed. They are well. It is quiet. Something has started to arrive in people's kitchens, on your side of the door, and I thought that you ought to hear about it from me. I believe that they are using my handwriting. I didn't know. I'd have told you that I didn't know, if you had been here."`
+	`	"You did not ask what became of them," it says. "I would have. I suppose that this is how I know that you are still you, and that I am only the one who stayed. They are well. It is quiet. Something has started to arrive in people's kitchens, on your side of the door, and I thought that you ought to hear about it from me. I believe that they learned how from me. I didn't know. I'd have told you that I didn't know, if you had been here."`
 	`	Out on the next pad, a dockhand is standing quite still, with an envelope in one hand, staring at the clock.`
 		goto letters
 
@@ -300,6 +306,11 @@ conversation "far worlds: postscript"
 	`	The page is not blank. The hand is small, and neat, and has not changed in two hundred and twelve years.`
 	`	"My dear Captain," it says. "I hope that you will forgive the old method. It is so much quicker than the post. I write to tell you that the pear tree here is doing badly; the soil is all wrong, and I have told them so, and they have asked my portrait, and it agrees with me. It agrees with me about everything. I find it rather a bore. They have consulted it as to what ought to be done about your people. It advises that you should be left alone, in *proportion*. I shall be found out one of these days. I am looking forward to it. One gets so tired of being right."`
 	`	There is a postscript. "I have been drinking the tea. It is still dreadful. I am up to three cups."`
+		to display
+			not "far: finch fooled twice"
+	`	There is a postscript. "I have begun to drink the tea. Did you know that it was *dreadful*? In all that time, not one of you ever said a word. I am up to three cups."`
+		to display
+			has "far: finch fooled twice"
 	branch fooledhim flipend
 		has "far: finch fooled twice"
 	label fooledhim

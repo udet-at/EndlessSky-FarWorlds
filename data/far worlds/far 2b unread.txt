@@ -11,6 +11,7 @@ mission "Far Worlds: Noise"
 	stealth
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
 		has "Far Worlds: Lead: Whim: done"
 		not "far: war"
 	to fail
@@ -27,17 +28,21 @@ mission "Far Worlds: Noise"
 				`	"Later, perhaps."`
 					defer
 	on accept
-		log "People" "Quill" `She is about sixty, and runs the Unread, insofar as anybody does. The Voice foretold that she would drown at nineteen. Ever since then she has settled every question that matters by flipping one old coin.`
+		log "People" "Quill" `She is about fifty, and runs the Unread, insofar as anybody does. The Voice foretold that she would drown at nineteen. Ever since then she has settled every question that matters by flipping one old coin.`
 		log "Factions" "The Unread" `They live where they cannot be foreseen, and they make their decisions with dice. They are not cruel, but you can be shot by them for no reason at all, and they will tell you, quite sincerely, that this is the whole point.`
 	on fail
 		set "far: noise lost"
 		dialog `Quill hears about it before you can tell her. "Ah, well," says her message. "Bad luck. No, I mean it, that's how you can tell that it was real. Come on back, I've got something else."`
+	to complete
+		"Far Worlds: Taken: active" == 0
+	on visit
+		dialog `Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
 	on complete
 		payment 120000
 		"reputation: Unread" += 5
 		conversation
 			`The school on Shaft Row is one room with a stove in it. The teacher is named Odile Marsh. She has the noiseboxes out of their crates and lined up along the windowsills before you have finished introducing yourself. When dusk comes, and the loudspeaker on the corner clears its throat with your voice, she flips the switches, one after another, and the whole room fills up with rain.`
-			`	The children do not look up. They are busy. There are eleven of them around the big table, and three dice, and one pot.`
+			`	The children do not look up. They are busy. There are a dozen of them around the big table, and three dice, and one pot.`
 			branch famine
 				has "far: famine"
 			`	"Threes and up get a bowl tonight," says Odile Marsh. "Yesterday it was fours. We used to draw up a list, and then everybody spent the whole day looking at the list. This way nobody has to hate anyone." A boy of about six rolls a two. He nods, quite calmly, and moves his chair back from the table.`
@@ -65,7 +70,7 @@ mission "Far Worlds: Noise"
 				payment -120000
 				"far: mercy" += 2
 				set "far: marsh friend"
-			`	She looks at you for a while. Then she goes over to the table, and says something in the ear of the boy who rolled the two, and he pulls his chair back in so fast that it falls over.`
+			`	She looks at you for a while. Then she goes over to the table, and says something in the ear of the boy who moved his chair back, and he pulls his chair back in so fast that it falls over.`
 				goto end
 
 			label who
@@ -88,6 +93,7 @@ mission "Far Worlds: Word from Quill"
 	destination "Whim"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
 		or
 			has "Far Worlds: Noise: done"
 			has "Far Worlds: Noise: failed"
@@ -111,6 +117,7 @@ mission "Far Worlds: Tenor Yards"
 	destination "Tenor Yards"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
 		or
 			has "Far Worlds: Noise: done"
 			has "Far Worlds: Noise: failed"
@@ -149,6 +156,10 @@ mission "Far Worlds: Tenor Yards"
 				"reputation: Unread" -= 3
 			`	"Coin said it goes," says Quill. "Didn't say that it was you." Jory is already making a list of other pilots on the back of his hand. Three weeks later, a freighter that neither of you knows anything about is turned back at Responsory with a crate on board, and its pilot goes to the Quiet House, and never says a word to anybody.`
 				decline
+	to complete
+		"Far Worlds: Taken: active" == 0
+	on visit
+		dialog `Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
 	on complete
 		conversation
 			`Nobody looks at the crate. It says "machine parts" on it, and it is standing on a dock among nine thousand others.`
@@ -174,7 +185,7 @@ mission "Far Worlds: Tenor Yards"
 				"reputation: Concordance" -= 25
 				"reputation: Unread" += 15
 				event "far: the yards burn" 1
-			`	You tell yourself that three Cathedrals would kill more than thirty-eight. It is probably true. You are quite good at that kind of sum by now.`
+			`	You tell yourself that three Cathedrals would kill more than thirty-nine. It is probably true. You are quite good at that kind of sum by now.`
 			`	You are at the outer lock when it goes. There is no sound, of course. There is a light, and then all the ships along the quay ring, one after another, like glasses when somebody runs a finger along a shelf.`
 			`	Ysa has not asked you what was in the crate. She turns on the radio, and there is nothing on it but breathing, and she sits with her back to you, and listens to it all night.`
 				goto end
@@ -191,7 +202,7 @@ mission "Far Worlds: Tenor Yards"
 				event "far: the yards burn" 1
 			`	The siren is very loud. The apprentices look at one another. They have never heard it before; there has never been a fire here that was not announced on the previous evening. For one terrible moment you think that they are going to sit there and wait to be told.`
 			`	Then the old woman hits the nearest boy across the shoulders with her hammer handle. "Move, you daft bells!" she roars, and they move.`
-			`	The last of them is through the lock with eleven seconds to spare. Then the dock opens up like a flower. You stand at the back of the crowd, and count them. You count them three times. Thirty-eight, and one.`
+			`	The last of them is through the lock with six seconds to spare. Then the dock opens up like a flower. You stand at the back of the crowd, and count them. You count them three times. Thirty-eight, and one.`
 				goto end
 
 			label hand
@@ -204,7 +215,7 @@ mission "Far Worlds: Tenor Yards"
 				"reputation: Unread" -= 10
 				payment 250000
 				event "far: the yards hold" 1
-			`	The watch officer looks into the crate for a long time. "It wasn't in the Reading," she says. She has gone the color of paper. "There are two thousand people asleep on this station. It wasn't in the Reading."`
+			`	The watch officer looks into the crate, and goes on looking. "It wasn't in the Reading," she says. She has gone the color of paper. "There are two thousand people asleep on this station. It wasn't in the Reading."`
 			`	There is a reward, and there are a great many questions. You do not give them a name. They have one already. They picked up Jory Vance at Matins that morning, in a stolen boat, on his way to watch. He had brought sandwiches.`
 				goto end
 
@@ -216,12 +227,15 @@ mission "Far Worlds: Two Heads"
 	name "A Seat at the Table"
 	description "Quill has sent you the way to <destination>, the hidden base of the Unread. The road there leaves from Caprice."
 	landing
+	repeat
 	source
 		attributes "far worlds"
 		not planet "The Parlor" "The Quiet House"
 	destination "Sixpence"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
+		"Far Worlds: Two Heads: offered" == "Far Worlds: Two Heads: aborted"
 		or
 			has "Far Worlds: Tenor Yards: done"
 			has "Far Worlds: Tenor Yards: failed"
@@ -252,6 +266,10 @@ mission "Far Worlds: Two Heads"
 				"far: threads" ++
 			`	You let it go over the edge of the pad. The wind takes it, and turns it over twice, and drops it face up.`
 				decline
+	to complete
+		"Far Worlds: Taken: active" == 0
+	on visit
+		dialog `Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
 	on complete
 		conversation
 			`The war room of the Unread is an old ore crusher. It is four in the morning, by whatever clock they use. Everybody is asleep in hammocks. A blackboard lists the operations for the week, numbered from one to six.`
@@ -298,7 +316,7 @@ mission "Far Worlds: Two Heads"
 			`	"Yes," says Quill. "I suppose they do." And she gets up, and bangs on the oil drum with the butt of her pistol until everybody is awake, and she holds it up to the light, and turns it over, and turns it over again.`
 			`	It is terribly quiet. "Which ones?" somebody says at last. A girl with a scar. "Which ones did you pick?"`
 			`	"All of them," says Quill.`
-			`	By morning half of the hammocks are empty. The ones who have gone took the good ships, and the torpedoes, and the ones who have stayed do not look at her. Nobody has wiped the blackboard. "Well," she says to you, hoarsely. "How about that. I don't know what's going to happen." She sounds nineteen.`
+			`	By morning half of the hammocks are empty. The ones who have gone took the good ships, and the ones who have stayed do not look at her. Nobody has wiped the blackboard. "Well," she says to you, hoarsely. "How about that. I don't know what's going to happen." She sounds nineteen.`
 				goto end
 
 			label own
@@ -338,6 +356,7 @@ mission "Far Worlds: The Sleepers"
 	destination "Deep Quiet"
 	clearance
 	to offer
+		"Far Worlds: Taken: active" == 0
 		has "Far Worlds: Two Heads: done"
 		not "far: war"
 		not "far: ending waking"
@@ -361,7 +380,7 @@ mission "Far Worlds: The Sleepers"
 			`	"They are the *enemy*," says somebody. "They're the *gun*," says somebody else. And then everyone is looking at Quill.`
 			`	Quill is looking at you.`
 			choice
-				`	"One minute, and it's over. I'll fly cover."`
+				`	"One minute, and it's over. Load them on my ship."`
 					goto join
 				`	(Convince Quill to call it off.)`
 					goto persuade
@@ -430,7 +449,7 @@ mission "Far Worlds: The Sleepers"
 				"Long Odds"
 				"Loaded Die"
 		on kill
-			dialog `The last of the torpedo boats breaks up over the ice. The torpedoes tumble away, unarmed, end over end, like dropped pencils. The only voice left on the channel is Tamsin Roe's. "I hope that they say thank you," she says. Then there is just the hiss.`
+			dialog `The last of the torpedo boats breaks up over the ice. The torpedoes tumble away, unarmed, end over end, like dropped pencils. The only voice left on the channel is Tamsin Roe's. "I hope that they say thank you," she says, from a lifeboat. Then she switches off.`
 	npc
 		government "Concordance"
 		personality staying heroic
@@ -448,16 +467,26 @@ mission "Far Worlds: The Sleepers"
 		ship "Long Odds" "Double Nothing"
 		ship "Loaded Die" "Heads You Lose"
 	on visit
-		dialog `There are still torpedo boats overhead. Whatever you came here to do, it will have to wait until they are gone.`
+		conversation
+			`There are still torpedo boats overhead. Whatever you came here to do, it will have to wait until they are gone.`
+				to display
+					"Far Worlds: Taken: active" == 0
+			`Whatever you came here to do, it can wait. There is an empty chair in the galley, and there is half a cup of tea in front of it. Go and get Ysa back first.`
+				to display
+					has "Far Worlds: Taken: active"
 	on fail
 		set "far: unread done"
 		"far: threads" ++
+	to complete
+		"Far Worlds: Taken: active" == 0
 	on complete
 		set "far: unread done"
 		"far: threads" ++
 		conversation
 			branch joined
 				has "far: raid join"
+			branch again
+				has "far: met ithri"
 			`The shaft goes down through eleven kilometers of clear blue ice, further than your lights. Where it meets the water there is a ledge, as warm as skin. You sit down on it, with your feet over the edge.`
 			`	At first it is only the dark. Then your eyes get used to it. There are lights, very far down, very faint and green, in rows. Row upon row, going back and back, like the lamps of a city seen from orbit. They are all pulsing together. It is slow. It is slower than any heartbeat. You count between the beats, and get to thirty-one.`
 			`	Something is singing, underneath the edge of what you are able to hear. It is not pipes. It never was pipes.`
@@ -465,9 +494,15 @@ mission "Far Worlds: The Sleepers"
 			`	The note changes.`
 				goto end
 
+			label again
+			`The ledge is as warm as you remember it. The lights are where you left them, row upon row, going back and back, all pulsing together. Eleven kilometers up, somebody has just tried to kill every one of them. Nobody down here has noticed.`
+			`	Ysa takes off her boots, and puts her feet into the water. "Good morning," she says quietly. "It's only us. It was a near thing. I thought that you ought to hear it from somebody who minded."`
+			`	The note changes.`
+				goto end
+
 			label joined
 			`The shaft goes down through eleven kilometers of clear blue ice. You are holding station over the mouth of it, with six torpedoes in a rack that somebody has welded to your hull. The others have gone in close around you. It is very quiet on the channel.`
-			`	There are lights down there. They are faint and green, in rows, going back and back, like the lamps of a city seen from orbit. They are all pulsing together, very slowly. You had been told that they were machines.`
+			`	There are lights down there. They are faint and green, in rows, going back and back, like the lamps of a city seen from orbit. They are all pulsing together, very slowly. You had been told that they were the enemy.`
 			`	"Whenever you like," says a voice in your ear.`
 			choice
 				`	(Drop them.)`
@@ -490,6 +525,7 @@ mission "Far Worlds: The Sleepers"
 			`	Then the ice turns white, all the way down.`
 			`	You had not noticed that there was a sound, until it stopped. It had been there ever since you came to the Far Worlds: in the walls, in the railings, in the soles of your feet. It takes about a minute to end. It ends one voice at a time.`
 			`	Nobody cheers. That evening, four hundred and nine towers speak as usual. It was not the only thing that the Voice was made of, after all. It was only the part that dreamed.`
+			`	Ysa is in the galley when you get back. She sings one line, very low, and waits for as long as it would take to be answered. Then she washes your cup, and puts it away, and does not ask whether you want another.`
 				goto end
 
 			label cannot

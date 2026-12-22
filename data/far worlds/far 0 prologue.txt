@@ -179,7 +179,7 @@ mission "Far Worlds: Letter One"
 				"far: ledger" += 2
 			`	You do the sum as you say it. There is one bunk. There is so much air, and so much food. He is going to die, and he is going to die on the same day either way, and only one of the two versions costs anybody anything. "I'm sorry," you say. "I haven't got the room."`
 			`	"No, no," says Tobias Wren, and he pats your arm. "That's fair." He sits down in the corner with his bag on his knees. Then the wind gets up, and nothing leaves <planet> for two days, so you are there to see it.`
-			`	In the morning the bartender closes his eyes. You find that you have taken out a pencil. You write down his name, and the date, and what was in his pockets: eleven credits, a comb, a photograph of some tomatoes. Somebody ought to. What is counted, you think, as though somebody were saying it to you, is kept.`
+			`	In the morning the bartender closes his eyes. You find that you have taken out a pencil. You write down his name, and the date, and what was in his pockets: fourteen credits, a comb, a photograph of some tomatoes. Somebody ought to. What is counted, you think, as though somebody were saying it to you, is kept.`
 			`	There is a second envelope between the photograph and its frame. "You left him," it says. "I know what that cost. I kept the receipt too."`
 				goto next
 
@@ -217,6 +217,8 @@ mission "Far Worlds: Letter Two"
 		has "Far Worlds: Letter One: done"
 	on accept
 		log "People" "Tobias Wren" `A man in a gray coat who died on Shiver, exactly when my letter said that he would. He had a daughter who grew tomatoes. I have gone over it many times, and I still do not know what else I could have done.`
+	on abort
+		dialog `You tear the letter into small pieces, and drop them into the recycler. You feel better. It is only that evening that it occurs to you to wonder whether the bartender on Shiver has another one for you, under the glass.`
 	on complete
 		"far: letters" ++
 		event "far: the door opens" 0
@@ -288,88 +290,116 @@ mission "Far Worlds: Through the Door"
 	destination "The Parlor"
 	clearance
 	to offer
-		not "Far Worlds: Through the Door: done"
+		not "far: met the pug"
 		"Far Worlds: Through the Door: active" == 0
 		has "Far Worlds: Letter Two: done"
 	on accept
 		log `There is a door in the sky over Pugglemug. It does not open for the Navy. I am going to find out whether it opens for me.`
 	on enter "The Table"
 		dialog `There is no star here. There are no stars at all, in any direction. There is only the wormhole at your back, a single rock with a light in its window, and a dark that has no far side. Every clock on board has stopped at nine minutes past the hour.`
+	on abort
+		dialog `You decide to leave the door alone. It does not seem to mind. It is still there in the evening, and it is still there in the morning. If you change your mind, you need only fly into it; or else somebody on Pugglemug will be glad to point it out to you.`
 	on complete
 		event "far: the door moves" 0
 		outfit "Unaccounted Stone" 1
 		set "far: met the pug"
 		"far: letters" ++
-		conversation
-			`The corridor has a carpet. At the end of it is a room, and in the room is a table with six sides, and on the table is a game. The pieces are hexagonal, black and white. There are three chairs. Two of them are very tall, and there is a Pug in each. The third is your size.`
-			scene "scene/far parlor"
-			`	"There!" says the older Pug, and slaps the table so that the stones jump. "What did I say? What did I say? Sit down, sit down. You must be exhausted. You have been so good."`
-			`	It is all barrel chest and long, folded limbs, and it is delighted. The other one is smaller, and it is looking at its hands.`
-			choice
-				`	"You wrote the letters."`
-				`	"I thought that you had all gone home."`
-					goto gone
-				`	(Sit down and look at the board.)`
-					goto board
+		conversation "far worlds: the parlor"
 
-			`	"We wrote the letters!" it agrees. "All of them. You saw the theater?"`
-				goto con
 
-			label gone
-			`	"One does not go home in the middle of a game," it says, quite shocked. "One goes and stands behind the curtain. You saw the theater?"`
-				goto con
+# Somebody who has dropped the mission can still fly through the door. This picks them up on the other side.
+mission "Far Worlds: Through the Door, Again"
+	name "A Door in the Sky"
+	description "You have come through the door. There is a light in a window, and nowhere else to go."
+	entering
+	repeat
+	source
+		system "The Table"
+	destination "The Parlor"
+	clearance
+	to offer
+		not "far: met the pug"
+		"Far Worlds: Through the Door: active" == 0
+		"Far Worlds: Through the Door, Again: active" == 0
+	on complete
+		event "far: the door moves" 0
+		outfit "Unaccounted Stone" 1
+		set "far: met the pug"
+		"far: letters" ++
+		conversation "far worlds: the parlor"
 
-			label board
-			action
-				"far: ambition" ++
-			`	You look at the stones. You do not know the rules, but you have been in a war, and you know what it looks like when one side has spent a very long time arranging for the other side to have only one place left to go. The Pug watches you see it, and hums with pleasure. "You saw the theater?" it says.`
 
-			label con
-			`	"One thousand and twenty-four captains," says the older Pug. "To one half of them we wrote, 'A wrench will fall.' To the other half we wrote, 'It will not.' Then we threw away the half for whom we had been wrong, and wrote to the others again. Half and half. Half and half. After ten questions, you see, there is always exactly one captain left. And that one has seen us be right ten times out of ten, and will fly into a hole in the sky because an envelope says so."`
-			`	It spreads its enormous hands. "It is the oldest trick there is! It works on everybody! You are not special at all. You are only what was left over."`
-			`	"There were three letters," you say.`
-			`	"There were ten questions," says the smaller one, very quietly. It is the first time that it has spoken. "You only noticed three of them."`
-			choice
-				`	"And Tobias Wren?"`
-					goto wren
-				`	"How did you write them in my voice?"`
-					goto voice
-				`	(Sweep the board off the table.)`
-					goto sweep
+conversation "far worlds: the parlor"
+	`The corridor has a carpet. At the end of it is a room, and in the room is a table with six sides, and on the table is a game. The pieces are hexagonal, black and white. There are three chairs. Two of them are very tall, and there is a Pug in each. The third is your size.`
+	scene "scene/far parlor"
+	`	"There!" says the older Pug, and slaps the table so that the stones jump. "What did I say? What did I say? Sit down, sit down. You must be exhausted. You have been so good."`
+	`	It is all barrel chest and long, folded limbs, and it is delighted. The other one is smaller, and it is looking at its hands.`
+	choice
+		`	"You wrote the letters."`
+		`	"I thought that you had all gone home."`
+			goto gone
+		`	(Sit down and look at the board.)`
+			goto board
 
-			label wren
-			action
-				"far: mercy" ++
-			`	"He sends his regards! Is he not marvelous? We are all so proud of him." It sees your face, and seems honestly puzzled. "He is not dead. He was never especially alive. But what you did was real. That was the point of him."`
-			`	The smaller Pug has shut its eyes.`
-				goto end
+	`	"We wrote the letters!" it agrees. "All of them. You saw the theater?"`
+		goto con
 
-			label voice
-			action
-				"far: clues" ++
-				set "far: asked about the voice"
-			`	There is a pause. It is quite a short one. "Ah," says the older Pug, and for the first time it glances at the smaller one. "That is another game. That one is not finished."`
-			`	The smaller Pug has shut its eyes.`
-				goto end
+	label gone
+	`	"One does not go home in the middle of a game," it says, quite shocked. "One goes and stands behind the curtain. You saw the theater?"`
+		goto con
 
-			label sweep
-			action
-				"far: defies" ++
-				set "far: swept the board"
-			`	You put your arm across the table and send the whole thing onto the floor. The stones go everywhere. It is extremely satisfying for about one second, and then the older Pug begins to applaud.`
-			`	"There it is!" it cries. "There! Forty moves ahead of schedule! Oh, well done!"`
-			`	The smaller Pug gets down on its knees and starts to pick up the pieces, one by one.`
+	label board
+	action
+		"far: ambition" ++
+	`	You look at the stones. You do not know the rules, but you have been in a war, and you know what it looks like when one side has spent a very long time arranging for the other side to have only one place left to go. The Pug watches you see it, and hums with pleasure. "You saw the theater?" it says.`
 
-			label end
-			`	"And that is all," says the older one, and gets up. It takes a while; there is a great deal of it to unfold. "Thank you. You have been a most satisfactory remainder. You may go home. The door is exactly where you left it."`
-			`	It is still humming as it goes away down the corridor.`
-			`	The smaller one stays. It has a black stone in its palm, and it holds it out to you without looking up. "My name is Mek Wor Noor," it says. "There are one hundred and eighty-one black stones in this set. They are counted before the game and after it. This one makes one hundred and eighty-two." It closes your fingers around the stone. The thing is warm. "What nobody has counted, nobody can expect. Put it somewhere that you will forget about."`
-			choice
-				`	"What did you do to me?"`
-				`	"Are you sorry?"`
-				`	(Take the stone. Say nothing.)`
-			`	Mek Wor Noor thinks about it for so long that you decide it is not going to answer. It smells of wet chalk.`
-			`	"We only asked you some questions," it says at last. "It is what we did with the answers."`
+	label con
+	`	"One thousand and twenty-four captains," says the older Pug. "To one half of them we wrote, 'A wrench will fall.' To the other half we wrote, 'It will not.' Then we threw away the half for whom we had been wrong, and wrote to the others again. Half and half. Half and half. After ten questions, you see, there is always exactly one captain left. And that one has seen us be right ten times out of ten, and will fly into a hole in the sky because an envelope says so."`
+	`	It spreads its enormous hands. "It is the oldest trick there is! It works on everybody! You are not special at all. You are only what was left over."`
+	`	"There were three letters," you say.`
+	`	"There were ten questions," says the smaller one, very quietly. It is the first time that it has spoken. "You only noticed three of them."`
+	choice
+		`	"And Tobias Wren?"`
+			goto wren
+		`	"How did you write them in my voice?"`
+			goto voice
+		`	(Sweep the board off the table.)`
+			goto sweep
+
+	label wren
+	action
+		"far: mercy" ++
+		set "far: knows wren"
+	`	"He sends his regards! Is he not marvelous? We are all so proud of him." It sees your face, and seems honestly puzzled. "He is not dead. He was never especially alive. But what you did was real. That was the point of him."`
+	`	The smaller Pug has shut its eyes.`
+		goto end
+
+	label voice
+	action
+		"far: clues" ++
+		set "far: asked about the voice"
+	`	There is a pause. It is quite a short one. "Ah," says the older Pug, and for the first time it glances at the smaller one. "That is another game. That one is not finished."`
+	`	The smaller Pug has shut its eyes.`
+		goto end
+
+	label sweep
+	action
+		"far: defies" ++
+		set "far: swept the board"
+	`	You put your arm across the table and send the whole thing onto the floor. The stones go everywhere. It is extremely satisfying for about one second, and then the older Pug begins to applaud.`
+	`	"There it is!" it cries. "There! Forty moves ahead of schedule! Oh, well done!"`
+	`	The smaller Pug gets down on its knees and starts to pick up the pieces, one by one.`
+
+	label end
+	`	"And that is all," says the older one, and gets up. It takes a while; there is a great deal of it to unfold. "Thank you. You have been a most satisfactory remainder. You may go home. The door is exactly where you left it."`
+	`	It is still humming as it goes away down the corridor.`
+	`	The smaller one stays. It has a black stone in its palm, and it holds it out to you without looking up. "My name is Mek Wor Noor," it says. "There are one hundred and eighty-one black stones in this set. They are counted before the game and after it. This one makes one hundred and eighty-two." It closes your fingers around the stone. The thing is warm. "What nobody has counted, nobody can expect. Put it somewhere that you will forget about."`
+	choice
+		`	"What did you do to me?"`
+		`	"Are you sorry?"`
+		`	(Take the stone. Say nothing.)`
+	`	Mek Wor Noor thinks about it for so long that you decide it is not going to answer. It smells of wet chalk.`
+	`	"We only asked you some questions," it says at last. "It is what we did with the answers."`
 
 
 # The one objective that runs through the whole story. If it is ever lost, the next landing in the Far Worlds brings it back.

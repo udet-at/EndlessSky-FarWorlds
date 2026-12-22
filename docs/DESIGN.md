@@ -38,8 +38,21 @@ Epilogue            Homecoming -> An Ocean / Rain on a Window -> Postscript -> S
 
 `Far Worlds: The Way Back` is the one objective that is active throughout. If it is ever lost, the next landing restores it.
 
-**Nothing in the main line can be lost for good.** A thread that fails still counts (`far: threads` goes up on failure), and
-the war at the start of act three closes any side thread that is still open.
+**Nothing in the main line can be lost for good.**
+
+- A thread that fails still counts (`far: threads` goes up on failure). If the player finishes fewer than two of them, the
+  Voice sends for them anyway after 240 days.
+- The war at the start of act three closes any side thread that is still open.
+- Every main mission can be aborted and picked up again where it was given. For the ones in act two the test is
+  `"X: offered" == "X: aborted"`: it is true until the player has said yes or no, and true again after each abort.
+- `Through the Door, Again` catches a player who aborts the mission and then flies through the door all the same.
+- Threads that lead back to where they began have small pointer missions (`Word from Achterberg`, `Word from Quill`,
+  `Tell the Dreamers`), so that nobody has to guess.
+- While Ysa is a prisoner (`Far Worlds: Taken` is active), no scene that she is in can be offered or completed.
+
+**Offering the next mission on the same landing.** The game decides which missions to create *before* it plays the conversation
+of the one that has just been completed, and asks again before it offers them. That is why the first mission of each ending has a
+condition of the form `or { has "far: path X" ; and { has "The Ninth Place: done" ; not "far: finale" } }`.
 
 ## Who the Voice became
 
@@ -67,7 +80,7 @@ being predicted); `static` (how much the player has disturbed the Far Worlds); `
 |---|---|---|---|---|
 | Roake | forgive | lock the door | shoot | mercy / ledger / ambition |
 | Evensong | hold the line | break it | save the white ships | order / liberty / mercy |
-| The key | take it | push it back | (3: drink his tea) | obeys / defies |
+| The key | take it | push it back | (drink his tea) | obeys / defies |
 
 Letting Ysa decide about Roake (4) and drinking Finch's tea (3) are never predicted. A match raises `calibration`; a miss raises
 `surprises`.
@@ -113,7 +126,10 @@ Letting Ysa decide about Roake (4) and drinking Finch's tea (3) are never predic
 
 - Second person, present tense, dry. The horror is always polite.
 - The Voice pauses before the important noun and breathes in odd places. Forgeries get the breathing wrong.
-- Pug smell of wet chalk. Pug legs are longer than ours. Pug do not drink tea.
+- Pug smell of wet chalk. Pug legs are longer than ours. Pug believe that tea would kill them; none of them has ever checked.
 - Severin Dahl is "they". Mek Wor Noor and the older Pug are "it". Froid Kim Noor is "he", because he chose to be.
 - ASCII only, with " - " for a dash.
+- When two paragraphs are alternatives (each with its own `to display`), and the last of them ends in a `goto`, `accept` or
+  `decline`, then *both* need it. The game skips the `goto` of a hidden paragraph. `tests/check.py` looks for this.
+- Quill is fifty. The coin is thirty-one years old, as far as she is concerned.
 - Nobody in the Far Worlds is stupid, and nobody is only wrong. If a choice has an obviously right answer, rewrite it.

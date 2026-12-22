@@ -63,7 +63,7 @@ mission "Far Jobs: Pilgrims"
 phrase "far pilgrims arrive"
 	word
 		`The pilgrims file down the ramp, holding their slips of paper. One of them stops to thank you. She has decided to ask whether she ought to have come. You are paid <payment>.`
-		`One of the pilgrims stays in his seat after all of the others have gone. "I've forgotten what it was," he says, stricken. "I had it for eleven years." He sits there for a while. "Do you know, it can't have been important?" he says, and goes off to look for some lunch. You are paid <payment>.`
+		`One of the pilgrims stays in his seat after all of the others have gone. "I've forgotten what it was," he says, stricken. "I had it for twenty years." He sits there for a while. "Do you know, it can't have been important?" he says, and goes off to look for some lunch. You are paid <payment>.`
 		`The youngest of the pilgrims is about six. She shows you her slip of paper. It says "WHY." "I'm going to ask it to go first," she explains. You are paid <payment>.`
 		`They sang all the way here. You had meant to ask them to stop. At some point you found that you were doing the low part. You are paid <payment>.`
 

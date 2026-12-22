@@ -53,5 +53,6 @@ Some advice, none of which spoils anything:
 | `images/`, `icon.png` | Original artwork, rendered for this plugin |
 | `docs/DESIGN.md` | How the story works. **Spoils everything.** |
 | `docs/TESTING.md` | What was tested, and how. Contains spoilers. |
+| `tests/` | The tools that were used for it. You do not need them in order to play. |
 
 The plugin does not change any of the game's own missions, ships or systems. It adds one wormhole to the Deneb system while the story needs it.

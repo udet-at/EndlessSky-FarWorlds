@@ -94,7 +94,7 @@ mission "Far Worlds: Taken"
 		conversation
 			branch isopen
 				has "far: quiet house open"
-			`There is no soup this time. The warden is sitting on the front step in the snow, with his hands between his knees. "They have locked me out of my own kitchen," he says. "They have got *guns* in there." He gives you the keys without being asked.`
+			`There is no soup. The warden is sitting on the front step in the snow, with his hands between his knees. "They have locked me out of my own kitchen," he says. "They have got *guns* in there." He gives you the keys without being asked.`
 				goto inside
 			label isopen
 			`There has not been a gate here since the day that you spoke. The Precentor's Hand have put up a rope instead. The old warden is standing beside it with a lantern. "I took the bullets out," he says. "They asked me where to store them, and I said that I'd see to it." He holds up the rope for you to go under. "I've had a good deal of time to think about what I'm for."`
@@ -131,6 +131,12 @@ mission "Far Worlds: Taken"
 				set "far: roake abandoned"
 				"far: ledger" += 2
 			`	The lock is well oiled. He does not shout. "That's fair," you hear him say, on the other side. "No, that's fair." You have heard somebody say that before.`
+				to display
+					has "far: echo auditor"
+				goto letter
+			`	The lock is well oiled. He does not shout. "That's fair," you hear him say, on the other side. "No, that's fair."`
+				to display
+					not "far: echo auditor"
 				goto letter
 
 			label kill
@@ -233,18 +239,40 @@ mission "Far Worlds: Evensong"
 			`There is an envelope on the pilot's seat. You stand and look at it for a while before you pick it up. "Dear Captain. Kindly do not open this until you have decided about Evensong."`
 			`	You do not have long to wonder what that means. The radio is full of it.`
 			`	The Voice told eleven worlds that it does not know what will happen next, and eleven worlds have been thinking about that ever since. The Unread have decided that this is their one chance. If they can take Vesper, they can cut off what keeps the sleepers alive, and the Choir will go blind for good. The Concordance has sent everything that it has left to stop them. In between the two there are nine islands, and sixty thousand people in hospital beds.`
+				to display
+					not "far: ithri massacre"
+			`	The Voice told eleven worlds that it does not know what will happen next, and eleven worlds have been thinking about that ever since. The Choir is blind already. You saw to that. It goes on talking, and people go on listening to it. The Unread have decided that this is their one chance to finish it, and there is only one road to the Choir, and Vesper is on it. The Concordance has sent everything that it has left to stop them. In between the two there are nine islands, and sixty thousand people in hospital beds.`
+				to display
+					has "far: ithri massacre"
 			branch qzealot
 				or
 					has "far: coin exposed"
 					has "far: raid stop"
 			`	You have three messages. The first is from Quill. "I didn't flip for this one," it says. "I want to, though. God, I want to. Come and stand next to me."`
+				to display
+					has "far: met quill"
+				goto second
+			`	You have three messages. The first is from a woman whom you have never met. "They call me Quill," it says. "I speak for this lot, insofar as anybody does. I flip a coin for most things. I didn't flip for this one. Whoever you are, come and stand next to me."`
+				to display
+					not "far: met quill"
 				goto second
 			label qzealot
 			`	You have three messages. The first is from Tamsin Roe, who speaks for the Unread these days. "We're going in whether you like it or not," it says. "You could be on the right side for once."`
 			label second
 			branch nodahl
 				has "far: dahl broadcast"
+			branch owned
+				has "far: dahl owned"
 			`	The second is from Naveen Achterberg. "I have forty captains here who've never had to guess before," he says. "They're terrified. Somebody has to show them how to hold a line when nobody has told them that it will hold."`
+				to display
+					has "far: met achterberg"
+				goto third
+			`	The second is from a man named Naveen Achterberg, who says that he is a friend of Ysa's. "I have forty captains here who've never had to guess before," he says. "They're terrified. Somebody has to show them how to hold a line when nobody has told them that it will hold."`
+				to display
+					not "far: met achterberg"
+				goto third
+			label owned
+			`	The second is from Naveen Achterberg. "I had thought that I was finished with you," he says. "I have forty captains here who have never had to guess before, and they're terrified. So I'm not finished with you. You can explain about the money another time."`
 				goto third
 			label nodahl
 			`	The second is from Naveen Achterberg. "You burned my city down," he says, "and you were right to. I have forty captains here who have never had to guess before. Come and show them how it's done. You owe us that."`
@@ -255,6 +283,13 @@ mission "Far Worlds: Evensong"
 			`	The third has no name on it. There is a lot of noise in the background. "This is the ward sister at Vesper General," says a woman's voice. "We've got three ships, and we've loaded everybody who can't walk. We're painted white. It doesn't seem to be helping. If there's anybody at all up there who isn't on a side, we should be very glad to hear from you."`
 				to display
 					has "far: convoy lost"
+			branch pellaboard nopell
+				"Far Worlds: The Unforeseen: active" > 0
+			label pellaboard
+			action
+				set "far: pell free"
+			`	"I suppose that I'm not going to the Quiet House, then," says a small voice behind you. Pell has been listening to all three. "There won't be anybody to sit next to me. They'll all be here." An hour later a lamplighter who is taking his own children out to Cairn says that he has room for one more. She gives you a page out of the notebook. It has her name on it, and an address that is mostly question marks.`
+			label nopell
 			choice
 				`	(Hold the line with the Concordance.)`
 					goto order
@@ -333,9 +368,24 @@ mission "Far Worlds: Evensong"
 		system "Evensong"
 		to spawn
 			has "far: side mercy"
-		ship "Almoner" "Third Breath"
 		ship "Almoner" "First Do No Harm"
 		ship "Almoner" "Mind the Step"
+	npc save
+		government "Vesper Compact"
+		personality staying timid pacifist
+		system "Evensong"
+		to spawn
+			has "far: side mercy"
+			not "far: convoy lost"
+		ship "Almoner" "Third Breath"
+	npc save
+		government "Vesper Compact"
+		personality staying timid pacifist
+		system "Evensong"
+		to spawn
+			has "far: side mercy"
+			has "far: convoy lost"
+		ship "Almoner" "Whoever Is Left"
 	npc kill
 		government "Unread Zealot"
 		personality heroic staying
@@ -383,7 +433,7 @@ mission "Far Worlds: Evensong"
 				set "far: vesper held"
 				event "far: vesper holds" 1
 				"reputation: Concordance" += 15
-			`Vesper is still here. All nine islands of it. The ferries are running, eleven minutes late, and people have come down to the jetties just to look at them being late.`
+			`Vesper is still here. All nine islands of it. The ferries are running, four minutes late, and people have come down to the jetties just to look at them being late.`
 			`	Achterberg is sitting on a bollard with a blanket around him. "They kept asking me if we were going to win," he says. "And I kept on telling them that I didn't know. And they *held*." He sounds as if he had seen a dog stand up and walk. "Nobody told them to. They just looked at each other. And they held."`
 			`	A long way down the quay, an orderly is laying out the Unread dead in a row. He is putting their dice into their hands.`
 				goto letter
@@ -398,6 +448,11 @@ mission "Far Worlds: Evensong"
 				"reputation: Unread" += 15
 				"reputation: Concordance" -= 25
 			`Vesper is yours. The barge port is a hole with water in it. No more warm blue bottles will be going to the ice. Four of the islands are still on fire. That was not anybody's plan. A Precentor came down on the first one, with its magazines full, and there was a wind.`
+				to display
+					not "far: ithri massacre"
+			`Vesper is yours. The barge port is a hole with water in it. There had been no more blue bottles to send, and nobody left to send them to; they had blown it up all the same. Four of the islands are still on fire. That was not anybody's plan. A Precentor came down on the first one, with its magazines full, and there was a wind.`
+				to display
+					has "far: ithri massacre"
 			`	On the last good jetty, a boy with a pair of dice painted on his jacket is handing out blankets. He has tears running down his face, and does not seem to be aware of it. "We won," he keeps telling people, as he gives them the blankets. "It's all right. We won. Nobody knew that we would."`
 				goto letter
 
@@ -448,7 +503,7 @@ mission "Far Worlds: Evensong"
 
 mission "Far Worlds: The Ninth Place"
 	name "The Ninth Place"
-	description "You have been invited to tea at <destination>. The invitation is written in a round, cheerful hand."
+	description "You have been invited to tea at <destination>. The invitation is written in a small, neat hand."
 	landing
 	repeat
 	source
@@ -465,9 +520,9 @@ mission "Far Worlds: The Ninth Place"
 	on offer
 		event "far: road to ninefold" 0
 		conversation
-			`There is an envelope on the pilot's seat. This time it is not sealed.`
+			`There is an envelope on the pilot's seat. This time it is not sealed, and it is not in the round hand, either.`
 			`	"Dear Captain," it says. "I think that we had better have a talk, you and I. Would you come to tea? It is the garden with the nine chairs. There is a road from Palimpsest. I will explain everything, and I will answer any question that you like, and afterward, if you still want to, you can go home."`
-			`	It is signed with a small, neat hexagon.`
+			`	It is signed with a hexagon.`
 			branch knows
 				has "far: finch known"
 			`	Ysa takes it from you. She has gone very pale. "I know this hand," she says. "I've had letters in this hand. 'My dear Ysa, I enclose a pair of shoes.'"`
@@ -521,6 +576,11 @@ conversation "far worlds: the ninth place"
 		goto sit
 	label known
 	`	"I put the milk out," says Froid Kim Noor. "I don't know why. I thought that I ought to, this once."`
+		to display
+			has "far: heard about the milk"
+	`	"I was not sure whether to lay nine or eleven," says Froid Kim Noor. "I don't suppose that there is an etiquette."`
+		to display
+			not "far: heard about the milk"
 	label sit
 	`	You sit down in the ninth place, with your feet off the ground. Ysa stays standing.`
 	`	"You sent the letters," you say. "These last ones. You're still asking me questions."`
@@ -531,6 +591,11 @@ conversation "far worlds: the ninth place"
 			has "far: pell released"
 	`	"'Left a child at the Quiet House,'" he reads. "'Went back for her.' I had to buy a new pencil."`
 		to display
+			has "far: pell delivered"
+			has "Far Worlds: The Rest of the Questions: done"
+	`	"'Would not take a child to the Quiet House,'" he reads. "'Went and took her out of it.' I had to buy a new pencil."`
+		to display
+			not "far: pell delivered"
 			has "Far Worlds: The Rest of the Questions: done"
 	`	"'Left a child at the Quiet House. Kept the soup.'" He does not look up from the page.`
 		to display
@@ -545,7 +610,7 @@ conversation "far worlds: the ninth place"
 	`	"'Sounded the alarm at the Yards, and let the bomb go off.' Both!" he says. "You did *both*. I'd got two columns ready."`
 		to display
 			has "far: yards emptied"
-	`	"'Tenor Yards. Thirty-eight.'" He turns over that page rather quickly.`
+	`	"'Tenor Yards. Thirty-nine.'" He turns over that page rather quickly.`
 		to display
 			has "far: yards bombed"
 			not "far: yards emptied"
@@ -558,7 +623,7 @@ conversation "far worlds: the ninth place"
 	`	"'Took an old woman's coin away, and kept it.' You didn't need it, you know. I have never understood that one."`
 		to display
 			has "far: coin owned"
-	`	"'Flew cover for the torpedoes.'" His long hand has closed over the edge of the table. "I did the soils on that moon," he says.`
+	`	"'Dropped the torpedoes.'" His long hand has closed over the edge of the table. "I did the soils on that moon," he says.`
 		to display
 			has "far: ithri massacre"
 	`	"'Told it a lie about the wrench. It was *delighted*.' So was I, to tell you the truth."`
@@ -591,6 +656,12 @@ conversation "far worlds: the ninth place"
 	choice
 		`	"There were three hundred people on that dock, on their knees."`
 			goto dock
+			to display
+				has "far: spoke"
+		`	"They hear my voice, and they get down on their knees."`
+			goto dock
+			to display
+				not "far: spoke"
 		`	"They held a line at Evensong, and nobody had told them to."`
 			goto line
 			to display
@@ -707,6 +778,11 @@ conversation "far worlds: the ninth place"
 		"far: defies" ++
 		"far: calibration" --
 	`	You put the key down in the middle of the cloth. He looks at it, and at you, and then at the tick that he has just made. Slowly, he crosses it out.`
+		to display
+			"far: predicted" == 1
+	`	You put the key down in the middle of the cloth. He looks at it, and at you. He starts to write something, and stops, and puts down his pencil.`
+		to display
+			"far: predicted" != 1
 
 	label conference
 	`	You walk down to the gate with Ysa, through the falling petals. There is a comb over your heads, holding all of the doors in the sky shut. There is a sad god in a church with no windows. There are ninety thousand people asleep under the ice, and four million awake, and most of them have no idea.`
@@ -719,7 +795,7 @@ conversation "far worlds: the ninth place"
 
 	label choose
 	choice
-		`	"The Voice should stay, and be guarded. But only if they know what it is."`
+		`	"The Voice should stay. Somebody has to stand in front of that door."`
 			goto harmony
 		`	"It has to stop. I'm going to turn it off."`
 			goto silence
@@ -761,8 +837,8 @@ conversation "far worlds: the ninth place"
 		accept
 
 	label silence
-	`	Ysa puts out a hand, and rests it on the gatepost. "Yes," she says, after a while. "I thought that you might say that. It's been so tired."`
-	`	"One tooth out of that comb would open the door at Selvage. He said so himself. The Voice did, too."`
+	`	Ysa puts out a hand, and rests it on the gatepost. "Yes," she says at last. "I thought that you might say that. It's been so tired."`
+	`	"One tooth out of that comb would open the door at Selvage. The Voice said so. And that key of his has only got the one."`
 	choice
 		`	(Fetch the cutting torch.)`
 			goto commitsilence
@@ -814,6 +890,12 @@ conversation "far worlds: the ninth place"
 		"far: ysa trust" -= 3
 	`	You reach up, and unfasten the veil. It has left a mark on your neck. You had stopped noticing the weight of it.`
 	`	You will need somebody who understands what people do when they are frightened. You already have his card. It says "SEY," and nothing else.`
+		to display
+			has "far: met sey"
+		accept
+	`	You will need somebody who understands what people do when they are frightened. There is a man on the Exchange who has been trying to buy a look at you ever since you landed. He has left his card at every port. It says "SEY," and nothing else.`
+		to display
+			not "far: met sey"
 		accept
 
 	label piece
