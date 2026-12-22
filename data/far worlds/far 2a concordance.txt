@@ -2,7 +2,7 @@
 
 mission "Far Worlds: A Dull Convoy"
 	name "A Dull Convoy"
-	description "Escort two hospital ships to <destination>, in the <system> system, for Proctor Achterberg. He hopes that it will be dull. Payment is <payment>."
+	description "Escort two hospital ships to <destination>, for Proctor Achterberg. He hopes that it will be dull. Payment is <payment>."
 	landing
 	source "Canticle"
 	destination "Vesper"
@@ -14,7 +14,7 @@ mission "Far Worlds: A Dull Convoy"
 		has "far: war"
 	on offer
 		conversation
-			`Two Almoners are waiting on the next pads, white and round-bellied, with red crosses on their backs. "The 'Patient Hour' and the 'Third Breath,'" says Proctor Achterberg. "Medical supplies for the hospitals on <destination>. They go every week. Every week the Reading says that they'll arrive safely, and every week they do."`
+			`Two Almoners are waiting on the next pads, white and round-bellied, with red crosses on their backs. "The 'Patient Hour' and the 'Third Breath,'" says Proctor Achterberg. "Medical supplies for the hospitals on <planet>. They go every week. Every week the Reading says that they'll arrive safely, and every week they do."`
 			`	"Then why do you want an escort?"`
 			`	Achterberg rubs his eyes. "Because this morning's Reading didn't mention them," he says. "It always mentions them. I asked the High Cantor's office about it, and somebody told me that it was a matter of space."`
 			choice
@@ -89,7 +89,7 @@ mission "Far Worlds: A Dull Convoy"
 
 mission "Far Worlds: The Unforeseen"
 	name "The Unforeseen"
-	description "Take an eleven-year-old girl named Pell to <destination>, in the <system> system, where the Concordance looks after the people whom the Readings never mention."
+	description "Take an eleven-year-old girl named Pell to <destination>, where the Concordance looks after the people whom the Readings never mention."
 	landing
 	source
 		planet "Vesper" "Canticle"
@@ -219,12 +219,11 @@ mission "Far Worlds: The Unforeseen"
 			label speak
 			action
 				set "far: pell released"
-				set "far: quiet house open"
 				set "far: unveiled"
 				"far: static" += 3
 				"far: ambition" ++
 				"far: mercy" += 2
-				event "far: the guests go home"
+				event "far: the guests go home" 0
 				event "far: a voice in the street" 6
 			`	Ysa says your name, sharply. You unfasten the collar and put it down on the table, next to the soup.`
 			`	"This is <first> <last>," you say, and your own voice goes rolling down the long room as if there were bells in the ceiling. "You can go. All of you. You can go home."`
@@ -236,7 +235,7 @@ mission "Far Worlds: The Unforeseen"
 
 mission "Far Worlds: Somewhere Unwritten"
 	name "Somewhere Unwritten"
-	description "Take Pell to <destination>, in the <system> system, where nobody has ever been expected."
+	description "Take Pell to <destination>, where nobody has ever been expected."
 	entering
 	source
 		attributes "far worlds"
@@ -270,6 +269,35 @@ mission "Far Worlds: Somewhere Unwritten"
 			`	"Then it'll be a surprise," says Pell, and grins, for the first time since you have known her.`
 			label end
 			`	Ysa is waiting on the ramp. She does not say anything. But that evening, for the first time, you hear her sing something in the galley that is not a Reading.`
+
+
+mission "Far Worlds: Word from Achterberg"
+	name "By Candlelight"
+	description "Proctor Achterberg would like to see you at <destination>. He asks that you not mention it on the radio."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Parlor" "Canticle"
+	destination "Canticle"
+	clearance
+	to offer
+		or
+			has "far: pell free"
+			has "far: pell refused"
+			has "far: pell released"
+			and
+				has "Far Worlds: The Unforeseen: done"
+				not "far: pell divert"
+		"Far Worlds: Grace Note: offered" == 0
+		not "far: war"
+	to fail
+		or
+			has "far: war"
+			"Far Worlds: Grace Note: offered" > 0
+	on offer
+		conversation
+			`There is a note clipped to your docking receipt. It is written by hand, in small, neat capitals, by somebody who presses very hard with the pencil. "PLEASE COME TO <planet>," it says. "I HAVE BEEN LOOKING AT A FILE. DO NOT ANSWER THIS. A."`
+				accept
 
 
 mission "Far Worlds: Grace Note"
@@ -319,13 +347,6 @@ mission "Far Worlds: Grace Note"
 				"far: clues" ++
 				set "far: blank page"
 			`	"Always," whispers the courier. "Ever since I started. I thought that perhaps you had to be holy."`
-	npc evade
-		government "Concordance Loyalist"
-		personality nemesis hunting
-		system "Responsory"
-		to spawn
-			has "far: blank page"
-		ship "Chantry" "Even Measure"
 	on visit
 		dialog `You have not found out yet what the Grace Note is carrying. It is adrift in the Responsory system.`
 	on complete

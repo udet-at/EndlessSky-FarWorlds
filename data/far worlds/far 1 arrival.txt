@@ -3,10 +3,13 @@
 mission "Far Worlds: First Light"
 	invisible
 	landing
+	repeat
 	source "The Parlor"
 	destination "Selvage Light"
 	clearance
 	to offer
+		not "Far Worlds: First Light: done"
+		"Far Worlds: First Light: active" == 0
 		has "far: met the pug"
 	on enter "Selvage"
 		set "far: arrived"
@@ -141,23 +144,39 @@ mission "Far Worlds: First Light"
 
 			label end
 			`	She takes a bag from under the bed. It has obviously been packed for years. "There is an archive on Colophon, two jumps from here," she says. "The Archivist there owes me a kindness, and he has the first thing that it ever said. I think that you should read it."`
+			`	The people on the dock have taken up a collection. An old man presses a tin box into your hands, bows, and backs away without having once looked you in the face. There are 40,000 credits in it. "Take it," says Ysa. "If you try to give it back, they'll build a church."`
+
+
+# "First Light" is invisible, so that the player's map does not know better than the player does. This is the marker.
+mission "Far Worlds: The Lamp"
+	name "The Only Light There Is"
+	description "You do not know where you are. There is one station in this system, and somebody on it has asked you to come in and dock at <destination>."
+	entering
+	source
+		system "Selvage"
+	destination "Selvage Light"
+	clearance
+	to offer
+		has "Far Worlds: First Light: active"
 
 
 mission "Far Worlds: A Borrowed Voice"
 	name "A Borrowed Voice"
-	description "Ysa Okoro wants you to go to <destination>, in the <system> system, and read the first words that the Voice ever spoke. Keep the veil on."
+	description "Ysa Okoro wants you to go to <destination>, and read the first words that the Voice ever spoke. Keep the veil on."
 	landing
+	repeat
 	source "Selvage Light"
 	destination "Colophon"
 	clearance
 	to offer
+		not "Far Worlds: A Borrowed Voice: done"
+		"Far Worlds: A Borrowed Voice: active" == 0
 		has "Far Worlds: First Light: done"
 	on accept
 		payment 40000
 		log `I am not in any galaxy that my computer has heard of. There is a voice here that tells people the future, twice a day, and has been doing it for two hundred and twelve years. It is my voice.`
 		log "People" "Ysa Okoro" `A Cantor, once: one of the people who carry the words of the Voice from town to town. She was struck off for refusing to do something that it had said she would do. She lives in the lamp room at Selvage Light. She made the veil that I am wearing.`
 		log "Factions" "The Far Worlds" `Eleven settled worlds in a galaxy that I cannot find on any chart. Somebody brought human beings here centuries ago and then shut the way in. The Concordance runs the richest part according to the Readings. The Exchange buys and sells whatever the Readings leave out. The Unread will not be told what to do by anybody. The people of the Verge try to keep out of all of it.`
-		dialog `The people on the dock have taken up a collection. An old man presses a tin box into your hands, bows, and backs away without having once looked you in the face. There are 40,000 credits in it. "Take it," says Ysa. "If you try to give it back, they'll build a church."`
 	npc
 		government "Concordance Loyalist"
 		personality nemesis hunting disables
@@ -165,7 +184,8 @@ mission "Far Worlds: A Borrowed Voice"
 		to spawn
 			"far: static" >= 2
 		ship "Chantry" "Grave Interval"
-		dialog `The wreck of the "Grave Interval" turns over, trailing sparks. Somebody aboard has left a channel open. A young voice is reciting the morning's Reading, over and over again, as people do when they are waiting for something. It isn't until the fourth time through that you catch the last line. "And someone will come from outward, and you will know them."`
+		on kill
+			dialog `The wreck of the "Grave Interval" turns over, trailing sparks. Somebody aboard has left a channel open. A young voice is reciting the morning's Reading, over and over again, as people do when they are waiting for something. It isn't until the fourth time through that you catch the last line. "And someone will come from outward, and you will know them."`
 	on enter "Cairnhold"
 		dialog `"Local rule," says Ysa, as the stars settle. "Never tell a Verger what's going to happen. Not even dinner. They'll cook something else out of spite."`
 	on complete
@@ -266,7 +286,7 @@ mission "Far Worlds: A Borrowed Voice"
 
 mission "Far Worlds: Lead: Canticle"
 	name "Those Who Serve It"
-	description "Abelard Finch thinks that a Proctor of the Concordance named Naveen Achterberg may be able to help you to reach the Voice. You can find him on <destination>, in the <system> system."
+	description "Abelard Finch thinks that a Proctor of the Concordance named Naveen Achterberg may be able to help you to reach the Voice. You can find him on <destination>."
 	landing
 	source "Colophon"
 	destination "Canticle"
@@ -298,7 +318,7 @@ mission "Far Worlds: Lead: Canticle"
 
 mission "Far Worlds: Lead: Whim"
 	name "Those Who Hate It"
-	description "Abelard Finch thinks that the Unread may be able to help you to reach the Voice. Look for a woman named Quill on <destination>, in the <system> system."
+	description "Abelard Finch thinks that the Unread may be able to help you to reach the Voice. Look for a woman named Quill on <destination>."
 	landing
 	source "Colophon"
 	destination "Whim"
@@ -347,7 +367,7 @@ mission "Far Worlds: Lead: Whim"
 
 mission "Far Worlds: Lead: The Exchange"
 	name "Those Who Watch"
-	description "Abelard Finch thinks that a broker named Lucan Sey may be able to help you to reach the Voice. Go to <destination>, in the <system> system, and ask to be seen."
+	description "Abelard Finch thinks that a broker named Lucan Sey may be able to help you to reach the Voice. Go to <destination>, and ask to be seen."
 	landing
 	source "Colophon"
 	destination "The Exchange"

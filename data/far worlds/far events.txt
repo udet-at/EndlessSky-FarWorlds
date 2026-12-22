@@ -38,8 +38,6 @@ event "far: way home"
 		link "Selvage" "Deneb"
 		link "Deneb" "Selvage"
 
-event "far: letter returns"
-
 event "far: postscript"
 
 event "far: old world letters"
@@ -129,6 +127,7 @@ event "far: the yards hold"
 		fleet "Far Verge Small" 1200
 
 event "far: the guests go home"
+	set "far: quiet house open"
 	system "Matins"
 		fleet "Far Verge Small" 1200
 		fleet "Concordance Almoners" 1800
@@ -359,6 +358,9 @@ event "far: dominion"
 	"tribute: Canticle" = 16000
 	"tribute: Vesper" = 6000
 	"tribute: Tenor Yards" = 7000
+	# Quill has nothing left to lose by letting you land.
+	planet "Whim"
+		"required reputation" -2000
 
 event "far: the good piece"
 	system "Antiphon"

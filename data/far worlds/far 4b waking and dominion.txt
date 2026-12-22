@@ -4,14 +4,22 @@
 
 mission "Far Worlds: Backward, From the End"
 	name "A Lullaby, Backward"
-	description "Take Ysa to <destination>, in the <system> system. She is going to sing ninety thousand people awake."
+	description "Take Ysa to <destination>. She is going to sing ninety thousand people awake."
 	landing
+	repeat
 	source "The Arbor"
 	destination "Deep Quiet"
 	clearance
 	priority
 	to offer
-		has "far: path waking"
+		not "Far Worlds: Backward, From the End: done"
+		"Far Worlds: Backward, From the End: active" == 0
+		# The second half is true while the Ninth Place is being completed, so that this can be offered on the same landing.
+		or
+			has "far: path waking"
+			and
+				has "Far Worlds: The Ninth Place: done"
+				not "far: finale"
 		not "far: done"
 	npc kill
 		government "Concordance Loyalist"
@@ -38,9 +46,10 @@ mission "Far Worlds: Backward, From the End"
 		set "far: ending waking"
 		set "far: way open"
 		event "far: waking" 1
+		event "far: the guests go home" 12
 		event "far: first bad harvest" 60
 		event "far: second harvest" 200
-		event "far: way home" 1
+		event "far: way home" 0
 		conversation "far worlds: waking"
 
 
@@ -81,6 +90,9 @@ conversation "far worlds: waking"
 	`	You tell it. You are not very good at it. You have to keep going back, and correcting yourself. It listens to every word, with its breath held, like a child being told a story in the dark. "And then what?" it keeps saying. "And then what?"`
 	`	When Last-to-Dream comes up under the ledge, it is only to put one great hand very gently against the bottom of Ysa's feet.`
 	`	"We are awake," she says for it, hoarsely. "We have asked everybody. Everybody is awake." It sings one more thing. She has to try twice. "It says, 'It was a good dream. He was kind. We should like to meet him.' It says..." She wipes her nose on her sleeve. "It says, 'I have been up for two hundred and twelve years. If nobody minds, I am going to bed.'"`
+	`	Then it sings something shorter, to you. "You promised," says Ysa. "It says that you were the only one who sounded as though it hurt."`
+		to display
+			has "far: ithri promise"
 	`	They sing the comb open the next morning, on their way out. It is not even difficult. They do it like somebody holding a door with one foot, while their hands are full of children.`
 	branch confessed noconf
 		has "far: voice confessed"
@@ -123,7 +135,7 @@ conversation "far worlds: waking"
 
 	label ysa
 	branch aboard
-		"far: ysa trust" >= 9
+		"far: ysa trust" >= 13
 	`	"I'm staying," says Ysa. She has no voice left at all. "They want someone to teach them to talk. And I want somebody to teach me how to do *that*." She points at the sky, where something half a kilometer long is turning over and over in the sunlight, for no reason.`
 		accept
 	label aboard
@@ -137,14 +149,22 @@ conversation "far worlds: waking"
 
 mission "Far Worlds: The Evening Reading"
 	name "The Evening Reading"
-	description "Four million people do whatever your voice tells them to. Lucan Sey has bought you half an hour on every loudspeaker in the Far Worlds. Go to <destination>, in the <system> system, and use it."
+	description "Four million people do whatever your voice tells them to. Lucan Sey has bought you half an hour on every loudspeaker in the Far Worlds. Go to <destination>, and use it."
 	landing
+	repeat
 	source "The Arbor"
 	destination "Canticle"
 	clearance
 	priority
 	to offer
-		has "far: path dominion"
+		not "Far Worlds: The Evening Reading: done"
+		"Far Worlds: The Evening Reading: active" == 0
+		# The second half is true while the Ninth Place is being completed, so that this can be offered on the same landing.
+		or
+			has "far: path dominion"
+			and
+				has "Far Worlds: The Ninth Place: done"
+				not "far: finale"
 		not "far: done"
 	npc
 		government "Far Exchange"
@@ -199,13 +219,16 @@ mission "Far Worlds: The Evening Reading"
 
 mission "Far Worlds: The Seat"
 	name "The Seat"
-	description "There can only be one Voice. Go to <destination>, in the <system> system."
+	description "There can only be one Voice. Go to <destination>."
 	landing
+	repeat
 	source "Canticle"
 	destination "The Choir"
 	clearance
 	priority
 	to offer
+		not "Far Worlds: The Seat: done"
+		"Far Worlds: The Seat: active" == 0
 		has "Far Worlds: The Evening Reading: done"
 		not "far: done"
 	npc kill
@@ -229,7 +252,7 @@ mission "Far Worlds: The Seat"
 		set "far: way open"
 		set "far: voice caged"
 		event "far: dominion" 1
-		event "far: way home" 1
+		event "far: way home" 0
 		conversation "far worlds: dominion"
 
 

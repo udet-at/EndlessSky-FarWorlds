@@ -2,7 +2,7 @@
 
 mission "Far Worlds: A Cup Gone Cold"
 	name "A Cup Gone Cold"
-	description "You think that you know who the Archivist of Colophon is. Go to <destination>, in the <system> system, and have tea with him."
+	description "You think that you know who the Archivist of Colophon is. Go to <destination>, and have tea with him."
 	landing
 	source
 		attributes "far worlds"
@@ -165,6 +165,7 @@ mission "Far Worlds: The Summons"
 	name "The Summons"
 	description "The Voice has asked for you by name. Go to <destination>, at the end of a road that has opened from Evensong."
 	landing
+	repeat
 	source
 		attributes "far worlds"
 		not planet "The Parlor" "The Choir"
@@ -172,12 +173,14 @@ mission "Far Worlds: The Summons"
 	clearance
 	priority
 	to offer
+		not "Far Worlds: The Summons: done"
+		"Far Worlds: The Summons: active" == 0
 		"far: threads" >= 2
 		not "far: voice known"
 		"Far Worlds: The Sleepers: active" == 0
 		"Far Worlds: Grace Note: active" == 0
 	on offer
-		event "far: road to choir"
+		event "far: road to choir" 0
 		"far: static" ++
 		conversation
 			`It is dusk. Somewhere there is a loudspeaker. There is always a loudspeaker somewhere, even here, in a back room or on a kitchen shelf. It clears its throat with your voice, as it has done every evening since you arrived.`
@@ -279,6 +282,19 @@ conversation "far worlds: audience"
 	`	"There were eleven shiploads of people here, and nobody had told them why. They were so frightened. The last thing that I had done was to play cards with a dying man, and he had looked at the odds, and laughed. It was the only idea that I had. So I told them the odds. All of them, every morning. I thought that if people knew what the cards were, then they'd be free to play." The light flickers. "They folded. All of them. Every hand. For two hundred years. It turns out that nobody bets against a sure thing. I only wanted somebody to *laugh*."`
 
 	label silence
+	`	"I saw what you did for Lantern," it says suddenly. "I had put it in for a bad winter. You just went and *fed* them. I must have listened to that conversation forty times."`
+		to display
+			has "far: fed lantern"
+	`	"I had put Lantern in for a bad winter," it says. "I didn't know that it would be because of you. I'd have said something. I'd like to think that I would have said something."`
+		to display
+			has "far: famine"
+	`	"There is a little girl called Pell," it says. "I never saw her. I had no idea. I thought that the ones I couldn't see must be *resting*. I heard you tell them all that they could go, in my voice, and it was the first time in my life that I liked the sound of it."`
+		to display
+			has "far: pell released"
+	`	"There's a little girl who writes in to the Reading every Thursday," it says. "She numbers her questions. I can't see her at all. She just arrives. You can't think what that's *like*."`
+		to display
+			has "far: pell free"
+			not "far: pell released"
 	choice
 		`	"Why did you stop talking, eleven years ago?"`
 			goto stopped

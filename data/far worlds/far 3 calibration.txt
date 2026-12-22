@@ -5,8 +5,9 @@
 
 mission "Far Worlds: Taken"
 	name "The Matter of Mr. Roake"
-	description "Ysa has been taken to <destination>, in the <system> system. Somebody sold her. Get her back, and decide what is to be done about the person who did it. Do not open the letter first."
+	description "Ysa has been taken to <destination>. Somebody sold her. Get her back, and decide what is to be done about the person who did it. Do not open the letter first."
 	landing
+	repeat
 	source
 		attributes "far worlds"
 		not planet "The Choir" "The Parlor" "The Quiet House" "Deep Quiet" "Cradle" "The Arbor"
@@ -14,6 +15,8 @@ mission "Far Worlds: Taken"
 	clearance
 	priority
 	to offer
+		not "Far Worlds: Taken: done"
+		"Far Worlds: Taken: active" == 0
 		has "far: voice known"
 		not "far: roake decided"
 	on offer
@@ -192,8 +195,9 @@ mission "Far Worlds: Taken"
 
 mission "Far Worlds: Evensong"
 	name "Evensong"
-	description "The Concordance, the Unread, and a great many people who only want to get out of the way are all converging on <destination>, in the <system> system. You have chosen where you will stand."
+	description "The Concordance, the Unread, and a great many people who only want to get out of the way are all converging on <destination>. You have chosen where you will stand."
 	landing
+	repeat
 	source
 		attributes "far worlds"
 		not planet "The Choir" "The Parlor" "The Quiet House" "Deep Quiet" "Cradle" "The Arbor" "Vesper"
@@ -201,11 +205,13 @@ mission "Far Worlds: Evensong"
 	clearance
 	priority
 	to offer
+		not "Far Worlds: Evensong: done"
+		"Far Worlds: Evensong: active" == 0
 		has "far: roake decided"
 		not "far: evensong decided"
 	on offer
 		set "far: war"
-		event "far: war"
+		event "far: war" 0
 		conversation
 			action
 				"far: predicted" = 1
@@ -362,7 +368,7 @@ mission "Far Worlds: Evensong"
 		set "far: evensong decided"
 		set "far: vesper burned"
 		"far: static" += 2
-		event "far: vesper burned"
+		event "far: vesper burned" 0
 		dialog
 			`You see it from orbit. The islands go up one after another, very small and very bright, like lamps being lit along a road.`
 			`	You do not remember opening the letter. You find it afterward, on the floor of the cockpit. There is a small, neat tick in the corner. "I am so sorry," it says. "It generally goes like this."`
@@ -444,6 +450,7 @@ mission "Far Worlds: The Ninth Place"
 	name "The Ninth Place"
 	description "You have been invited to tea at <destination>. The invitation is written in a round, cheerful hand."
 	landing
+	repeat
 	source
 		attributes "far worlds"
 		not planet "The Choir" "The Parlor" "The Quiet House" "Deep Quiet" "Cradle" "The Arbor"
@@ -451,10 +458,12 @@ mission "Far Worlds: The Ninth Place"
 	clearance
 	priority
 	to offer
+		not "Far Worlds: The Ninth Place: done"
+		"Far Worlds: The Ninth Place: active" == 0
 		has "far: evensong decided"
 		not "far: finale"
 	on offer
-		event "far: road to ninefold"
+		event "far: road to ninefold" 0
 		conversation
 			`There is an envelope on the pilot's seat. This time it is not sealed.`
 			`	"Dear Captain," it says. "I think that we had better have a talk, you and I. Would you come to tea? It is the garden with the nine chairs. There is a road from Palimpsest. I will explain everything, and I will answer any question that you like, and afterward, if you still want to, you can go home."`
@@ -516,6 +525,54 @@ conversation "far worlds: the ninth place"
 	`	You sit down in the ninth place, with your feet off the ground. Ysa stays standing.`
 	`	"You sent the letters," you say. "These last ones. You're still asking me questions."`
 	`	"I'm nearly finished," he says. "It is called a calibration. You see, when they made a voice out of your answers, they made it out of what you had *already* done. It was a wonderful piece of work, but it was only a portrait. Nobody could say whether it would still be you after everything had changed. So they put it at one end of a door, and you at the other. It had two hundred years of being a god. You had a few months of being frightened. And I sit here in between, and compare." He opens the notebook. "If the two of you still agree, after all that, then it isn't a portrait. It is a *law*. We'd be able to do it with anybody."`
+	`	He licks his finger, and turns to a page. "I have been keeping notes," he says. "You mustn't mind it. I shall only read out the ones that surprised me."`
+	`	"'Took off the veil in the middle of the Quiet House, and set four hundred people free with one sentence,'" he reads. "'Shook for an hour afterward.' I underlined that."`
+		to display
+			has "far: pell released"
+	`	"'Left a child at the Quiet House,'" he reads. "'Went back for her.' I had to buy a new pencil."`
+		to display
+			has "Far Worlds: The Rest of the Questions: done"
+	`	"'Left a child at the Quiet House. Kept the soup.'" He does not look up from the page.`
+		to display
+			has "far: pell delivered"
+			not "far: pell free"
+	`	"'Bought eleven worlds' worth of grain at the top of the market, and gave it away,'" he reads. "There is a note from Mr. Sey here, in the margin. It just says 'Why?' He has written it six times."`
+		to display
+			has "far: fed lantern"
+	`	"'Eleven percent on one sack of grain,'" he reads. "'Lantern: two hundred and six.' I'm afraid that isn't a percentage."`
+		to display
+			has "far: famine"
+	`	"'Sounded the alarm at the Yards, and let the bomb go off.' Both!" he says. "You did *both*. I'd got two columns ready."`
+		to display
+			has "far: yards emptied"
+	`	"'Tenor Yards. Thirty-eight.'" He turns over that page rather quickly.`
+		to display
+			has "far: yards bombed"
+			not "far: yards emptied"
+	`	"'Gave them a man named Jory Vance. He had brought sandwiches.'"`
+		to display
+			has "far: yards betrayed"
+	`	"'Threw a real coin. It was tails.'" He looks up, and there is a gleam in his eye. "I should have liked to see her face."`
+		to display
+			has "far: coin thrown"
+	`	"'Took an old woman's coin away, and kept it.' You didn't need it, you know. I have never understood that one."`
+		to display
+			has "far: coin owned"
+	`	"'Flew cover for the torpedoes.'" His long hand has closed over the edge of the table. "I did the soils on that moon," he says.`
+		to display
+			has "far: ithri massacre"
+	`	"'Told it a lie about the wrench. It was *delighted*.' So was I, to tell you the truth."`
+		to display
+			has "far: lied about the wrench"
+	`	"'Opened the first envelope early.' Well. Everybody does that."`
+		to display
+			has "far: opened early"
+	`	"'Asked what was in the notebook,'" he reads. He clears his throat. "I put that down as well. It seemed only fair."`
+		to display
+			has "far: saw the notebook"
+	`	"And here, on every other page: 'Does not know. Says so.'" He taps at it with his pencil. "I never did decide which column that ought to go in."`
+		to display
+			"far: doubts" >= 6
 	branch cal3
 		"far: calibration" >= 2
 	branch cal0
@@ -636,7 +693,7 @@ conversation "far worlds: the ninth place"
 		set "far: ending walk away"
 		set "far: done"
 		set "far: way open"
-		event "far: way home" 1
+		event "far: way home" 0
 		"far: ledger" += 2
 	`	"I'm staying," says Ysa.`
 	`	"There's a whole galaxy out there," you say. "There's an ocean on nearly every world. You could see them."`

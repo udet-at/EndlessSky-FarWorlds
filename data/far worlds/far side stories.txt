@@ -176,7 +176,7 @@ mission "Far Worlds: Dice School"
 # If you left Pell at the Quiet House, it does not leave you alone.
 mission "Far Worlds: The Rest of the Questions"
 	name "The Rest of the Questions"
-	description "You still have Pell's notebook. Go back to <destination>, in the <system> system, and give it to her."
+	description "You still have Pell's notebook. Go back to <destination>, and give it to her."
 	landing
 	source
 		attributes "far worlds"
@@ -306,6 +306,15 @@ mission "Far Worlds: Canticle Afterward"
 					has "far: dahl owned"
 				goto dahl
 			label dahl
+			`	Somebody has carved the last Reading into the rim of the fountain, all the way around, so that you have to walk in a circle to read it. "GO AND KNOCK NEXT DOOR," it says. "THEY WON'T KNOW EITHER."`
+				to display
+					has "far: silence spoken"
+			`	There are notices up all over the square. Some of them are already quite faded. "LOST," they say. "ONE VOICE. A LITTLE ROUGH, A LITTLE AMUSED. PLEASE TELL IT THAT WE ONLY WANT TO KNOW." You had forgotten that nobody ever told them.`
+				to display
+					has "far: silence quiet"
+			`	Outside the cathedral door somebody has stood a lamp, an ordinary one, with a handle. There is a card on it. "GONE OUT FOR A WHILE," says the card. Every evening someone different comes along to light it.`
+				to display
+					has "far: silence chosen"
 			`	There is an old person in the band. They are very thin and very upright, and they have ink on three fingers, and they are playing the triangle. They are watching the conductor with ferocious attention. They come in wrong. Severin Dahl shuts their eyes, with an expression of absolute bliss.`
 				decline
 
@@ -325,6 +334,11 @@ mission "Far Worlds: Canticle Afterward"
 
 			label dominion
 			`They have built you a balcony. When you step out on it, the square goes down like grass.`
+				to display
+					not "far: dominion kind"
+			`They have built you a balcony. When you step out on it, three hundred thousand people look up, and smile. They do it all together. Every one of them is wearing a coat, because you mentioned that it might turn cold.`
+				to display
+					has "far: dominion kind"
 			`	Sey is at your elbow, with some papers. "The harvest is up by nine percent," he says. "Crime is down by all of it. I have had to let the police go; they had nothing to do, and they were beginning to turn themselves in." He has lost weight. He does not wear the good shoes any more. "I wonder if I might put something to you. There used to be a price for things. I can't seem to find it. I say to a man, 'What would you take for that?' and he says, 'What would the Voice like me to take?' I haven't made a *trade* in six weeks." He gives a small laugh. It goes on for too long. "I'm not complaining," says Lucan Sey quickly. "You'd tell me, wouldn't you? If I were complaining?"`
 				decline
 
@@ -454,11 +468,20 @@ mission "Far Worlds: Selvage Afterward"
 			branch dead
 				has "far: finch dead"
 				not "far: ysa aboard"
+			branch rent
+				has "far: voice stays"
 			`The big lamp is lit. They have built a tenth beacon out by the wormhole, and an argument is going on beneath it, as to whether it says THIS WAY OUT or THIS WAY IN. In the end somebody goes up a ladder and paints THIS WAY.`
 			`	There is a man on the dock with a suitcase, a woman with two children, and a boy with a goat. They are all looking out of the great window. You ask them where they are going.`
 			`	"Through," says the boy with the goat.`
 			`	"What's on the other side?"`
 			`	"Dunno," says the boy. He gives you a pitying look. "That's why."`
+				decline
+			label rent
+			`The big lamp is lit. There is a second lamp in the window of the room above it. As you come up the stairs you can hear somebody arguing.`
+			`	"But if I pay you on a *Thursday*," says a voice that used to be yours, "then what do you do on the Wednesday?"`
+			`	"I worry," says the landlady.`
+			`	"Do you?" says the Voice, fascinated. "What's *that* like?"`
+			`	It is the size of a loaf of bread, and it is sitting on the sill, where it can hear the ships come in. It guesses at them. "Rope," it says. "Tea. No, that one's *tea*." It is wrong about half of the time. There is a tally chalked up on the wall, and a row of small boys on the floor who are betting buttons on it. "I had a dream last night," it tells you, in a low voice. "I've never had one. I was a *goat*."`
 				decline
 			label dead
 			`The big lamp is lit. In the lock there is a stain on the floor that will not quite scrub out. Somebody has stood a cup on the place. It is a plain one, of gray clay. Every evening one of the lamplighters fills it up with tea, and in the morning somebody pours it away. You ask them whom it is for.`
@@ -468,4 +491,137 @@ mission "Far Worlds: Selvage Afterward"
 			`The big lamp is lit, and the dockhands are lined up along the edge of the dock. They have their caps in their hands. None of them looks at you. Nobody has told them that they ought not to; they have worked it out for themselves.`
 			`	There is a hook on the wall next to the lamp, and a quilted coat used to hang on it. There is a label underneath, of the kind that you see in museums. It has been left blank.`
 			`	"We weren't sure what you would like it to say," murmurs the harbormaster.`
+				to display
+					not "far: ysa stands"
+			`	"We weren't sure what you would like it to say," murmurs the harbormaster. "She hasn't been back for it." His eyes go to the lamp, just for an instant, and away. The glass has been polished this morning. There is a broom leaning in the corner. You find that you do not say anything about it.`
+				to display
+					has "far: ysa stands"
+				decline
+
+
+mission "Far Worlds: The New Keeper"
+	landing
+	source "Selvage Light"
+	to offer
+		has "far: ysa betrayed"
+		not "far: done"
+	on offer
+		conversation
+			`There is somebody new in the lamp room. He is about thirty, and he has a gray coat, and he is very polite. He tells you that he has not been here long.`
+			`	There is a bench by the window, where an old man used to sit and mend rope. There is half of a rope on it.`
+			`	"I couldn't say," says the new keeper, when you ask him. "There was some sort of a clearing-out." He is trying to trim the wick. He is doing it wrong, and the big light shivers and smokes. "They said that somebody would show me how."`
+			`	Ysa puts down her bag. She crosses the room, and takes the scissors from him, and she shows him how. She does it very slowly, so that he will be able to remember. She does not once look around at you.`
+				decline
+
+
+mission "Far Worlds: Pending"
+	landing
+	source "The Quiet House"
+	to offer
+		has "far: ending dominion"
+		has "far: ysa jailed"
+		has "far: epilogue"
+	on offer
+		conversation
+			`They have reopened it for you. There are forty guests already. There is one sitter to every bed.`
+			`	Her room is the last one on the corridor. She is sitting on the windowsill, with her knees drawn up. There is a card on the door, and it says "Pending." Nobody has liked to ask you what it is pending on.`
+			`	"I've been listening to the pipes," says Ysa. "These ones really are pipes." She has a look at you. It takes some time. "You look dreadful," she says.`
+			choice
+				`	(Open the door. Stand aside from it.)`
+					goto open
+				`	"Tell them that you were wrong, and you can go home."`
+					goto wrong
+				`	(Go away again.)`
+					goto away
+
+			label open
+			action
+				set "far: ysa freed"
+				"far: mercy" ++
+			`	She does not move at first. Then she gets down, and puts on her coat, and does up every one of the buttons. In the doorway she stops, quite close to you.`
+			`	"Say something," she says.`
+			`	You think about it. You think about it for so long that her sitter begins to look alarmed. "I don't know what to say," you tell her.`
+			`	She shuts her eyes. "*There* you are," says Ysa. She pats you on the cheek, twice, like somebody making sure of a door. Then she walks off down the corridor, not fast, humming a tune with a wrong note in it.`
+				decline
+			label wrong
+			`	"I *am* wrong," says Ysa. "I'm wrong nearly all the time. I got the soup wrong yesterday, and I don't even make it." She turns back to the window. "You ought to try it," she says, to the snow.`
+				decline
+			label away
+			`	She is singing before you have got to the end of the corridor. You had forgotten how well it carries.`
+				decline
+
+
+mission "Far Worlds: The Room at the End"
+	landing
+	source "The Quiet House"
+	to offer
+		has "far: roake abandoned"
+		has "far: epilogue"
+	on offer
+		conversation
+			`There is a door at the far end of the corridor, and it is locked. You remember the lock. It is well oiled.`
+			`	"I heard you come in," says the voice on the other side. "Those are Sayari boots." He sounds quite cheerful. "I said that it was fair, and it was. I'm not asking. I would only like to know if you got there."`
+			choice
+				`	"I got there."`
+				`	(Unlock the door.)`
+					goto unlock
+			`	"Was it raining?" says Ansel Roake.`
+			choice
+				`	(Unlock the door.)`
+					goto unlock
+				`	"Yes." (Walk away.)`
+			`	"That's nice," you hear him say. "No, that's nice."`
+				decline
+			label unlock
+			action
+				set "far: roake home"
+				clear "far: roake abandoned"
+				"far: mercy" += 2
+			`	He has got very thin. He is holding his own hat, by the brim, as if he had been told that somebody would be coming for it. He looks at the open door for quite a long time.`
+			`	"I'd have left me in there," says Roake.`
+			`	"I did," you say.`
+			`	He begins to laugh. He laughs all the way down the corridor, past the beds, and the sitters, and the soup, and out into the snow.`
+				decline
+
+
+mission "Far Worlds: Colophon Afterward"
+	landing
+	source "Colophon"
+	to offer
+		has "far: epilogue"
+	on offer
+		conversation
+			branch stays
+				has "far: finch stays"
+			branch flip
+				has "far: ending flip"
+			`The green lamps are lit. There is a young woman at the desk, with ink on her nose, and she is quite out of her depth. "He did it all himself," she says. "He never told anybody where anything *was*." She has just gone up to the attic and come down again, and she has a graze on each knee. "And would you please tell me," says the archivist, "who built these *stairs*?"`
+				decline
+			label stays
+			`There is a class going on in the pear garden. A tall man in a gray suit is standing under the tree, with his gloves off. Some of the children are looking at his hands. Most of them have got used to it.`
+			`	"I don't know," he is saying. It is plain that he has been practicing. "I don't know. I was there, and I am sorry to say that I did not ask." A girl puts up her hand. "Yes?"`
+			`	"Did it hurt them?"`
+			`	The ninth Gardener takes a while to answer her. "I have told myself for two hundred years that it did not," he says. "You are the first one who has asked me as though I might be wrong." There is a cup beside him, on the grass. It is empty. "Would you like to help me with the pruning?" he says.`
+				decline
+			label flip
+			`Somebody has taken a crowbar to the third step. There is a plank across it now, and it is just the right height. You go up the whole of the stair without once looking at your feet.`
+			`	In the attic there are three clean cups on a tray. There is a letter leaning against the kettle. It has got a stamp on it, a real one, with a postmark: it took four weeks to get here. "It is raining here," it says, in a small, neat hand. "I am told that it is only the condensers. Kindly water the pear tree. F."`
+				decline
+
+
+mission "Far Worlds: Written Afterward"
+	landing
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+	to offer
+		has "far: epilogue"
+		has "far: voice free"
+		"days since start" - "far: home day" > 70
+	on offer
+		conversation
+			`There is a letter for you at the port office. It has a stamp on it, and the stamp is upside down. It is dated last week.`
+			`	"Dear <first>," it says. "I said that I would write to you afterward, and this is afterward. I got a ride with a man who sells hinges. I have been to nine places. In the first one I told somebody that it would be fine on Sunday, and it snowed, and she hit me with a newspaper. I have thought about that every day since. I don't believe that anybody ever *corrected* me before.`
+			`	"I have been trying to find out what I like. I like: trains; being interrupted; the word 'aubergine.' I do not like: bells. You will notice that you do like bells. I noticed it too. I had to sit down.`
+			`	"I don't know when I'll write again. I just wanted to say that, on paper, with a real pen. I don't know. I don't know. I don't know. It gets better every time. Yours (I mean mine)..."`
+			`	There is a name at the bottom. It is not your name. It has plainly been picked out of a telephone directory, with a good deal of excitement, and you have never heard of anybody who was called it before.`
 				decline

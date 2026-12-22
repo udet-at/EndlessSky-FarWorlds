@@ -4,6 +4,7 @@ mission "Far Worlds: Letter One"
 	name "The Tomorrow Letters"
 	description "An entry in your own log, dated tomorrow, says that you went to <destination>."
 	landing
+	repeat
 	source
 		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
 		not planet "Pugglemug" "Pugglequat" "Shiver"
@@ -11,6 +12,8 @@ mission "Far Worlds: Letter One"
 	destination "Shiver"
 	clearance
 	to offer
+		not "Far Worlds: Letter One: done"
+		"Far Worlds: Letter One: active" == 0
 		has "main plot completed"
 		"days since start" >= "far: letter day"
 		or
@@ -204,16 +207,19 @@ mission "Far Worlds: Letter Two"
 	name "The Theater with Green Doors"
 	description "The second letter wants you to go to <destination>, to a part of the city where nobody lives. It advises you to settle your debts and finish your other business first, and to take only the ships that you would want beside you."
 	landing
+	repeat
 	source "Shiver"
 	destination "Pugglemug"
 	clearance
 	to offer
+		not "Far Worlds: Letter Two: done"
+		"Far Worlds: Letter Two: active" == 0
 		has "Far Worlds: Letter One: done"
 	on accept
 		log "People" "Tobias Wren" `A man in a gray coat who died on Shiver, exactly when my letter said that he would. He had a daughter who grew tomatoes. I have gone over it many times, and I still do not know what else I could have done.`
 	on complete
 		"far: letters" ++
-		event "far: the door opens"
+		event "far: the door opens" 0
 		conversation
 			`People have been moving to <planet> since the war: Navy technicians, professors, a few families who liked the view. They have filled perhaps one street in fifty. The rest of the city is as the Pug left it, swept and empty, with all the doors unlocked.`
 			`	The theater is on the fourth street from the river. The doors are green. The stairs fit your stride perfectly, as they do everywhere in this city, and you remember reading that the Pug had legs half again as long as yours.`
@@ -277,17 +283,20 @@ mission "Far Worlds: Through the Door"
 	name "A Door in the Sky"
 	description "A new wormhole has opened at the edge of the <system> system. Nobody else can get through it. The letters say that you can. Whatever is on the other side, you should expect to be gone for a long time: bring all the ships that you want with you, and leave no business unfinished."
 	landing
+	repeat
 	source "Pugglemug"
 	destination "The Parlor"
 	clearance
 	to offer
+		not "Far Worlds: Through the Door: done"
+		"Far Worlds: Through the Door: active" == 0
 		has "Far Worlds: Letter Two: done"
 	on accept
 		log `There is a door in the sky over Pugglemug. It does not open for the Navy. I am going to find out whether it opens for me.`
 	on enter "The Table"
 		dialog `There is no star here. There are no stars at all, in any direction. There is only the wormhole at your back, a single rock with a light in its window, and a dark that has no far side. Every clock on board has stopped at nine minutes past the hour.`
 	on complete
-		event "far: the door moves"
+		event "far: the door moves" 0
 		outfit "Unaccounted Stone" 1
 		set "far: met the pug"
 		"far: letters" ++
@@ -366,7 +375,7 @@ mission "Far Worlds: Through the Door"
 # The one objective that runs through the whole story. If it is ever lost, the next landing in the Far Worlds brings it back.
 mission "Far Worlds: The Way Back"
 	name "Home"
-	description "The Pug say that the door is exactly where you left it. Go home, to <destination>."
+	description "The Pug say that the door is exactly where you left it. It is not. Find out how to open it, and go home to <destination>. If you have run out of leads, land anywhere at all in the Far Worlds. Somebody will be expecting you."
 	landing
 	repeat
 	source

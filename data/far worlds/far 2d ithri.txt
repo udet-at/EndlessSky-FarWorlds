@@ -2,7 +2,7 @@
 
 mission "Far Worlds: Undersong"
 	name "The Undersong"
-	description "Something under the ice of <destination>, in the <system> system, does the dreaming for the Voice. Ysa thinks that she can learn to speak to it."
+	description "Something under the ice of <destination> does the dreaming for the Voice. Ysa thinks that she can learn to speak to it."
 	landing
 	source
 		attributes "far worlds"
@@ -26,7 +26,7 @@ mission "Far Worlds: Undersong"
 			has "far: war"
 			has "far: ithri massacre"
 	on offer
-		event "far: road to undertow"
+		event "far: road to undertow" 0
 		conversation
 			`You wake up in the middle of the night because somebody is singing in the galley.`
 			`	It is Ysa. She is sitting on the floor with her back against the hull and her eyes shut, and she is making a sound that you did not know a human being could make. It is very low. It has no words. She holds one note until you have to breathe for her, and then lets it slide down into the next.`
@@ -107,7 +107,7 @@ mission "Far Worlds: Nine Cups"
 	to fail
 		has "far: evensong decided"
 	on offer
-		event "far: road to ninefold"
+		event "far: road to ninefold" 0
 		conversation
 			branch wedge
 				not "far: met ithri"
@@ -280,9 +280,34 @@ conversation "far worlds: nine cups"
 	`	You take one of the cups with you when you go. You could not say precisely why. It is only that somebody ought to remember that they were here, even them.`
 
 
+mission "Far Worlds: Tell the Dreamers"
+	name "Tell the Dreamers"
+	description "You know what happened in the garden. The Ithri have waited two hundred and twelve years for somebody to come and tell them. Go back to <destination>."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Parlor" "Deep Quiet"
+	destination "Deep Quiet"
+	clearance
+	to offer
+		has "far: saw the garden"
+		has "far: met ithri"
+		not "far: ithri massacre"
+		not "far: raid join"
+		"Far Worlds: Cradle: offered" == 0
+	to fail
+		or
+			has "far: ithri massacre"
+			"Far Worlds: Cradle: offered" > 0
+	on offer
+		conversation
+			`"They ought to be told," says Ysa. She has been turning the little cup around and around in her hands. "It wasn't a rest that they were promised. It was a *cover*. Somebody ought to go down there and say it to them. I'd want somebody to say it to me."`
+				accept
+
+
 mission "Far Worlds: Cradle"
 	name "Still Water"
-	description "Last-to-Dream has kept one clutch of eggs alive for two hundred years, under the warm ledge. Take it to <destination>, in the <system> system, where the water is quiet."
+	description "Last-to-Dream has kept one clutch of eggs alive for two hundred years, under the warm ledge. Take it to <destination>, where the water is quiet."
 	landing
 	source "Deep Quiet"
 	destination "Cradle"

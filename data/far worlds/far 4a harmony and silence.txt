@@ -4,14 +4,22 @@
 
 mission "Far Worlds: Somebody at the Door"
 	name "Somebody at the Door"
-	description "Everyone with a grudge against the Voice is on the way to <destination>, in the <system> system. Get there, and stand in front of the door."
+	description "Everyone with a grudge against the Voice is on the way to <destination>. Get there, and stand in front of the door."
 	landing
+	repeat
 	source "The Arbor"
 	destination "The Choir"
 	clearance
 	priority
 	to offer
-		has "far: path harmony"
+		not "Far Worlds: Somebody at the Door: done"
+		"Far Worlds: Somebody at the Door: active" == 0
+		# The second half is true while the Ninth Place is being completed, so that this can be offered on the same landing.
+		or
+			has "far: path harmony"
+			and
+				has "Far Worlds: The Ninth Place: done"
+				not "far: finale"
 		not "far: done"
 	npc kill
 		government "Unread Zealot"
@@ -38,7 +46,7 @@ mission "Far Worlds: Somebody at the Door"
 		set "far: ending harmony"
 		set "far: way open"
 		event "far: harmony" 1
-		event "far: way home" 1
+		event "far: way home" 0
 		conversation "far worlds: harmony"
 
 
@@ -59,6 +67,7 @@ conversation "far worlds: harmony"
 	label reform
 	action
 		set "far: harmony reformed"
+		event "far: the guests go home" 20
 		"far: ysa trust" += 2
 		"far: liberty" ++
 	`	It takes most of the night. It tells them about the letters, and the chair, and the nine who planted the garden, and what it did to eight of them. It does not make any excuses. In the middle it has to stop for a while, and nobody goes home.`
@@ -137,14 +146,22 @@ conversation "far worlds: harmony"
 
 mission "Far Worlds: The One Who Tells It"
 	name "The One Who Tells It"
-	description "Go to <destination>, in the <system> system, and turn off the Voice. Ysa has asked to be the one who tells it."
+	description "Go to <destination>, and turn off the Voice. Ysa has asked to be the one who tells it."
 	landing
+	repeat
 	source "The Arbor"
 	destination "The Choir"
 	clearance
 	priority
 	to offer
-		has "far: path silence"
+		not "Far Worlds: The One Who Tells It: done"
+		"Far Worlds: The One Who Tells It: active" == 0
+		# The second half is true while the Ninth Place is being completed, so that this can be offered on the same landing.
+		or
+			has "far: path silence"
+			and
+				has "Far Worlds: The Ninth Place: done"
+				not "far: finale"
 		not "far: done"
 	npc kill
 		government "Concordance Loyalist"
@@ -165,6 +182,7 @@ mission "Far Worlds: The One Who Tells It"
 	on complete
 		set "far: choir empty"
 		event "far: silence" 1
+		event "far: the guests go home" 5
 		event "far: first bad harvest" 60
 		event "far: second harvest" 200
 		conversation "far worlds: silence"
@@ -228,11 +246,14 @@ mission "Far Worlds: One Tooth"
 	name "One Tooth of the Comb"
 	description "Take the wedge from the Arbor to <destination>, and use it to open the door."
 	landing
+	repeat
 	source "The Choir"
 	destination "Selvage Light"
 	clearance
 	priority
 	to offer
+		not "Far Worlds: One Tooth: done"
+		"Far Worlds: One Tooth: active" == 0
 		has "Far Worlds: The One Who Tells It: done"
 		not "far: done"
 	on enter "Antiphon"
@@ -242,7 +263,7 @@ mission "Far Worlds: One Tooth"
 		set "far: ending silence"
 		set "far: way open"
 		set "far: wedge used"
-		event "far: way home" 1
+		event "far: way home" 0
 		conversation
 			`The dock at Selvage Light has not changed. There is a new lamp. Outside, where nobody has ever looked for longer than they could help, there is a patch of dark in which there are no stars.`
 			`	You put the wedge into the frame of the airlock. The cold of it goes right up your arm. For a moment every door in the station swings on its hinges, and a sound goes by like a very large page being turned.`

@@ -2,7 +2,7 @@
 
 mission "Far Worlds: Noise"
 	name "A Box of Noise"
-	description "Smuggle <cargo> past the Concordance patrols to a schoolteacher on <destination>, in the <system> system. Payment is <payment>."
+	description "Smuggle <cargo> past the Concordance patrols to a schoolteacher on <destination>. Payment is <payment>."
 	landing
 	source "Whim"
 	destination "Lantern"
@@ -78,9 +78,34 @@ mission "Far Worlds: Noise"
 			`	When you leave, the towers have finished. She is going along the windowsills, turning the rain off, one box at a time. She leaves the last one on.`
 
 
+mission "Far Worlds: Word from Quill"
+	name "Something Else"
+	description "Quill has something else for you. She is on <destination>."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Parlor" "Whim"
+	destination "Whim"
+	clearance
+	to offer
+		or
+			has "Far Worlds: Noise: done"
+			has "Far Worlds: Noise: failed"
+		"Far Worlds: Tenor Yards: offered" == 0
+		not "far: war"
+	to fail
+		or
+			has "far: war"
+			"Far Worlds: Tenor Yards: offered" > 0
+	on offer
+		conversation
+			`One of the noiseboxes has been left switched on in your hold. When you go to turn it off, there is a voice in it. "Now that they can't hear us," says Quill, through the hiss, "come back to <planet>. I've got something that's a bit less heartwarming."`
+				accept
+
+
 mission "Far Worlds: Tenor Yards"
 	name "Machine Parts"
-	description "Carry a crate labeled 'machine parts' to <destination>, in the <system> system, for the Unread. It is a bomb."
+	description "Carry a crate labeled 'machine parts' to <destination>, for the Unread. It is a bomb."
 	landing
 	source "Whim"
 	destination "Tenor Yards"
@@ -205,7 +230,7 @@ mission "Far Worlds: Two Heads"
 	to fail
 		has "far: war"
 	on offer
-		event "far: road to hazard"
+		event "far: road to hazard" 0
 		conversation
 			branch betrayed
 				has "far: yards betrayed"
@@ -307,7 +332,7 @@ mission "Far Worlds: Two Heads"
 
 mission "Far Worlds: The Sleepers"
 	name "What Is Under the Ice"
-	description "The Unread have learned what does the thinking for the Voice. Their zealots mean to kill it. Go to <destination>, in the <system> system."
+	description "The Unread have learned what does the thinking for the Voice. Their zealots mean to kill it. Go to <destination>."
 	landing
 	source "Sixpence"
 	destination "Deep Quiet"
@@ -319,7 +344,7 @@ mission "Far Worlds: The Sleepers"
 	to fail
 		has "far: war"
 	on offer
-		event "far: road to undertow"
+		event "far: road to undertow" 0
 		set "far: knows sleepers"
 		conversation
 			`In the morning there is a new map on the wall, and a dozen people standing in front of it. They have captured a barge.`
@@ -460,7 +485,7 @@ mission "Far Worlds: The Sleepers"
 				"reputation: Unread" += 10
 				"reputation: Concordance" -= 20
 				"reputation: Ithri" = -1000
-				event "far: the great silence"
+				event "far: the great silence" 0
 			`	They fall for a long time. You watch the six little sparks get smaller, and go out.`
 			`	Then the ice turns white, all the way down.`
 			`	You had not noticed that there was a sound, until it stopped. It had been there ever since you came to the Far Worlds: in the walls, in the railings, in the soles of your feet. It takes about a minute to end. It ends one voice at a time.`
@@ -470,6 +495,7 @@ mission "Far Worlds: The Sleepers"
 			label cannot
 			action
 				set "far: raid balked"
+				clear "far: raid join"
 				"far: mercy" += 2
 				"far: defies" ++
 				"far: ysa trust" += 1

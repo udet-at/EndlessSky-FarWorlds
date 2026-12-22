@@ -4,14 +4,22 @@
 
 mission "Far Worlds: Something to Carry"
 	name "Something to Carry"
-	description "Go to <destination>, in the <system> system. Tell the Voice that you have come to take it home."
+	description "Go to <destination>. Tell the Voice that you have come to take it home."
 	landing
+	repeat
 	source "The Arbor"
 	destination "The Choir"
 	clearance
 	priority
 	to offer
-		has "far: path good piece"
+		not "Far Worlds: Something to Carry: done"
+		"Far Worlds: Something to Carry: active" == 0
+		# The second half is true while the Ninth Place is being completed, so that this can be offered on the same landing.
+		or
+			has "far: path good piece"
+			and
+				has "Far Worlds: The Ninth Place: done"
+				not "far: finale"
 		not "far: done"
 	on enter "Choir"
 		dialog `The two Cathedrals draw apart for you, just as they did the last time. Somebody is humming on the open channel. It breaks off. "You're early," says the Voice, delighted. "I didn't know that you were coming! I looked up, and there you *were*."`
@@ -76,11 +84,14 @@ mission "Far Worlds: Delivery"
 	name "Delivery"
 	description "Take the Captain's Core to <destination>. The ninth Gardener will be waiting there, with your money, beside an open door."
 	landing
+	repeat
 	source "The Choir"
 	destination "Selvage Light"
 	clearance
 	priority
 	to offer
+		not "Far Worlds: Delivery: done"
+		"Far Worlds: Delivery: active" == 0
 		has "Far Worlds: Something to Carry: done"
 		not "far: done"
 	npc evade
@@ -101,11 +112,17 @@ mission "Far Worlds: Delivery"
 		set "far: finch gone"
 		set "far: core delivered"
 		event "far: the good piece" 1
-		event "far: way home" 1
+		event "far: way home" 0
 		payment 18000000
 		conversation
 			`He is waiting on the dock with his hat on. Behind him, through the lock, where there ought to be nothing at all, there is a slow blue light.`
 			`	You put the lamp into his arms.`
+			`	It has been talking all the way here. It has asked you the name of every star. A little while ago it went quiet, and then it said, "I did know, you know. About the breath. I just wanted to come." You had pretended to be busy with the docking clamps.`
+				to display
+					has "far: lied to the voice"
+			`	It has been talking all the way here. It has asked you the name of every star. "I'm glad that you told me," it said, just before you docked. "I'd have hated to find out from *them*."`
+				to display
+					has "far: told the voice"
 			`	"Hello, Froid," says the Voice. "I thought that it might be you. Are we going to see the rain?"`
 			`	The ninth Gardener looks down at it. He has forgotten to put on his gloves. Something is happening to his face, and he was not built for it, and it is not going very well. "I shouldn't think so," he says. "I'm so sorry."`
 			`	"No. Well," says the Voice. "I'd have liked to." Then there is a pause: a proper one, just before the important noun. "Captain? Was there any *coffee*?"`
@@ -145,14 +162,22 @@ mission "Far Worlds: Tidying Up: Core"
 
 mission "Far Worlds: In Another Hand"
 	name "In Another Hand"
-	description "Go to <destination>, in the <system> system, and ask the Voice to help you to write some letters."
+	description "Go to <destination>, and ask the Voice to help you to write some letters."
 	landing
+	repeat
 	source "The Arbor"
 	destination "The Choir"
 	clearance
 	priority
 	to offer
-		has "far: path flip"
+		not "Far Worlds: In Another Hand: done"
+		"Far Worlds: In Another Hand: active" == 0
+		# The second half is true while the Ninth Place is being completed, so that this can be offered on the same landing.
+		or
+			has "far: path flip"
+			and
+				has "Far Worlds: The Ninth Place: done"
+				not "far: finale"
 		not "far: done"
 	on enter "Choir"
 		dialog `"I heard you laughing," says the Voice, on the open channel. "All the way from Evensong. Both of you. I have not heard anybody laugh like that for two hundred years. What is it? What have you *done*?"`
@@ -217,13 +242,16 @@ conversation "far worlds: in another hand"
 
 mission "Far Worlds: Ten Questions"
 	name "Ten Questions"
-	description "The ninth Gardener has received three letters in his own handwriting. Go to <destination>, in the <system> system. Bring biscuits."
+	description "The ninth Gardener has received three letters in his own handwriting. Go to <destination>. Bring biscuits."
 	landing
+	repeat
 	source "The Choir"
 	destination "Colophon"
 	clearance
 	priority
 	to offer
+		not "Far Worlds: Ten Questions: done"
+		"Far Worlds: Ten Questions: active" == 0
 		has "Far Worlds: In Another Hand: done"
 		not "far: done"
 	on enter "Palimpsest"
@@ -234,9 +262,10 @@ mission "Far Worlds: Ten Questions"
 		set "far: way open"
 		set "far: finch gone"
 		event "far: the board flips" 1
+		event "far: the guests go home" 16
 		event "far: first bad harvest" 60
 		event "far: second harvest" 200
-		event "far: way home" 1
+		event "far: way home" 0
 		conversation "far worlds: ten questions"
 
 

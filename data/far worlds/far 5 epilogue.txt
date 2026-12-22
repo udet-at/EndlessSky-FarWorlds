@@ -124,7 +124,7 @@ conversation "far worlds: homecoming"
 
 mission "Far Worlds: An Ocean"
 	name "An Ocean"
-	description "Ysa Okoro wants to see an ocean that nobody has ever told her anything about. She has stuck a pin in a chart. Go to <destination>, in the <system> system."
+	description "Ysa Okoro wants to see an ocean that nobody has ever told her anything about. She has stuck a pin in a chart. Go to <destination>."
 	landing
 	source "Pugglemug"
 	destination "Mere"
@@ -162,7 +162,7 @@ mission "Far Worlds: An Ocean"
 
 mission "Far Worlds: Rain on a Window"
 	name "Rain on a Window"
-	description "The Voice wants to hear rain on a window. An actual window. It has asked for <destination>, in the <system> system, because it remembers it as being the most ordinary place in the galaxy."
+	description "The Voice wants to hear rain on a window. An actual window. It has asked for <destination>, because it remembers it as being the most ordinary place in the galaxy."
 	landing
 	source "Pugglemug"
 	destination "New Boston"

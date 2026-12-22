@@ -197,9 +197,9 @@ mission "Far Jobs: Cold Water"
 	name "Cold water for <planet>"
 	job
 	repeat
-	description "The Ithri children on <destination> have never tasted the water from home. Take them <cargo>. Payment is <payment>."
+	description "The barge from Deep Quiet has left <cargo> on the dock. The Ithri children on <destination> have never tasted the water from home. Take it to them. Payment is <payment>."
 	cargo "black water" 15 2 .1
-	source "Deep Quiet"
+	source "Vesper"
 	destination "Cradle"
 	to offer
 		has "far: ending waking"

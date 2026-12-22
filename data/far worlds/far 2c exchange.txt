@@ -2,7 +2,7 @@
 
 mission "Far Worlds: Be Seen"
 	name "Be Seen"
-	description "Lucan Sey wants you to go to <destination>, in the <system> system, buy one sack of grain at noon, and look worried. That is all."
+	description "Lucan Sey wants you to go to <destination>, buy one sack of grain at noon, and look worried. That is all."
 	landing
 	source "The Exchange"
 	destination "Contango"
@@ -103,7 +103,7 @@ mission "Far Worlds: Be Seen"
 
 mission "Far Worlds: The Other Captain"
 	name "The Other Captain"
-	description "A man named Ansel Roake came to the Far Worlds from outside, eleven years before you did. He is working off his debts in the sulfur fields on <destination>, in the <system> system."
+	description "A man named Ansel Roake came to the Far Worlds from outside, eleven years before you did. He is working off his debts in the sulfur fields on <destination>."
 	landing
 	source "Contango"
 	destination "Forfeit"
@@ -180,7 +180,8 @@ mission "Far Worlds: The Other Captain"
 				"far: ledger" += 2
 				"far: ambition" ++
 				"far: ysa trust" -= 3
-				"reputation: Far Verge" -= 10
+				"reputation: Far Verge" -= 5
+				"reputation: Far Verge" >?= 1
 			`	You tell yourself that she does not live there any more. You give them a berth number, and the name of a man who mends rope. The clerk writes it all down in a beautiful clear hand, and thanks you, and stamps a form.`
 			`	Ysa finds out in nine days. There is a new keeper at Selvage Light, and he does not know anybody. She does not shout. She asks you what you got for them. When you tell her, she nods, as though that were about what she would have guessed.`
 

@@ -33,6 +33,6 @@ mission "Far Worlds: After the War"
 	to offer
 		has "start: far worlds"
 	on offer
-		event "far: after the war"
+		event "far: after the war" 0
 		log `The war is over. I kept the ship.`
 		fail

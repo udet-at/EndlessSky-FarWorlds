@@ -783,6 +783,7 @@ system "Hazard"
 		distance 1303.91
 
 system "The Table"
+	"display name" "Table"
 	pos 3180 -1960
 	government "Uninhabited"
 	attributes "far parlor"
