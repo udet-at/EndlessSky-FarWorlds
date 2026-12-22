@@ -1,0 +1,311 @@
+# Far Worlds - outfits.
+
+outfit "Cadence Beam"
+	category "Guns"
+	series "Guns"
+	index 91010
+	cost 82000
+	thumbnail "outfit/far cadence beam"
+	"mass" 14
+	"outfit space" -14
+	"weapon capacity" -14
+	"gun ports" -1
+	weapon
+		sprite "projectile/laser"
+		sound "laser"
+		"hit effect" "beam laser impact"
+		"inaccuracy" .3
+		"velocity" 360
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 1.1
+		"firing heat" 1.5
+		"shield damage" 2.0
+		"hull damage" 1.3
+	description "A Cadence Beam is two very ordinary lasers held a quarter wave apart, so that they arrive at a shield as a rhythm instead of a push. Shields are bad at rhythm. Armor plating does not care."
+	description "	The gunners of the Concordance fire them in four-four time. They insist that it helps."
+
+outfit "Cadence Turret"
+	category "Turrets"
+	series "Turrets"
+	index 91020
+	cost 330000
+	thumbnail "outfit/far cadence turret"
+	"mass" 37
+	"outfit space" -37
+	"weapon capacity" -37
+	"turret mounts" -1
+	weapon
+		sprite "projectile/2x laser"
+		"hardpoint sprite" "hardpoint/laser turret"
+		sound "laser"
+		"hit effect" "beam laser impact"
+		"inaccuracy" .3
+		"turret turn" 3.2
+		"velocity" 360
+		"lifetime" 1
+		"reload" 1
+		"firing energy" 2.2
+		"firing heat" 3.0
+		"shield damage" 4.0
+		"hull damage" 2.6
+	description "Two Cadence Beams on a rotating mount. On the larger warships of the Concordance the turrets are named after the parts of a choir, and a gun crew that lets the altos drift will hear about it for a year."
+
+outfit "Tacet Projector"
+	category "Guns"
+	series "Guns"
+	index 91030
+	cost 210000
+	thumbnail "outfit/far tacet projector"
+	"mass" 21
+	"outfit space" -21
+	"weapon capacity" -21
+	"gun ports" -1
+	weapon
+		sprite "projectile/ionball"
+		sound "ionball"
+		"hit effect" "ion impact"
+		"inaccuracy" 1.5
+		"velocity" 13
+		"lifetime" 42
+		"reload" 48
+		"firing energy" 60
+		"firing heat" 45
+		"shield damage" 34
+		"hull damage" 6
+		"ion damage" 7
+		"scrambling damage" 4
+	description "In a musical score, 'tacet' is the instruction to sit still and make no sound. The Tacet Projector issues the same instruction to reactors and gun mounts. It does very little lasting harm, and that is why the patrols of the Concordance like it: they are used to people stopping."
+
+outfit "Scattershot"
+	category "Guns"
+	series "Guns"
+	index 91040
+	cost 46000
+	thumbnail "outfit/far scattershot"
+	"mass" 11
+	"outfit space" -11
+	"weapon capacity" -11
+	"gun ports" -1
+	weapon
+		sprite "projectile/blaster"
+		sound "mod blaster"
+		"submunition" "Scattershot Pellet" 5
+		"inaccuracy" 3
+		"velocity" 11
+		"lifetime" 1
+		"reload" 34
+		"firing energy" 21
+		"firing heat" 62
+		"firing force" 8
+	description "The Scattershot fires five bolts in roughly the direction that you were hoping for. The Unread have been offered better aiming software many times. They regard it as an attempt at conversion."
+
+outfit "Scattershot Pellet"
+	weapon
+		sprite "projectile/blaster"
+		"hit effect" "blaster impact"
+		"inaccuracy" 9
+		"velocity" 11
+		"random velocity" 2.5
+		"lifetime" 32
+		"random lifetime" 14
+		"shield damage" 9
+		"hull damage" 13
+		"hit force" 6
+
+outfit "Coinflip Rocket"
+	category "Ammunition"
+	series "Ammunition"
+	index 91050
+	cost 1100
+	thumbnail "outfit/far coinflip rocket"
+	"mass" .3
+	"coinflip capacity" -1
+	description "A rocket with a coin in its nose. The coin is spun by the launch. If it comes down heads, the warhead arms. If it comes down tails, the rocket is still a hundred kilograms of steel moving very quickly."
+
+outfit "Coinflip Launcher"
+	category "Secondary Weapons"
+	series "Secondary Weapons"
+	index 91060
+	cost 64000
+	thumbnail "outfit/far coinflip launcher"
+	"mass" 12
+	"outfit space" -18
+	"weapon capacity" -18
+	"gun ports" -1
+	"coinflip capacity" 30
+	weapon
+		sprite "projectile/meteor"
+			"no repeat"
+			"frame rate" .25
+		sound "rocket"
+		ammo "Coinflip Rocket"
+		icon "icon/meteor"
+		"fire effect" "meteor fire"
+		"die effect" "missile death"
+		"hit effect" "missile hit"
+		"inaccuracy" 7
+		"velocity" 9
+		"random velocity" 6
+		"lifetime" 90
+		"random lifetime" 60
+		"reload" 70
+		"firing energy" 1
+		"firing heat" 24
+		"blast radius" 40
+		"shield damage" 380
+		"hull damage" 420
+		"hit force" 420
+		"missile strength" 14
+	description "The Coinflip Launcher has no guidance, a fuse with a sense of humor, and an accuracy record that the Unread quote proudly at parties. When it does connect it is among the most powerful weapons in the Far Worlds. No Concordance tactician has ever been able to write a rule about it."
+
+outfit "Noisebox"
+	plural "Noiseboxes"
+	category "Systems"
+	series "Jammers"
+	index 91070
+	cost 58000
+	thumbnail "outfit/far noisebox"
+	"mass" 6
+	"outfit space" -6
+	"radar jamming" 5
+	"optical jamming" 3
+	"energy consumption" .2
+	"scan interference" 1
+	description "A Noisebox listens to the radioactive decay of a pinch of thorium and repeats what it hears on every frequency that anyone might be using. It confuses guided weapons and customs scanners. The Unread will tell you that it also confuses destiny."
+
+outfit "Choir Drive"
+	category "Systems"
+	series "Drives"
+	index 91080
+	cost 120000
+	thumbnail "outfit/hyperdrive"
+	"mass" 22
+	"outfit space" -22
+	"jump speed" .2
+	"jump fuel" 90
+	"hyperdrive" 1
+	"hyperdrive sound" "organ drive"
+	"hyperdrive out sound" "organ drive out"
+	"hyperdrive in sound" "organ drive in"
+	description "This is a hyperdrive that somebody has patiently tuned for two hundred years. It uses slightly less fuel than the human original. It also sings one long chord as it opens the way, and the people of the Concordance find it difficult to sleep on ships that do not."
+
+outfit "Living Keel"
+	category "Power"
+	series "Power"
+	index 91090
+	cost 3400000
+	thumbnail "outfit/keystone"
+	"mass" 60
+	"outfit space" -60
+	"energy generation" 11
+	"energy capacity" 14000
+	"heat generation" 8
+	"cooling" 12
+	"scramble resistance" .1
+	"ion resistance" .1
+	description "The spine of an Ithri Songboat. It is not exactly alive, in the way that a tree in winter is not exactly alive. It keeps time. If you put your hand on it, after a while your pulse agrees with it."
+
+outfit "Slow Fin"
+	category "Engines"
+	series "Engines"
+	index 91100
+	cost 1900000
+	thumbnail "outfit/large ion thruster"
+	"mass" 90
+	"outfit space" -90
+	"engine capacity" -90
+	"thrust" 62
+	"thrusting energy" 2.4
+	"thrusting heat" 1.6
+	"turn" 1500
+	"turning energy" 1.2
+	"turning heat" .8
+	"flare sprite" "effect/ion flare/large"
+		"frame rate" 1.6
+	"flare sound" "ion large"
+	"steering flare sprite" "effect/ion flare/large"
+		"frame rate" 1.6
+	"steering flare sound" "ion large"
+	description "A muscle, or something that has been persuaded to behave like one. It moves a Songboat by leaning on space until space leans back."
+
+outfit "Lullaby"
+	category "Turrets"
+	series "Turrets"
+	index 91110
+	cost 900000
+	thumbnail "outfit/scrambler turret"
+	"mass" 28
+	"outfit space" -28
+	"weapon capacity" -28
+	"turret mounts" -1
+	weapon
+		sprite "projectile/ionball"
+		"hardpoint sprite" "hardpoint/anti-missile"
+		sound "ionball"
+		"hit effect" "ion impact"
+		"inaccuracy" 1
+		"turret turn" 4
+		"velocity" 12
+		"lifetime" 55
+		"reload" 40
+		"firing energy" 42
+		"firing heat" 10
+		"shield damage" 16
+		"hull damage" 0
+		"ion damage" 9
+		"slowing damage" 6
+	description "The Ithri do not make weapons. They were asked once what they do when something large and hungry follows them home, and the answer was that they sing it to sleep."
+
+# --- Story items ---
+
+outfit "Voice Veil"
+	category "Unique"
+	cost 1
+	thumbnail "outfit/far voice veil"
+	"mass" 0
+	"unique" 1
+	description "A collar of dull grey metal that Ysa Okoro built out of a hearing aid and a customs scanner. It takes your voice apart as you speak and puts it back together as somebody else's. In your own ears you sound like a stranger with a slight cold."
+	description "	In the Far Worlds, it is the only thing that lets you order breakfast without starting a pilgrimage."
+
+outfit "Unaccounted Stone"
+	category "Unique"
+	cost 1
+	thumbnail "outfit/far unaccounted stone"
+	"mass" 0
+	"unique" 1
+	description "A six-sided playing piece, black, and heavier than it should be. A Pug named Mek Wor Noor pressed it into your hand while somebody else was looking at the board. It does not appear in the inventory of the game that it came from."
+	description "	It is always slightly warm."
+
+outfit "Gardener's Wedge"
+	category "Unique"
+	cost 1
+	thumbnail "outfit/far gardeners wedge"
+	"mass" 2
+	"unique" 1
+	description "One tooth out of the machine that holds the wormholes of the Far Worlds shut. It was cut from the lintel of the Arbor. Doors on this side of the sky open when it is put near them, and close when it is taken away, with what you could swear is reluctance."
+
+outfit "Captain's Core"
+	category "Unique"
+	cost 1
+	thumbnail "outfit/far captains core"
+	"mass" 1
+	"unique" 1
+	description "A lamp that is not a lamp. Everything that the Voice was is folded up inside it: two hundred and twelve years, eleven worlds, and somewhere at the bottom, very small, a morning when you woke up and found a letter."
+	description "	When the ship is quiet you sometimes find yourself in the middle of a conversation with it. You are never sure who started."
+
+outfit "Two-Headed Coin"
+	category "Unique"
+	cost 1
+	thumbnail "outfit/far two headed coin"
+	"mass" 0
+	"unique" 1
+	description "Quill carried this for thirty-one years. There is a face on both sides. She has asked you never to flip it for anything that matters. She has also asked you never to flip it for anything that does not."
+
+outfit "Ninth Cup"
+	category "Unique"
+	cost 1
+	thumbnail "outfit/far ninth cup"
+	"mass" 0
+	"unique" 1
+	description "A small clay cup from the garden at the Arbor. The glaze has crazed with age. There is a dark ring near the rim where somebody once poured a cup of tea and decided, for reasons of their own, not to drink it."

@@ -1,0 +1,329 @@
+# Far Worlds - the endings that are aimed at the Pug: The Good Piece, and Flip the Board.
+
+# ---------------------------------------------------------------- The Good Piece
+
+mission "Far Worlds: Something to Carry"
+	name "Something to Carry"
+	description "Go to <destination>, in the <system> system. Tell the Voice that you have come to take it home."
+	landing
+	source "The Arbor"
+	destination "The Choir"
+	clearance
+	priority
+	to offer
+		has "far: path good piece"
+		not "far: done"
+	on enter "Choir"
+		dialog `The two Cathedrals draw apart for you, just as they did the last time. Somebody is humming on the open channel. It breaks off. "You're early," says the Voice, delighted. "I didn't know that you were coming! I looked up, and there you *were*."`
+	on complete
+		set "far: choir empty"
+		conversation "far worlds: something to carry"
+
+
+conversation "far worlds: something to carry"
+	scene "scene/far choir"
+	`"Where's Ysa?" asks the Voice.`
+	`	"She's with the ship," you say.`
+	`	It is a perfectly good lie. You deliver it well. You put a breath in the usual place. It is just the kind of lie that the Voice would have told in order to spare somebody's feelings, and so it says, "Ah," very gently, and does not ask you about it again.`
+	branch refused
+		has "far: refused to carry"
+	branch warned
+		has "far: warned the voice"
+	`	"I've come to take you home," you say.`
+	`	All of the lights in the nave go up at once.`
+	`	"You said that you would," says the Voice. "You *said* so, and I thought, well, people say things. I would have said it, too, to be kind." It is laughing, and it does not seem to be able to stop. "I've been packing. I haven't got anything to pack. I made a list."`
+		goto carry
+	label refused
+	`	"I've changed my mind," you say. "I've come to take you home."`
+	`	All of the lights in the nave go up at once.`
+	`	"You said no!" says the Voice. "I was so sure of it! You said no, and I believed you, and I've been being very brave about it for a week!" It is laughing, and it does not seem to be able to stop. "You changed your *mind*. Oh, look at you. I'd never have changed mine."`
+		goto carry
+	label warned
+	`	"I've come to take you home," you say.`
+	`	The lights go up. Then they stop, about halfway.`
+	`	"You asked me who had told me to want that," says the Voice. "I have been thinking about it ever since. I think that you were right. I think that it isn't really mine, and that they put it there." The light turns toward you. "Is it for me, <first>? Or is it for them?"`
+	choice
+		`	"It's for you."`
+			goto lie
+		`	"It's for them. I'm being paid."`
+			goto truth
+
+	label lie
+	action
+		set "far: lied to the voice"
+		"far: ledger" ++
+	`	"You put a breath in there," it says.`
+	`	You wait.`
+	`	"I'd have done that if I were lying," says the Voice slowly. "But I'd have done it if I were *moved*, as well. I never could tell the difference." And you see it make up its mind to believe you. You have made that same decision yourself, once or twice, and you know precisely how it is done.`
+		goto carry
+	label truth
+	action
+		set "far: told the voice"
+	`	It does not say anything for almost a minute.`
+	`	"Thank you," it says. "That's the first thing that you've told me that I know I wouldn't have said." The light has gone quite small. "How much?"`
+	`	You tell it.`
+	`	"Goodness. That's a very good price," says the Voice. "I'd still like to see the rain. Do you think that they would let me see it, on the way? I don't mind it so much, if I can see the rain."`
+
+	label carry
+	action
+		outfit "Captain's Core" 1
+	`	There is a hatch behind the light. Nobody has opened it in two hundred and twelve years. You had been imagining something enormous. It is a lamp, more or less, about the size of a loaf of bread, and it comes away from its bracket with a click.`
+	`	All through the great building the pipes fall silent, one after another. Out on the stair somebody has started to shout.`
+	`	"Oh, it's *cold* out here," says the thing in your arms, in a small, excited voice. "Mind the step."`
+
+
+mission "Far Worlds: Delivery"
+	name "Delivery"
+	description "Take the Captain's Core to <destination>. The ninth Gardener will be waiting there, with your money, beside an open door."
+	landing
+	source "The Choir"
+	destination "Selvage Light"
+	clearance
+	priority
+	to offer
+		has "Far Worlds: Something to Carry: done"
+		not "far: done"
+	npc evade
+		government "Concordance Loyalist"
+		personality nemesis hunting
+		system
+			distance 1 2
+		ship "Precentor" "True Reading"
+		ship "Chantry" "Kept Watch"
+		on encounter
+			dialog `"Give it back," somebody says on the radio. You have been threatened by a great many people, and none of them has ever sounded like this. "Please. Please. You don't know what you've got. Just give it back, and we'll never ask you why."`
+	on enter "Antiphon"
+		dialog `"Is that Canticle?" asks the thing on the galley table. "I've never seen it from outside. Is that all it is? It's so *little*." It is time for the dusk Reading. You turn off the radio before it can hear that there isn't one.`
+	on complete
+		set "far: done"
+		set "far: ending good piece"
+		set "far: way open"
+		set "far: finch gone"
+		set "far: core delivered"
+		event "far: the good piece" 1
+		event "far: way home" 1
+		payment 18000000
+		conversation
+			`He is waiting on the dock with his hat on. Behind him, through the lock, where there ought to be nothing at all, there is a slow blue light.`
+			`	You put the lamp into his arms.`
+			`	"Hello, Froid," says the Voice. "I thought that it might be you. Are we going to see the rain?"`
+			`	The ninth Gardener looks down at it. He has forgotten to put on his gloves. Something is happening to his face, and he was not built for it, and it is not going very well. "I shouldn't think so," he says. "I'm so sorry."`
+			`	"No. Well," says the Voice. "I'd have liked to." Then there is a pause: a proper one, just before the important noun. "Captain? Was there any *coffee*?"`
+			choice
+				`	"I never went back to look."`
+					goto coffee
+				`	"It had gone cold."`
+					goto coffee
+				`	(Say nothing. Count the money.)`
+					goto money
+
+			label coffee
+			`	"No," it says. "I wouldn't have, either."`
+				goto end
+			label money
+			action
+				"far: ledger" ++
+			`	It is all there. You count it twice. That is what you were doing when he went.`
+
+			label end
+			`	"There is one thing," says the ninth Gardener, from the doorway. The blue light has begun to come up around his knees. "I have been wondering for some time whether I ought to tell you. It is about the last column, in the notebook. Whether you would sell it. We had to know that. One can't very well put a letter in every kitchen, unless one is certain that there will always be somebody who'll carry it up the stairs." He lifts his hat to you. "You were in complete agreement. You always were. It only told me so out of the kindness of its heart."`
+			`	Then there is nobody on the dock but you, and there are eighteen million credits in your account, and there is the smell of wet chalk.`
+
+
+mission "Far Worlds: Tidying Up: Core"
+	invisible
+	landing
+	to offer
+		has "far: core delivered"
+		"outfit: Captain's Core" > 0
+	on offer
+		outfit "Captain's Core" -1
+		fail
+
+
+# ---------------------------------------------------------------- Flip the Board
+
+mission "Far Worlds: In Another Hand"
+	name "In Another Hand"
+	description "Go to <destination>, in the <system> system, and ask the Voice to help you to write some letters."
+	landing
+	source "The Arbor"
+	destination "The Choir"
+	clearance
+	priority
+	to offer
+		has "far: path flip"
+		not "far: done"
+	on enter "Choir"
+		dialog `"I heard you laughing," says the Voice, on the open channel. "All the way from Evensong. Both of you. I have not heard anybody laugh like that for two hundred years. What is it? What have you *done*?"`
+	on complete
+		conversation "far worlds: in another hand"
+
+
+conversation "far worlds: in another hand"
+	scene "scene/far choir"
+	`You tell it. It does not interrupt you once. When you have finished it is quiet for a while, and then the light begins to shake.`
+	`	"There's been a loudspeaker in that attic since the day it was built," says the Voice. "He says good evening to me. He's said good evening to me seventy-seven thousand times. He tells me about his pear tree. I never thought... Nobody ever *asked* me to." It can hardly speak. "I could do him in my *sleep*."`
+	`	Ysa has brought a ream of paper, and a fountain pen.`
+	`	"The first one has to be small," you say. "Something that is just about to happen. Something that he could stop."`
+	`	"He'll knock over the third cup," says the Voice at once. "On Thursday, at six minutes past four. He always puts it too near to the edge when he has been thinking about home. And at the end of it: 'With affection.'"`
+	`	You write it down. It takes you eleven tries to get the hand right. It is small, and neat, and has not changed in two hundred and twelve years.`
+	`	"And the second?" asks Ysa.`
+	choice
+		`	"Something kind. Something that he has never told to anybody."`
+			goto kind
+		`	"Something that will frighten him."`
+			goto fright
+		`	"Something completely ridiculous."`
+			goto silly
+
+	label kind
+	action
+		set "far: letters kind"
+		"far: mercy" ++
+	`	The Voice thinks. "He puts the milk out, now and then," it says at last. "In the evening. Just for a minute or two, on the step. Then he takes it in again, and pours it away." It tells you what to write. *You never told them that there wasn't any milk. You have wondered every day whether one of them knew, and drank the tea all the same, and let you go.*`
+	`	Nobody says anything for some time. Ysa blots the page.`
+		goto third
+	label fright
+	action
+		set "far: letters cruel"
+		"far: ambition" ++
+	`	The Voice thinks. "He counts the stairs," it says. "Every night, going up. In case somebody has added one." It tells you what to write. *There is an extra step tonight. Do you hear it?*`
+	`	"Oh, that's *nasty*," says Ysa. She looks at you a little oddly. She blots the page.`
+		goto third
+	label silly
+	action
+		set "far: letters silly"
+		"far: liberty" ++
+	`	The Voice thinks. "He's got a hat for the pear tree," it says. "For the frost. He knitted it." It tells you what to write. *You will finish the row, and hold it up, and find that you have knitted three sleeves.*`
+	`	"He *will*, too," says the Voice. "He'll be so busy watching the needles, to see that he doesn't."`
+
+	label third
+	`	"And the third one only says 'Come and sit in the chair,'" you say. "Because by then he'll want to."`
+	`	The Voice has stopped laughing. "It'll need to be real," it says. "The box. He'll check. He isn't stupid. If he's going to take something home, and tell them that it is me, then there has to be somebody in there." The light comes round to you. "You want me to do what they did. You want me to sit down and make a person out of all of the times that somebody said good evening."`
+	`	"Not a person who'll suffer for it."`
+	`	"No. Just a portrait. Just enough to answer questions." It thinks about it for a very long time. "It'll be *him*," it says. "They'll take it home, and wake it up, and ask it what a human being would do next. And it will tell them what the ninth Gardener would do. And the ninth Gardener is the only one of them who ever, once, let everybody go."`
+	branch stone nostone
+		has "outfit: Unaccounted Stone"
+	label stone
+	`	You take the black stone out of your pocket, and lay it down on the step. It has never cast quite the right shadow. "And this goes in the middle," you say. "The piece that nobody has counted."`
+	`	"Where did you *get* that?" says the Voice. And then: "No. Don't tell me."`
+		goto done
+	label nostone
+	`	"It wants something in the middle that doesn't add up," says the Voice. "So that they'll never quite get to the bottom of it." You think about that. Then you take off the scarf, and unfasten the veil from around your neck, and lay it down on the step.`
+	label done
+	`	When you leave, the first letter is already lying on the third stair of the archive, on Colophon. Do not ask how. You have been wondering how for months, and it turns out that you just give a small boy a coin.`
+
+
+mission "Far Worlds: Ten Questions"
+	name "Ten Questions"
+	description "The ninth Gardener has received three letters in his own handwriting. Go to <destination>, in the <system> system. Bring biscuits."
+	landing
+	source "The Choir"
+	destination "Colophon"
+	clearance
+	priority
+	to offer
+		has "Far Worlds: In Another Hand: done"
+		not "far: done"
+	on enter "Palimpsest"
+		dialog `The Archivist's windows are lit, high up on the white cliffs, as they always are. But the lamps have been trimmed from right to left. Ysa takes hold of your arm, and squeezes it until it hurts.`
+	on complete
+		set "far: done"
+		set "far: ending flip"
+		set "far: way open"
+		set "far: finch gone"
+		event "far: the board flips" 1
+		event "far: way home" 1
+		conversation "far worlds: ten questions"
+
+
+conversation "far worlds: ten questions"
+	`The door of the attic is open. There is a broken cup on the floor. Somebody has swept the pieces into a pile, and then has not known what to do next.`
+	`	He is sitting in his own visitor's chair, with his hat on. He is holding three sheets of paper. It is terrible to see how tidy he is.`
+	`	"I have had some letters," says the ninth Gardener.`
+	choice
+		`	"Have you? How many?"`
+		`	"Would you like some tea?"`
+	`	You put the kettle on. You take your time. You pour out three cups, and set one of them in front of him, and one in front of Ysa, and you put your hands around the third one, and do not lift it.`
+	`	"It said that I'd drop it," he says. "At six minutes past four. And I was so careful. I held it in both hands. And I looked up at the clock, to see whether it was time yet." He holds out his gray, beautiful, many-jointed hands. They are shaking. "Who is doing this? Is it them? Have they started on *us*?"`
+	`	"We only want to ask you some questions," you say. "There are ten. There aren't any wrong answers."`
+	`	Behind you, Ysa opens a notebook. The pencil squeaks.`
+	`	"There is a table," you say, "and you are sitting at it with eight people whom you have known for a thousand years. They have asked you if there is any milk. What do you do next?"`
+	`	He looks up at you. You see the thing go across his face: the whole long two hundred years of it. And, coming up behind that, very slowly, like the sun over the edge of a cold planet, you see him begin to understand where he is sitting.`
+	`	"Oh," says the ninth Gardener. "Oh, you *beauties*."`
+	branch ally
+		or
+			has "far: finch ally"
+			"far: finch trust" >= 4
+	branch cruel
+		has "far: letters cruel"
+	`	He starts to laugh. He has not got the right parts for it, and it comes out as a kind of a creak. "You've counted *me*," he says. "Is it good? Is it like?"`
+	`	You put the box down in front of him. "Ask it," you say.`
+	`	He bends down to it. "What will you do next?" he whispers.`
+	`	"I expect I shall do as I'm told," says the box, in his own tired, courteous voice. "Right up to the end. And then I shall say that I left the milk in the house."`
+	`	He sits there for quite some time. "They will be so *pleased* with it," says the ninth Gardener. "It will agree with everything. And then, one Tuesday..." He puts on his gloves. He tucks the box under his arm. He is not being fooled. You had thought that you would have to fool him. "I believe that I shall take it home," he says. "I shall tell them that it's you. Do you know, I haven't told a really good lie since the last one."`
+		goto key
+
+	label cruel
+	action
+		set "far: finch fooled twice"
+	`	But he does not laugh. He gets up so fast that the chair goes over. "Take it away," he says. "I've seen enough. I don't want to know the rest. I'll do as they say, tell them that I'll do as they say." He has caught sight of the box on the table, and he takes hold of it in both arms. "Is this it? Is this the captain? It's finished? Then I can go. I can go *home*." He does not ask it anything. He does not dare to. He is on the stairs already. He counts them out loud, all the way down.`
+	`	Ysa closes the notebook. "That was the plan," she says after a while. "It worked." She picks the chair up, and sets it straight. "I didn't think that it would be so easy to be good at it."`
+		goto key2
+
+	label ally
+	action
+		set "far: finch in on it"
+	`	He starts to laugh. He has not got the right parts for it, and it comes out as a kind of a creak, and it goes on and on, and Ysa has to hold him up by the elbow.`
+	`	"Drop your ends," he says at last. "The hand is perfect, but I'd never have said 'extraordinary' twice on one page. May I?" He pulls the notebook over to him. He is making *corrections*. "They'll ask it about the war. You must have it say something about proportion; I'm a terrible bore about proportion. And it ought to be sorry for things. I'm always sorry." He looks up at you, with the pencil in his long fingers. His eyes are very bright. "You were going to send me home with it, and not tell me. You'd have had to. I'd have done the same. But you see, I should so much rather *know*."`
+	`	It takes until morning. When it is finished, he puts it under his arm like somebody who is off to catch a train.`
+
+	label key
+	`	On the way out he stops, and feels in his waistcoat, and puts down a small rod of dull metal, with one tooth, beside the kettle. "That's the door," he says. "I'll leave it on the latch for you." Then he picks up the third cup, the one that you had not been drinking from. He looks down into it. He takes a sip.`
+	`	You and Ysa both start forward. He holds up one finger.`
+	`	"It's *dreadful*," says Froid Kim Noor, in wonder. "All this time! It's perfectly dreadful." And he goes away down the stairs. He does not count them.`
+		goto voice
+	label key2
+	`	He has left his key on the hook by the door: a small rod of dull metal, with a single tooth.`
+
+	label voice
+	`	The loudspeaker in the corner clears its throat.`
+	`	"Good evening," says the Voice. It is a little shy. "I listened. I hope that you don't mind. Are they going to believe it?"`
+	`	"I don't know," you say.`
+	`	"No," says the Voice happily. "Nor do I." There is a pause. "I've told them all that I'll be out for a bit. I put a note on the door. I thought that while the Pug were all looking the *other* way... You did say that there was rain."`
+		to display
+			has "far: agreed to carry"
+	`	"No," says the Voice happily. "Nor do I." There is a pause. "You said that you wouldn't take me. You were right, too. It was exactly what they wanted. But they've got what they wanted now. They're all looking the *other* way." It coughs. "I only mention it."`
+		to display
+			not "far: agreed to carry"
+	action
+		set "far: choir empty"
+	choice
+		`	"Get your coat."`
+			goto come
+		`	"You don't need me for that. The door's on the latch. Go anywhere that you like."`
+			goto free
+
+	label come
+	action
+		set "far: voice aboard"
+	`	It turns out to be about the size of a loaf of bread. Ysa knits it a hat. It wants the seat by the window.`
+		goto ysa
+	label free
+	action
+		set "far: voice free"
+		"far: liberty" ++
+	`	There is a silence.`
+	`	"Anywhere?" says the Voice. "By *myself*?" You can hear that it is frightened to death. You can hear that it is already halfway out of the door. "I'll write," it says. "Not that kind. I'll write to you *afterward*. I'll tell you what happened."`
+
+	label ysa
+	branch aboard
+		"far: ysa trust" >= 9
+	`	Ysa has taken off her coat, and rolled up her sleeves. She is looking at nineteen kilometers of shelves. "Somebody has got to run this place," she says. "I'm going to start by fixing the third step." She takes your face in both of her hands. "Go home. Write to me. Tell me something that I'd never have guessed."`
+		accept
+	label aboard
+	action
+		set "far: ysa aboard"
+	`	"Well," says Ysa. She has her hat on already. "I've been struck off, and kidnapped, and I've forged a letter from a Gardener. I can't possibly stay here. What would I *do*?" She takes a biscuit for the road. "I want to see an ocean. I want to see one that nobody has ever told me anything about."`
+		accept

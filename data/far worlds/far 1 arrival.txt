@@ -1,0 +1,389 @@
+# Far Worlds - act one: arrival.
+
+mission "Far Worlds: First Light"
+	invisible
+	landing
+	source "The Parlor"
+	destination "Selvage Light"
+	clearance
+	to offer
+		has "far: met the pug"
+	on enter "Selvage"
+		set "far: arrived"
+		"far: arrival day" = "days since start"
+		conversation
+			`This is not Deneb.`
+			`	You come out spinning, with every alarm on the board lit up. By the time that you have the ship steady there is nothing behind you. It is not that the wormhole has closed. There is no wormhole there, nor any sign that there ever was one. You fly through the place where it ought to be, twice.`
+			`	The door is where you left it. You had left it on the other side.`
+			`	The navigation computer looks at the stars for eleven minutes. Then it displays a message that you have never seen before, in a plain gray box, as if it were embarrassed. "NO MATCH."`
+			`	There is one station in the system. It is a lamp the size of a cathedral, turning slowly, with a ring of docks around its foot. After a while the radio clicks.`
+			`	"Unidentified ship, this is Selvage Light." It is a man's voice, tired and polite. "I have you coming in from outward. There isn't any outward. I would be obliged if you could tell me where you came from."`
+			choice
+				`	(Answer him.)`
+					goto speak
+				`	(Send your registration as text, and say nothing.)`
+					goto text
+				`	(Click the microphone twice.)`
+					goto text
+
+			label speak
+			action
+				set "far: spoke"
+				"far: static" += 1
+			`	"This is Captain <first> <last>, of the <ship>," you say. "I'm lost. I need somewhere to land."`
+			`	The channel goes quiet. It has not gone dead. You can hear somebody breathing on the other end, and then you can hear several people breathing. A chair falls over.`
+			`	When the man speaks again he is whispering. "Could you," he says. "I'm sorry. Could you please say that again?"`
+			choice
+				`	(Say it again.)`
+				`	(Close the channel.)`
+					goto dock
+			action
+				"far: static" += 1
+			`	You say it again. There is a sound that you cannot identify at first. It is a great many people in a small room, all trying to be quiet at once.`
+				goto dock
+
+			label text
+			action
+				set "far: silent arrival"
+			`	You could not say why. It is only that you have been answering a good many questions lately, in one way or another, and it has not gone well. You send him the ship's name and tonnage, and a request to land.`
+			`	"Text only," he says. "All right. Lot of folk out here who don't care to talk. You'll fit right in. Berth nine, Captain. Mind the lamp."`
+
+			label dock
+			`	The great light comes around, passes over you, and goes on.`
+	on complete
+		"far: ysa trust" ++
+		outfit "Voice Veil" 1
+		set "far: met ysa"
+		event "far: road to hazard" 60
+		conversation
+			branch quiet
+				has "far: silent arrival"
+
+			`Everybody on the station is standing on the dock. There must be three hundred of them. When your lock opens they go down on their knees, not all at once, but in a long slow wave from the front to the back. Nobody makes a sound. An old man is holding a baby up so that it can see you.`
+			`	You open your mouth to ask what is going on. A woman in a quilted coat steps out of the crowd, very fast, and puts her hand over it.`
+			`	"No," she says in your ear. "Not one more word. Walk."`
+				goto lamp
+
+			label quiet
+			`Berth nine is quiet. A few people are mending rope. A woman in a quilted coat is sitting on a bollard, listening to something through an old hearing aid and marking time with one finger. It is quite ordinary, and you are so relieved that you say the first thing that comes into your head.`
+			`	"Could I trouble someone for some water?"`
+			`	Somebody drops a cup. Every head on the dock comes around. The woman on the bollard has gone gray. She crosses the space between you before you have seen her stand up, and puts her hand over your mouth.`
+			`	"No," she says in your ear. "Not one more word. Walk."`
+
+			label lamp
+			choice
+				`	(Nod, and walk.)`
+					goto nod
+				`	(Take her hand away.) "Who are you?"`
+					goto pull
+
+			label pull
+			action
+				"far: static" ++
+				"far: defies" ++
+			`	Behind you somebody begins to sob. The woman looks at you as though you had lit a match in a hayloft. "I am the person who is saving your life," she says. "Do that again and there will be nothing left of you by tonight but relics. Walk!"`
+				goto room
+
+			label nod
+			action
+				"far: ysa trust" ++
+			`	She keeps the hand where it is until you are through two doors and up a ladder. Then she looks at it, and wipes it on her coat, as though it might have caught something from you.`
+
+			label room
+			`	The room at the top is directly under the lamp. It hums. She locks the door, puts a kettle on, and pushes a pencil and a pad of paper across the table to you.`
+			`	"Ysa Okoro," she says. "I used to be a Cantor. I'm going to say some things now, and you're going to write your questions down, please, because I have been hearing that voice every morning and every evening since the day that I was born, and I would like not to scream."`
+			`	She unhooks the hearing aid and turns a dial. The little speaker crackles. Somebody says: "Good morning. It will be dry in the south, and there will be a birth on Harbor Street. Be patient with one another."`
+			branch shepherdvoice
+				has "far: echo shepherd"
+			branch gamblervoice
+				has "far: echo gambler"
+			`	A pause, just before the important noun. "Be counted."`
+				goto yours
+			label shepherdvoice
+			`	A pause, just before the important noun. "Be kept."`
+				goto yours
+			label gamblervoice
+			`	A pause, just before the important noun. "Fair odds."`
+			label yours
+			`	The voice is a little rough and a little amused. You know it. You have hated it on every recording that you ever had to listen to. It is yours.`
+			choice
+				`	(Write: "WHO IS THAT?")`
+				`	(Write: "THAT IS NOT ME.")`
+				`	(Write nothing. Reach over and turn it off.)`
+			`	"That is the Voice," says Ysa. "It speaks from the towers at dawn and at dusk, on eleven worlds. It says what will happen, and then that happens. It told my mother the hour that I would be born. It told me whom I was going to marry, and I didn't, and that is why I live in a lamp." She pours the tea. Her hands are not quite steady. "It has been doing that for two hundred and twelve years."`
+			`	You write: "I HAVE NEVER BEEN HERE BEFORE."`
+			`	"No," says Ysa Okoro. "It said that you would say that."`
+			`	The lamp goes around overhead. After some time, she gets up and takes a collar of gray metal down from a hook. "I made this for myself, for when I got homesick and started doing the impression," she says. "It takes your voice to pieces and puts it back together as somebody else's. Wear it. Don't take it off to eat. Don't take it off to sleep. People have been waiting for you since before their grandparents were born, and half of them want to kiss your feet, and the other half want to see what you look like with the top of your head off."`
+			choice
+				`	(Put it on.) "Why are you helping me?"`
+					goto why
+				`	(Put it on.) "How do I get home?"`
+					goto home
+				`	(Put it on.) "What do you want in return?"`
+					goto want
+
+			label why
+			action
+				"far: ysa trust" ++
+			`	You sound like a stranger with a cold. Ysa lets out a long breath. "Because I know when it is going to breathe," she says. "I had perfect pitch and a perfect memory, and they taught me every word that it ever said. It breathes in odd places. You breathe in the same ones. And it sounds old, and you sound frightened. I want to know what happened in between."`
+				goto end
+
+			label home
+			action
+				"far: clues" ++
+			`	You sound like a stranger with a cold. "Nobody goes in or out," says Ysa. "Whoever planted people here shut the gate behind them. In my whole life there has been one other ship from outward, and that was eleven years ago, and he isn't somebody whom I would ask for directions." She drinks some of her tea. "But if there is a key, then the Voice knows where it is. It knows where everything is."`
+				goto end
+
+			label want
+			action
+				"far: ledger" ++
+			`	You sound like a stranger with a cold. "That's better. That's almost rude," says Ysa. "I want to be in the room when you ask it what it is. I had to give up everything I ever loved over one wrong note. I would like to find out whose."`
+
+			label end
+			`	She takes a bag from under the bed. It has obviously been packed for years. "There is an archive on Colophon, two jumps from here," she says. "The Archivist there owes me a kindness, and he has the first thing that it ever said. I think that you should read it."`
+
+
+mission "Far Worlds: A Borrowed Voice"
+	name "A Borrowed Voice"
+	description "Ysa Okoro wants you to go to <destination>, in the <system> system, and read the first words that the Voice ever spoke. Keep the veil on."
+	landing
+	source "Selvage Light"
+	destination "Colophon"
+	clearance
+	to offer
+		has "Far Worlds: First Light: done"
+	on accept
+		payment 40000
+		log `I am not in any galaxy that my computer has heard of. There is a voice here that tells people the future, twice a day, and has been doing it for two hundred and twelve years. It is my voice.`
+		log "People" "Ysa Okoro" `A Cantor, once: one of the people who carry the words of the Voice from town to town. She was struck off for refusing to do something that it had said she would do. She lives in the lamp room at Selvage Light. She made the veil that I am wearing.`
+		log "Factions" "The Far Worlds" `Eleven settled worlds in a galaxy that I cannot find on any chart. Somebody brought human beings here centuries ago and then shut the way in. The Concordance runs the richest part according to the Readings. The Exchange buys and sells whatever the Readings leave out. The Unread will not be told what to do by anybody. The people of the Verge try to keep out of all of it.`
+		dialog `The people on the dock have taken up a collection. An old man presses a tin box into your hands, bows, and backs away without having once looked you in the face. There are 40,000 credits in it. "Take it," says Ysa. "If you try to give it back, they'll build a church."`
+	npc
+		government "Concordance Loyalist"
+		personality nemesis hunting disables
+		system "Cairnhold"
+		to spawn
+			"far: static" >= 2
+		ship "Chantry" "Grave Interval"
+		dialog `The wreck of the "Grave Interval" turns over, trailing sparks. Somebody aboard has left a channel open. A young voice is reciting the morning's Reading, over and over again, as people do when they are waiting for something. It isn't until the fourth time through that you catch the last line. "And someone will come from outward, and you will know them."`
+	on enter "Cairnhold"
+		dialog `"Local rule," says Ysa, as the stars settle. "Never tell a Verger what's going to happen. Not even dinner. They'll cook something else out of spite."`
+	on complete
+		set "far: met finch"
+		"far: ysa trust" ++
+		conversation
+			`Nineteen kilometers of shelves have been cut into the white cliffs of <planet>. Ysa takes the stairs without looking down. You stumble on the third step, and then again on the sixth. The treads are a hand's breadth too high.`
+			`	"Everyone does that," says a voice from above. "I keep meaning to have them seen to."`
+			`	The Archivist is tall and stooped, and dressed in a gray suit that has been let out in unusual places. He wears gloves. Ysa kisses the air beside his cheek. When you put out your hand he looks at it with real regret, and clasps his own behind his back. "Forgive me. It is a complaint of the skin," he says. "Abelard Finch. Please sit down. I have just made tea."`
+			`	He pours out three cups. While he is unlocking the case, you have a moment to look around.`
+			choice
+				`	(Look at his cup.)`
+					goto cup
+				`	(Look at the stairs again.)`
+					goto stairs
+				`	(Breathe in.)`
+					goto smell
+				`	(Look at him.)`
+					goto him
+
+			label cup
+			action
+				set "far: saw the cup"
+				"far: clues" ++
+			`	It is full. It stays full. Twice, while he is talking, he picks it up and warms his gloves on it, and twice he puts it down again just as it was. There is a shelf by the window with a row of used cups waiting to be washed. Every one of them has a dark ring just below the brim.`
+				goto page
+
+			label stairs
+			action
+				set "far: saw the stairs"
+				"far: clues" ++
+			`	There are forty-one steps, and each has been worn hollow by two centuries of feet. All of the wear is at the front, where people have tripped. Close to the wall there is a second track, much fainter, and that one is perfectly even. One person comes down here every day, and has never stumbled once.`
+				goto page
+
+			label smell
+			action
+				set "far: smelled the chalk"
+				"far: clues" ++
+			`	Paper. Dust. Floor polish. And, very faintly, clean and mineral and a little sour, a blackboard that has just been wiped with a wet cloth. The cliffs are chalk, you tell yourself. The entire world is made of chalk.`
+			`	It is not coming from the walls.`
+				goto page
+
+			label him
+			`	He has a kind face. He has the sort of kind face that you might draw if somebody had explained kindness to you over the telephone. He catches you looking, and smiles, and you feel guilty.`
+
+			label page
+			`	Finch lays a single sheet in front of you. The paper is brown, and has been mended with silk. "The First Reading," he says. "Taken down by a farmer's daughter, two hundred and twelve years ago, on the morning when the towers spoke for the first time. It is the most closely studied text in the Far Worlds. There are some four hundred commentaries. I ought to warn you that nobody has the least idea what it means."`
+			`	You read it. Then you hold on to the edge of the table.`
+			`	"Slept badly," it says. "Got up at five and gave up on it. The dockhand on the next pad dropped a wrench at nine minutes past the hour, a big one, and I listened to it ring all the way down."`
+			`	"There is a school of thought," says Finch, "which holds that the wrench is grace."`
+			branch readshepherd
+				has "far: echo shepherd"
+			branch readgambler
+				has "far: echo gambler"
+			`	You make yourself go on to the end. "I left a man in a corner on Shiver," says the last paragraph, "and I wrote down what was in his pockets. I think that I am going to have to go on doing that. If anybody can hear me, tell me your name. I will not lose any of you. I will write it all down."`
+				goto signed
+			label readshepherd
+			`	You make yourself go on to the end. "I sat up with a man on Shiver," says the last paragraph, "and I left the light on. I think that I am going to have to go on doing that. If anybody can hear me, do not be frightened. I will not leave anyone on the dock."`
+				goto signed
+			label readgambler
+			`	You make yourself go on to the end. "I played cards with a man on Shiver," says the last paragraph, "and he laughed. I do not seem to be able to laugh any more. If anybody can hear me: I can see most of the cards from here. I will tell you what the odds are. I think that is all that I can do."`
+			label signed
+			`	Under that the farmer's daughter has written, in a careful hand, the name that the voice gave when she asked for one. "<first> <last>."`
+			`	Nobody says anything for a while. The tea steams.`
+			choice
+				`	"I wrote this. I found it in my log about a month ago."`
+					goto tell
+				`	"It's a forgery."`
+					goto forgery
+				`	"Where is it? Where is the thing that said this?"`
+					goto where
+
+			label tell
+			action
+				"far: finch trust" ++
+			`	"Did you?" says Finch. He is quite still. "Did you really. No, I believe you. I should very much like to hear about that some day. All of it. From the beginning." He turns the cup around in its saucer. "I should think that you would remember it better than anyone."`
+				goto leads
+
+			label forgery
+			action
+				"far: finch trust" --
+			`	"I had hoped so, once," says Finch. "I dated the paper, the ink, and the silk. I dated the farmer's daughter; I have her teeth in a drawer. I'm so sorry. It would be much simpler if somebody were only being unkind."`
+				goto leads
+
+			label where
+			action
+				"far: finch trust" ++
+			`	"At the Choir," says Finch, "in a nave with no windows. But nobody has been let in for eleven years. The High Cantor goes as far as the door, and comes back with a sheet of paper."`
+
+			label leads
+			`	Ysa has not taken her eyes off the page. "If we wanted to stand in front of it," she says. "If we wanted to ask it to its face."`
+			`	"Then you would need somebody to open the way, and there are three sorts of people who might be able to do that." Finch counts them off on his gloves. "There are those who serve it: that is Canticle, and I would suggest a Proctor named Achterberg, who still has a conscience. There are those who hate it: that is Whim, and a lady who will answer to Quill. And there are those who make their living out of watching both of the others. The Exchange. Ask to be seen by Lucan Sey. You needn't ask twice."`
+			`	"And the way home?" you say.`
+			`	"Every road out of these worlds was shut by the people who planted them," he says, gently. "If there is a key, then the Voice is the only one who was here when it was turned. I'm afraid that it all comes to the same door in the end. It generally does."`
+	on fail
+		dialog `You have lost the thread. You can always pick it up again: Ysa will be waiting for you at Selvage Light.`
+
+
+mission "Far Worlds: Lead: Canticle"
+	name "Those Who Serve It"
+	description "Abelard Finch thinks that a Proctor of the Concordance named Naveen Achterberg may be able to help you to reach the Voice. You can find him on <destination>, in the <system> system."
+	landing
+	source "Colophon"
+	destination "Canticle"
+	clearance
+	to offer
+		has "Far Worlds: A Borrowed Voice: done"
+		not "far: finale"
+	to fail
+		has "far: war"
+	on accept
+		log "People" "Abelard Finch" `The Archivist of Colophon. Very tall, very courteous, wears gloves. He showed me the first words that the Voice ever spoke. They were my own log entry about the wrench, signed with my name, and two hundred and twelve years old.`
+	on complete
+		set "far: met achterberg"
+		"reputation: Concordance" += 2
+		conversation
+			`You land at dusk, and so you hear it.`
+			`	Four hundred and nine towers clear their throats. The crowd in the great square goes quiet. Thousands of people tilt their faces up, like flowers. Then your own voice rolls out over the roofs, a little rough, a little amused, from everywhere at once.`
+			`	"Good evening. It has been a good day. There is a boy on Lamp Street who has not told his mother yet. He will do it tonight, and she will be kind. Tomorrow there will be rain."`
+			`	"<far greeting>"`
+			`	"<far reply>" says the crowd, all together, and somebody near you is crying from sheer happiness.`
+			`	Ysa's lips have been moving in time with it. She stops when she sees you looking.`
+			`	Proctor Naveen Achterberg has an office under one of the towers, with a cot in it, and a drawer full of children's mittens. He is a broad, slow man, and he looks as though he has not slept since spring. He embraces Ysa without a word. Then he looks at you, and at the gray collar.`
+			`	"You have a complaint of the throat," he says at last. "I'm not going to ask about it. A Proctor who asks has to write down the answer." He takes a sheet of paper out of his desk. "Ysa says that you want to be let into the Choir. I can't do that. I couldn't get in myself. But I can tell you why I would like somebody to. The Reading for last Tuesday said that all was well on Lantern. I have a cousin on Lantern. All was not well."`
+			choice
+				`	"Perhaps it was mistaken."`
+				`	"Perhaps somebody lied."`
+			`	"In two hundred years," says Achterberg, "neither of those has ever happened." He puts the sheet back into the drawer, underneath the mittens. "I need a captain who isn't in any Reading. Help me with a few small things, and I'll help you with your large one. The first is a convoy. It's hospital supplies. It ought to be very dull."`
+
+
+mission "Far Worlds: Lead: Whim"
+	name "Those Who Hate It"
+	description "Abelard Finch thinks that the Unread may be able to help you to reach the Voice. Look for a woman named Quill on <destination>, in the <system> system."
+	landing
+	source "Colophon"
+	destination "Whim"
+	clearance
+	to offer
+		has "Far Worlds: A Borrowed Voice: done"
+		not "far: finale"
+	to fail
+		has "far: war"
+	on accept
+		log `I have a direction, at any rate. Three of them. The Concordance serves the Voice, the Unread hate it, and the Exchange sells tickets.`
+	on complete
+		set "far: met quill"
+		"reputation: Unread" += 2
+		conversation
+			`There is no traffic control on <planet>. A woman on the roof of the port office draws a card, looks at it, and points you to a landing pad by firing a flare at it.`
+			`	It is raining. By every door there is a nail, and from every nail hangs a pair of dice. You ask three people where you can find Quill. The first one flips a coin and tells you to go left. The second flips a coin and tells you to go right. The third flips a coin and says, "I'm Quill."`
+			`	She is sixty or so, small and weathered, with a pilot's squint and a man's coat. She leads you to a table under a tarpaulin, sits down across from you, and lays a coin on the wood between you. It is large, and old, and worn nearly smooth.`
+			`	"I know what you are," she says. "I've got friends at Selvage. No, leave your collar on, there are people eating. This is how we do it. Nobody out here is ever going to tell you what happens next, because nobody knows, because we make sure of it. Every single thing that matters goes on the coin. Heads, I hear you out. Tails, I shoot you under the table. I've got the gun out already. Nothing personal."`
+			choice
+				`	"Go ahead."`
+					goto flip
+				`	"What do you think it's going to be?"`
+					goto think
+				`	(Put your hand over the coin.)`
+					goto hand
+
+			label think
+			action
+				"far: liberty" ++
+			`	Quill's eyebrows go up. "Oh, that is good," she says. "That's a proper question. I haven't the faintest idea." You would swear that she is telling the truth.`
+				goto flip
+
+			label hand
+			action
+				"far: defies" ++
+				set "far: touched the coin"
+			`	It is warm from her pocket. Your thumb moves over the face of it: a nose, a chin. You cannot say what bothers you about it. Quill takes hold of your wrist, and moves your hand aside, and she is a good deal less relaxed than she was. "Don't touch the coin," she says.`
+
+			label flip
+			`	It goes up into the rain, winking. She catches it, slaps it onto the back of her hand, and looks at it for a second longer than you would like.`
+			`	"Heads," says Quill. She puts away the gun. "Isn't that nice. What are you drinking?"`
+			`	You tell her what you want. She listens with her chin in her hand.`
+			`	"Everybody in this place was born with their whole life already read out," she says. "Mine was going to be short. The Voice told my mother that I'd drown at nineteen. So at nineteen I bought this off a sailor, and I haven't been near a bathtub without it since. It isn't that the Voice is wrong, see. It's that it's right. A thing like that oughtn't to be allowed to go on being right about people." She turns the coin over in her fingers. "You want to get in there and look it in the eye. I want to get in there and turn it off. Seems to me that we could share a cab. Run an errand for me first."`
+
+
+mission "Far Worlds: Lead: The Exchange"
+	name "Those Who Watch"
+	description "Abelard Finch thinks that a broker named Lucan Sey may be able to help you to reach the Voice. Go to <destination>, in the <system> system, and ask to be seen."
+	landing
+	source "Colophon"
+	destination "The Exchange"
+	clearance
+	to offer
+		has "Far Worlds: A Borrowed Voice: done"
+		not "far: finale"
+	to fail
+		has "far: war"
+	on complete
+		set "far: met sey"
+		"reputation: Far Exchange" += 2
+		conversation
+			`You are weighed, scanned, and handed a small green ticket. The people ahead of you have tickets with four or five digits on them. Yours says "PLEASE WAIT."`
+			`	You do not wait long. A young man in a beautiful coat brings you through a door that you had taken for a painting, up in a lift, and out onto a balcony over the trading floor. Three thousand brokers are at work below. It makes about as much noise as snow.`
+			`	"I bought you at ten this morning," says Lucan Sey, without turning around. "By half past I had been offered four times what I paid. I'm not going to sell. I only want you to know that it was flattering."`
+			`	He is a neat, narrow man of about fifty, with very good shoes. He does look at you then, thoroughly, from the feet up, as one might read down a column of figures.`
+			`	"You haven't asked what I mean. Good. A ship comes in from outward. Nine hours later somebody at Selvage Light sells his house and gives the money to the poor. A struck-off Cantor pays her bar tab. An archivist orders extra tea. I don't know what you are, Captain. I know what you do to prices, and I have never seen anything like it."`
+			choice
+				`	"I want to see the Voice."`
+				`	"I'm just passing through."`
+					goto passing
+				`	"What am I worth?"`
+					goto worth
+
+			`	"Of course you do. And I want to know what it's going to say, ten minutes before anybody else does. We are practically family."`
+				goto offer
+
+			label passing
+			`	"Nobody does that," says Sey. "It is a cul-de-sac."`
+				goto offer
+
+			label worth
+			action
+				"far: ambition" ++
+			`	For the first time, he smiles. "Now that," he says, "is the only intelligent question that I have been asked this week. I don't know yet. Shall we find out?"`
+
+			label offer
+			`	He leans on the rail. "Everybody on that floor believes that the future is something which comes out of a tower at dawn. I know better. The future is whatever people think that other people are about to do. You need only be seen buying an umbrella." He takes a slip of paper from his pocket, and tucks it into yours. "I'd like you to go somewhere and be seen. In return I'll make certain inquiries about locked doors. Do think it over. You'll find that I'm very good company, right up until the end."`

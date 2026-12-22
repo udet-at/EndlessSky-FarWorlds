@@ -1,0 +1,386 @@
+# Far Worlds - prologue: the Tomorrow Letters.
+
+mission "Far Worlds: Letter One"
+	name "The Tomorrow Letters"
+	description "An entry in your own log, dated tomorrow, says that you went to <destination>."
+	landing
+	source
+		government "Republic" "Free Worlds" "Syndicate" "Neutral" "Independent"
+		not planet "Pugglemug" "Pugglequat" "Shiver"
+		not attributes "uninhabited"
+	destination "Shiver"
+	clearance
+	to offer
+		has "main plot completed"
+		"days since start" >= "far: letter day"
+		or
+			has "start: far worlds"
+			and
+				has "main plot completed date"
+				"days since start" - "main plot completed date" > 30
+	on offer
+		conversation
+			branch again
+				or
+					has "far: deleted letter"
+					has "far: ignored letter"
+			scene "scene/far letter"
+			`You keep the ship's log by hand, on paper, because a computer once lost a year of it. You are three days behind. You sit down with a mug of coffee to catch up, turn to the first blank page, and find that it is not blank.`
+			`	The entry is dated tomorrow.`
+			`	It is in your handwriting. It has your commas, of which there are too many. It says:`
+			`	"Slept badly. Got up at five and gave up on it. The dockhand on the next pad dropped a wrench at nine minutes past the hour, a big one, and I listened to it ring all the way down. I knew that it was going to fall, because I had read that it would. I would like it to be on record that knowing did not help."`
+				goto entry
+
+			label again
+			scene "scene/far letter"
+			`There is an entry in your log for tomorrow.`
+			`	You put the coffee down very carefully. You have been checking that page every night, and last night it was blank.`
+			`	"You got rid of the last one," it begins, in your handwriting. "That is all right. I would have worried about you if you hadn't. But it does mean that I have to do the wrench again."`
+				to display
+					has "far: deleted letter"
+			`	"You closed the book on me last time," it begins, in your handwriting. "That is all right. I would have worried about you if you hadn't. But it does mean that I have to do the wrench again."`
+				to display
+					not "far: deleted letter"
+			`	"The dockhand on the next pad is going to drop one, a big one, at nine minutes past the hour. I knew that it was going to fall, because I had read that it would. I would like it to be on record that knowing did not help."`
+
+			label entry
+			`	The pen is lying in the fold of the book. The ink is still a little wet.`
+			choice
+				`	(Read the rest of it.)`
+					goto rest
+				`	(Find out how it got there.)`
+					goto trace
+				`	(Tear the page out and burn it.)`
+					goto burn
+
+			label burn
+			action
+				set "far: deleted letter"
+				"far: defies" ++
+				"far: letter day" = "days since start" + 20
+			`You tear it out, hold it over the galley burner, and wash the ashes down the sink. Then you sit and look at the neat torn edge where a page used to be, and it comes to you, slowly, that the edge is older than it should be. The paper there has yellowed. It looks as though it was torn out years ago.`
+			`	Nothing happens at nine minutes past the hour. You know this because you are standing at the airlock with your arms folded, waiting for it. The dockhand on the next pad finishes work, waves to you, and goes home.`
+				defer
+
+			label trace
+			action
+				set "far: chalk"
+				"far: doubts" ++
+			`You are thorough. The lock has not been opened. The hull sensors have not so much as twitched. You compare the entry with a page that you know you wrote, and find that whoever did this makes their sevens exactly as you do, with the little bar that your grandmother taught you.`
+			`	The only thing that does not belong is not on the page at all. There is a smell in the cockpit: clean, mineral, faintly sour. It takes you a while to place it. It is the smell of a blackboard that has just been wiped with a wet cloth.`
+
+			label rest
+			`	The entry goes on. "Things I did today. Paid the docking fee. Thought about calling home, and did not. Stood at the airlock at nine minutes past with my arms folded like an idiot, waiting for a wrench. Then I went to <destination>. I told myself that I was only going so as to prove that I did not have to."`
+			`	You look at the clock. It is eight minutes past.`
+			`	From the airlock you can see the next pad. A dockhand of perhaps nineteen is up on the gantry, whistling, with a wrench as long as your arm tucked under one elbow.`
+			choice
+				`	(Shout a warning.)`
+					goto shout
+				`	(Say nothing. Watch.)`
+					goto watch
+				`	(Turn your back and count to a hundred.)`
+					goto turn
+
+			label shout
+			action
+				"far: defies" ++
+				set "far: shouted"
+			`	"Hey!" you yell. "Mind that wrench!"`
+			`	The dockhand jumps, twists around to see who is shouting, and drops it. It hits the gantry, and the strut under the gantry, and the strut under that. It rings all the way down.`
+			`	They stare at the wrench, and then at you. "What did you do that for?"`
+			`	You go back to the cockpit. There is one more line at the bottom of the page, and you are almost sure that it was not there before. "P.S. You shouted. You always shout. It is one of the better things about you."`
+				goto leave
+
+			label watch
+			action
+				"far: obeys" ++
+				set "far: watched"
+			`	The minute hand moves. The dockhand reaches up to scratch their nose. You see the elbow lift, and you have all the time in the world to say something, and the wrench drops past the edge of the gantry and rings all the way down.`
+			`	Nobody is hurt. The dockhand laughs, and swears, and starts to climb down after it. It occurs to you that you have just become a person who did not say anything.`
+			`	You go back to the cockpit. There is one more line at the bottom of the page, and you are almost sure that it was not there before. "P.S. You let it fall. I am not scolding you. I only wanted you to notice that you can."`
+				goto leave
+
+			label turn
+			action
+				"far: doubts" ++
+				set "far: turned away"
+			`	You turn around, shut your eyes, and count. At sixty-one there is a sound like somebody throwing a bell down a stairwell.`
+			`	You go back to the cockpit. There is one more line at the bottom of the page, and you are almost sure that it was not there before. "P.S. Not looking is an answer too. You will want to remember that one."`
+
+			label leave
+			`	That is the end of the page. You turn it over. On the back there is only the name of a planet, underlined twice, as you do when you have already made up your mind.`
+			choice
+				`	(Set a course for <destination>.)`
+					goto obey
+				`	(Go to <destination>, but only to find out who is doing this.)`
+					goto hunt
+				`	(You are not going anywhere because a diary told you to.)`
+					goto refuse
+
+			label obey
+			action
+				"far: obeys" ++
+			`	It is only one small ice world, you tell yourself. It is practically on the way to somewhere.`
+				accept
+
+			label hunt
+			action
+				"far: defies" ++
+			`	Somebody got onto your ship, copied your hand, and staged a trick with a wrench. Somebody will be waiting on <destination> to see whether it worked. You are looking forward to meeting them.`
+				accept
+
+			label refuse
+			action
+				set "far: ignored letter"
+				"far: defies" ++
+				"far: letter day" = "days since start" + 30
+			`	You close the book, put it in a drawer, and lock the drawer. You feel better. You go on feeling better for most of the evening, until you notice that you are still listening.`
+				defer
+	on accept
+		log `Somebody wrote tomorrow's entry in this book before I did. They got the wrench right. I am going to Shiver to ask them about it.`
+	on complete
+		"far: letters" ++
+		conversation
+			`<planet> is a refueling station with a planet attached. The station has a bar, and the bar has nine stools. On the counter in front of the third one, under an upturned glass, is an envelope with your name on it.`
+			`	"You left it here about an hour ago," says the bartender. "You said you would be back for it. You said you would look like that."`
+			`	"Like what?"`
+			`	The bartender thinks it over. "Like that," she says.`
+			`	It is your handwriting again.`
+			`	"Sit down," it says. "Have the soup. In about ten minutes a man named Tobias Wren is going to come through that door. Gray coat, bad cough, no ticket. He is going to ask you to take him to his daughter.`
+			`	"I will be honest with you, because lying to you has never once worked. If you take him aboard, he will die on the second night, in your spare bunk, with the light on, and you will never put anybody in that bunk again. If you leave him, he will die here in the corner before the next ship comes in, and you will never know what he was going to say.`
+			`	"Neither of these is your fault. I have had a long time to think about it. There is no third thing. I looked."`
+			`	The soup arrives. You eat it, because you are hungry, and hate yourself slightly for every spoonful. The door opens. Snow blows in, and with it a gray coat. The man inside the coat looks around the empty room and sees you, and his whole face lights up. You have never seen anybody so glad to find a stranger.`
+			`	"I don't suppose," says Tobias Wren, and has to stop and cough. "I don't suppose you're going anywhere warm?"`
+			choice
+				`	(Take him aboard.)`
+					goto shepherd
+				`	(Tell him that you have no room.)`
+					goto auditor
+				`	(Hand him the letter.)`
+					goto gambler
+
+			label shepherd
+			action
+				set "far: echo shepherd"
+				"far: mercy" += 2
+			`	"Come on," you say, and carry his bag.`
+			`	You had meant to lift off within the hour, but the wind gets up, and nothing leaves <planet> for two days. He talks for most of it. His daughter grows tomatoes under glass. She has names for them. He was a surveyor once, and he put a mountain on a map in the wrong place, and it is still there.`
+			`	On the second night he asks you to leave the light on. You leave it on. You sit with him, and at some point you notice that you are the only one breathing.`
+			`	You did not know him. You knew precisely how it would end. You find that you are thinking, over and over, as if somebody were saying it to you: no one is left on the dock. No one is left on the dock.`
+			`	When you go to close his bag there is a second envelope in it. "You took him," it says. "I am so glad. I took him too."`
+				goto next
+
+			label auditor
+			action
+				set "far: echo auditor"
+				"far: ledger" += 2
+			`	You do the sum as you say it. There is one bunk. There is so much air, and so much food. He is going to die, and he is going to die on the same day either way, and only one of the two versions costs anybody anything. "I'm sorry," you say. "I haven't got the room."`
+			`	"No, no," says Tobias Wren, and he pats your arm. "That's fair." He sits down in the corner with his bag on his knees. Then the wind gets up, and nothing leaves <planet> for two days, so you are there to see it.`
+			`	In the morning the bartender closes his eyes. You find that you have taken out a pencil. You write down his name, and the date, and what was in his pockets: eleven credits, a comb, a photograph of some tomatoes. Somebody ought to. What is counted, you think, as though somebody were saying it to you, is kept.`
+			`	There is a second envelope between the photograph and its frame. "You left him," it says. "I know what that cost. I kept the receipt too."`
+				goto next
+
+			label gambler
+			action
+				set "far: echo gambler"
+				"far: liberty" ++
+				"far: defies" ++
+			`	You slide the letter across the counter. "You had better read this," you say.`
+			`	He reads it twice. He starts to laugh, and it turns into the cough, and he laughs through that as well. "Well," he says, wiping his eyes. "That does make it hard to plan." He digs in his coat and comes up with a coin. "Heads, I come with you. Tails, I stay and have the soup."`
+			`	It is tails. Then the wind gets up, and nothing leaves <planet> for two days, so you stay as well. You play cards. He cheats, badly, and tells you about his daughter's tomatoes. On the second night he lays down two pair and says "Beat that," and you cannot, and when you look up to tell him so he has gone.`
+			`	The letter was right about everything that happened. It never mentioned that he would laugh. Fair odds, you think, as though somebody were saying it to you. All that anybody can ask for is fair odds.`
+			`	There is a second envelope at the bottom of the deck. "You showed him," it says. "In all this time it never occurred to me that a person could just show him."`
+
+			label next
+			`	There is one more line on the page.`
+			`	"There is a city on Pugglemug that nobody has moved into. Fourth street from the river, the theater with the green doors. Before you come, pay what you owe, finish what you have promised, and bring only the ships that you would want beside you. You are going to be away for some time."`
+			choice
+				`	(Keep the letter.)`
+				`	(Leave it under the glass.)`
+			`	Outside, the ice hangs in the air and glitters. Behind you the bartender is putting the ninth stool up on the counter. "Funny," she says to nobody. "I could have sworn that there was somebody in the corner."`
+
+
+mission "Far Worlds: Letter Two"
+	name "The Theater with Green Doors"
+	description "The second letter wants you to go to <destination>, to a part of the city where nobody lives. It advises you to settle your debts and finish your other business first, and to take only the ships that you would want beside you."
+	landing
+	source "Shiver"
+	destination "Pugglemug"
+	clearance
+	to offer
+		has "Far Worlds: Letter One: done"
+	on accept
+		log "People" "Tobias Wren" `A man in a gray coat who died on Shiver, exactly when my letter said that he would. He had a daughter who grew tomatoes. I have gone over it many times, and I still do not know what else I could have done.`
+	on complete
+		"far: letters" ++
+		event "far: the door opens"
+		conversation
+			`People have been moving to <planet> since the war: Navy technicians, professors, a few families who liked the view. They have filled perhaps one street in fifty. The rest of the city is as the Pug left it, swept and empty, with all the doors unlocked.`
+			`	The theater is on the fourth street from the river. The doors are green. The stairs fit your stride perfectly, as they do everywhere in this city, and you remember reading that the Pug had legs half again as long as yours.`
+			`	There are one thousand and twenty-four seats. On every one of them there is an envelope.`
+			`	You pick up the nearest. It is addressed to an Imogen Sharpe. The next is for a Captain D. Achebe. You go along the row. Every envelope has a different name, every one of them is in a different handwriting, and every one of them is sealed. The dust on them is thicker toward the back.`
+			`	Yours is in the front row, in the middle. It has no dust on it at all.`
+			choice
+				`	(Open yours.)`
+					goto mine
+				`	(Open one that is not addressed to you.)`
+
+			action
+				set "far: read another letter"
+				"far: clues" ++
+				"far: doubts" ++
+			`	You take one from the very back row. The paper cracks when you unfold it. "Dear Marcus," it says, in a round, careful hand. "The wrench did not fall. I am sorry to have troubled you."`
+			`	That is all. You open another. "Dear Hanne. The wrench did not fall." You open one from halfway down. "Dear Yusuf. You did not go to Shiver." You stand there in the half dark with your own name in your hand, and think about that for some time.`
+
+			label mine
+			`	"Thank you for coming," says your letter. "This is the last one, so I shall be quick.`
+			`	"I need you to promise me something. At the very end of all this, somebody is going to ask you a question. I cannot tell you what it is. I need you to say yes.`
+			`	"Say it out loud. I know that there is nobody there. Say it anyway."`
+			choice
+				`	"I promise."`
+					goto promise
+				`	"No."`
+					goto refuse
+				`	"I promise." (Cross your fingers.)`
+					goto lie
+
+			label promise
+			action
+				set "far: promised"
+				"far: obeys" ++
+			`	Your voice comes back to you from the far wall, half a second late. It sounds as if somebody up in the balcony had agreed with you.`
+				goto door
+
+			label refuse
+			action
+				set "far: refused promise"
+				"far: defies" ++
+			`	The word goes out over the empty seats and does not come back. You had not realized until now that the room had an echo. You notice only because it has stopped.`
+				goto door
+
+			label lie
+			action
+				set "far: lied promise"
+				"far: doubts" ++
+				"far: ambition" ++
+			`	Your voice comes back to you from the far wall, half a second late. You could swear that the echo sounds amused.`
+
+			label door
+			`	With a creak of ropes, the curtain goes up. Behind it there is a brick wall, and on the bricks somebody has painted a door, quite well, in perspective. A note is pinned where the handle would be.`
+			`	"Not this one," it says. "Look up."`
+			`	You can hear the sirens before you reach the street. People are standing in the road with their heads back. High over the river there is a new star, and it is not a star. It is a wormhole. It hangs in an empty part of the Deneb system, out beyond the one that everybody already knows about, and it was not there at breakfast.`
+			`	A Navy survey boat has already tried it, a technician tells you. It flew in at one side and straight out at the other, with its paint a little warm. "It's a picture of a door," she says. "It doesn't open for anybody."`
+			`	Your hand has gone to the letter in your pocket. There is a line on the back of it that you had missed. "It will open for you."`
+
+
+mission "Far Worlds: Through the Door"
+	name "A Door in the Sky"
+	description "A new wormhole has opened at the edge of the <system> system. Nobody else can get through it. The letters say that you can. Whatever is on the other side, you should expect to be gone for a long time: bring all the ships that you want with you, and leave no business unfinished."
+	landing
+	source "Pugglemug"
+	destination "The Parlor"
+	clearance
+	to offer
+		has "Far Worlds: Letter Two: done"
+	on accept
+		log `There is a door in the sky over Pugglemug. It does not open for the Navy. I am going to find out whether it opens for me.`
+	on enter "The Table"
+		dialog `There is no star here. There are no stars at all, in any direction. There is only the wormhole at your back, a single rock with a light in its window, and a dark that has no far side. Every clock on board has stopped at nine minutes past the hour.`
+	on complete
+		event "far: the door moves"
+		outfit "Unaccounted Stone" 1
+		set "far: met the pug"
+		"far: letters" ++
+		conversation
+			`The corridor has a carpet. At the end of it is a room, and in the room is a table with six sides, and on the table is a game. The pieces are hexagonal, black and white. There are three chairs. Two of them are very tall, and there is a Pug in each. The third is your size.`
+			scene "scene/far parlor"
+			`	"There!" says the older Pug, and slaps the table so that the stones jump. "What did I say? What did I say? Sit down, sit down. You must be exhausted. You have been so good."`
+			`	It is all barrel chest and long, folded limbs, and it is delighted. The other one is smaller, and it is looking at its hands.`
+			choice
+				`	"You wrote the letters."`
+				`	"I thought that you had all gone home."`
+					goto gone
+				`	(Sit down and look at the board.)`
+					goto board
+
+			`	"We wrote the letters!" it agrees. "All of them. You saw the theater?"`
+				goto con
+
+			label gone
+			`	"One does not go home in the middle of a game," it says, quite shocked. "One goes and stands behind the curtain. You saw the theater?"`
+				goto con
+
+			label board
+			action
+				"far: ambition" ++
+			`	You look at the stones. You do not know the rules, but you have been in a war, and you know what it looks like when one side has spent a very long time arranging for the other side to have only one place left to go. The Pug watches you see it, and hums with pleasure. "You saw the theater?" it says.`
+
+			label con
+			`	"One thousand and twenty-four captains," says the older Pug. "To one half of them we wrote, 'A wrench will fall.' To the other half we wrote, 'It will not.' Then we threw away the half for whom we had been wrong, and wrote to the others again. Half and half. Half and half. After ten questions, you see, there is always exactly one captain left. And that one has seen us be right ten times out of ten, and will fly into a hole in the sky because an envelope says so."`
+			`	It spreads its enormous hands. "It is the oldest trick there is! It works on everybody! You are not special at all. You are only what was left over."`
+			`	"There were three letters," you say.`
+			`	"There were ten questions," says the smaller one, very quietly. It is the first time that it has spoken. "You only noticed three of them."`
+			choice
+				`	"And Tobias Wren?"`
+					goto wren
+				`	"How did you write them in my voice?"`
+					goto voice
+				`	(Sweep the board off the table.)`
+					goto sweep
+
+			label wren
+			action
+				"far: mercy" ++
+			`	"He sends his regards! Is he not marvelous? We are all so proud of him." It sees your face, and seems honestly puzzled. "He is not dead. He was never especially alive. But what you did was real. That was the point of him."`
+			`	The smaller Pug has shut its eyes.`
+				goto end
+
+			label voice
+			action
+				"far: clues" ++
+				set "far: asked about the voice"
+			`	There is a pause. It is quite a short one. "Ah," says the older Pug, and for the first time it glances at the smaller one. "That is another game. That one is not finished."`
+			`	The smaller Pug has shut its eyes.`
+				goto end
+
+			label sweep
+			action
+				"far: defies" ++
+				set "far: swept the board"
+			`	You put your arm across the table and send the whole thing onto the floor. The stones go everywhere. It is extremely satisfying for about one second, and then the older Pug begins to applaud.`
+			`	"There it is!" it cries. "There! Forty moves ahead of schedule! Oh, well done!"`
+			`	The smaller Pug gets down on its knees and starts to pick up the pieces, one by one.`
+
+			label end
+			`	"And that is all," says the older one, and gets up. It takes a while; there is a great deal of it to unfold. "Thank you. You have been a most satisfactory remainder. You may go home. The door is exactly where you left it."`
+			`	It is still humming as it goes away down the corridor.`
+			`	The smaller one stays. It has a black stone in its palm, and it holds it out to you without looking up. "My name is Mek Wor Noor," it says. "There are one hundred and eighty-one black stones in this set. They are counted before the game and after it. This one makes one hundred and eighty-two." It closes your fingers around the stone. The thing is warm. "What nobody has counted, nobody can expect. Put it somewhere that you will forget about."`
+			choice
+				`	"What did you do to me?"`
+				`	"Are you sorry?"`
+				`	(Take the stone. Say nothing.)`
+			`	Mek Wor Noor thinks about it for so long that you decide it is not going to answer. It smells of wet chalk.`
+			`	"We only asked you some questions," it says at last. "It is what we did with the answers."`
+
+
+# The one objective that runs through the whole story. If it is ever lost, the next landing in the Far Worlds brings it back.
+mission "Far Worlds: The Way Back"
+	name "Home"
+	description "The Pug say that the door is exactly where you left it. Go home, to <destination>."
+	landing
+	repeat
+	source
+		attributes "far worlds"
+	destination "Pugglemug"
+	clearance
+	to offer
+		has "far: met the pug"
+		"Far Worlds: The Way Back: active" == 0
+		not "far: epilogue"
+	to complete
+		has "far: way open"
+	on complete
+		set "far: epilogue"
+		"far: home day" = "days since start"
+		event "far: postscript" 45
+		conversation "far worlds: homecoming"

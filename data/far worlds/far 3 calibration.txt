@@ -1,0 +1,800 @@
+# Far Worlds - act three: calibration.
+#
+# Each of the three sealed letters in this act is a real prediction. It is worked out from the choices that the player has
+# made so far, before the player makes the next one, and stored in "far: predicted". The player can prove it wrong.
+
+mission "Far Worlds: Taken"
+	name "The Matter of Mr. Roake"
+	description "Ysa has been taken to <destination>, in the <system> system. Somebody sold her. Get her back, and decide what is to be done about the person who did it. Do not open the letter first."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Choir" "The Parlor" "The Quiet House" "Deep Quiet" "Cradle" "The Arbor"
+	destination "The Quiet House"
+	clearance
+	priority
+	to offer
+		has "far: voice known"
+		not "far: roake decided"
+	on offer
+		conversation
+			action
+				"far: predicted" = 1
+			branch p2
+				"far: ledger" > "far: mercy"
+				"far: ledger" >= "far: ambition"
+			branch p3 begin
+				"far: ambition" > "far: mercy"
+			label p2
+			action
+				"far: predicted" = 2
+			branch begin
+				has "far: predicted"
+			label p3
+			action
+				"far: predicted" = 3
+
+			label begin
+			`Ysa goes out to buy lemons, and she does not come back.`
+			`	You find the lemons. They are in a paper bag, standing upright beside a bench, quite close to the ship. Nobody has touched them. A woman selling newspapers will not look at you. "They were very polite," she says, when you have asked her for the third time. "They let her finish her song."`
+			`	They were in gray coats, she says. She means the Precentor's Hand: the people in the Concordance who believed every word, and who have now heard the Voice say on an open channel that it does not know what will happen next. They have decided that somebody must have done something to it. They have been looking for the Cantor who came from Selvage with a stranger. And yesterday, for a price, somebody told them which berth.`
+			branch known
+				has "far: met roake"
+			`	The receipt has been tucked under the bag. You suppose that somebody wanted you to have it. It is made out to an Ansel Roake: a man from outward, who came through the door eleven years before you did, and whom you have never met. "Consideration," it says, "one berth on the first ship home."`
+				goto dest
+			label known
+			`	The receipt has been tucked under the bag. You suppose that somebody wanted you to have it. "Paid to A. Roake," it says. "Consideration: one berth on the first ship home."`
+				to display
+					has "far: roake freed"
+			`	The receipt has been tucked under the bag. You suppose that somebody wanted you to have it. "Paid to A. Roake, by transfer to his bond," it says. "Consideration: one berth on the first ship home." You left him in the sulfur, and he remembered your face.`
+				to display
+					has "far: roake left"
+			label dest
+			`	They have taken her to the Quiet House.`
+			`	The envelope is still lying on the pilot's seat. "Kindly do not open this until you have decided what is to be done about Mr. Roake."`
+			choice
+				`	(Leave it sealed.)`
+					goto sealed
+				`	(Open it now.)`
+					goto open
+
+			label open
+			action
+				"far: defies" ++
+				set "far: opened early"
+			`	There is another envelope inside it, slightly smaller. There is a note on the front of that, in the same cheerful hand.`
+			`	"Everybody does this," it says. "It isn't about you."`
+
+			label sealed
+			`	You put it in your jacket, and go to get her back.`
+				accept
+	npc
+		government "Concordance Loyalist"
+		personality heroic staying
+		system "Matins"
+		ship "Chantry" "Kept Breath"
+		ship "Chantry" "Kept Word"
+	npc
+		government "Concordance"
+		personality heroic staying
+		system "Matins"
+		to spawn
+			or
+				has "far: dahl exposed"
+				has "far: dahl protected"
+				has "far: dahl owned"
+		ship "Precentor" "Patient Response"
+		on encounter
+			dialog
+				`"Captain, this is the 'Patient Response,'" says an unfamiliar voice. "The High Cantor's office has asked us to be here, and not to write it down. Those two gray boats aren't ours any longer. Go on in. We'll have a word with them."`
+	on complete
+		conversation
+			branch isopen
+				has "far: quiet house open"
+			`There is no soup this time. The warden is sitting on the front step in the snow, with his hands between his knees. "They have locked me out of my own kitchen," he says. "They have got *guns* in there." He gives you the keys without being asked.`
+				goto inside
+			label isopen
+			`There has not been a gate here since the day that you spoke. The Precentor's Hand have put up a rope instead. The old warden is standing beside it with a lantern. "I took the bullets out," he says. "They asked me where to store them, and I said that I'd see to it." He holds up the rope for you to go under. "I've had a good deal of time to think about what I'm for."`
+			label inside
+			`	It takes about four minutes. You are not proud of all of them.`
+			`	Ysa is in the last room on the corridor. She has a split lip and somebody else's cardigan. She is teaching her guard to sing in thirds. "You took your time," she says, and then she holds on to your jacket with both fists and does not say anything.`
+			`	The next door along is locked. Behind it somebody is laughing, or something close to it.`
+			`	"He came to collect," says Ysa. "They'd told him that there was a ship. They took his coat, and put him in there." She wipes her mouth. "He's been apologizing to me through the wall all night. He's quite good at it."`
+			`	You open the door. Ansel Roake is sitting on the bed. He looks at Ysa's lip, and then at you, and all of the laughter goes out of him like water out of a basin.`
+			`	"I just wanted to go home," he says. "That's all. That's all I ever wanted. They only ever find one thing that you want, and then they..." He puts his yellow hands over his face. "I'd do it again. That's what frightens me. I'd do it again tomorrow."`
+			choice
+				`	"Get up. You're coming with us."`
+					goto spare
+				`	(Close the door, and lock it.)`
+					goto lock
+				`	(Shoot him.)`
+					goto kill
+				`	(Hand Ysa the keys.) "This isn't mine to decide."`
+					goto ysa
+					to display
+						"far: ysa trust" >= 6
+
+			label spare
+			action
+				"far: decided" = 1
+				set "far: roake spared"
+				"far: mercy" += 2
+			`	He does not get up. You have to go in and fetch him. He weighs hardly anything. In the snow outside he stops, and looks at the ship, and says, "Why?" and you find that you have nothing to tell him that would not sound foolish.`
+				goto letter
+
+			label lock
+			action
+				"far: decided" = 2
+				set "far: roake abandoned"
+				"far: ledger" += 2
+			`	The lock is well oiled. He does not shout. "That's fair," you hear him say, on the other side. "No, that's fair." You have heard somebody say that before.`
+				goto letter
+
+			label kill
+			action
+				"far: decided" = 3
+				set "far: roake dead"
+				"far: mercy" -= 2
+				"far: ambition" ++
+				"far: ysa trust" -= 2
+			`	It is a very small room. The noise is enormous.`
+			`	Ysa does not cry out. She looks at what is on the wall, and then at you, for about as long as it takes to memorize something. "You didn't have to do that for me," she says. "Please don't ever tell anybody that you did it for me."`
+				goto letter
+
+			label ysa
+			action
+				"far: decided" = 4
+				set "far: roake spared"
+				set "far: ysa decided"
+				"far: ysa trust" += 2
+				"far: liberty" ++
+			`	Ysa looks at the keys. "Nobody has ever once handed me the keys to anything," she says.`
+			`	She goes in, and stands in front of him. You can see him bracing himself. "My lip hurts," Ysa tells him. "I had friends at Selvage. I'm going to be angry with you for years. I want you to be somewhere that I can *find* you." She drops the keys into his lap. "Let yourself out. You can peel the potatoes."`
+
+			label letter
+			`	The letter is burning a hole in your jacket. You sit down on the front step, in the snow, and break the seal.`
+			branch read2
+				"far: predicted" == 2
+			branch read3
+				"far: predicted" == 3
+			`	"You will forgive him," it says. "You will call it something else. With affection."`
+			branch hit miss
+				"far: decided" == 1
+			label read2
+			`	"You will do the sum, and close the door, and you will be right," it says. "With affection."`
+			branch hit miss
+				"far: decided" == 2
+			label read3
+			`	"You will say afterward that it was quick," it says. "With affection."`
+			branch hit miss
+				"far: decided" == 3
+
+			label hit
+			action
+				"far: calibration" ++
+			`	It is dated two weeks ago. In the bottom corner somebody has made a small, neat tick, in pencil.`
+			`	The wind has got into your coat. You had thought it over. You had really thought it over. You had stood there, and looked at him, and chosen.`
+				goto end
+
+			label miss
+			action
+				"far: surprises" ++
+				"far: static" ++
+			`	You read it again. Then you turn it over, in case there is more on the back.`
+			`	It is wrong. It is simply wrong. Somebody very old and very clever sat down with everything that you have ever done spread out in front of them, and they got it *wrong*. You start to laugh, and it steams in the cold air, and you cannot stop.`
+
+			label end
+			action
+				set "far: roake decided"
+			`	Ysa sits down next to you. She reads it over your shoulder, and she is quiet for some time.`
+			`	"It isn't the Voice that's doing this," she says. "The Voice said that it can't see you. So who's still asking the questions?"`
+
+
+mission "Far Worlds: Evensong"
+	name "Evensong"
+	description "The Concordance, the Unread, and a great many people who only want to get out of the way are all converging on <destination>, in the <system> system. You have chosen where you will stand."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Choir" "The Parlor" "The Quiet House" "Deep Quiet" "Cradle" "The Arbor" "Vesper"
+	destination "Vesper"
+	clearance
+	priority
+	to offer
+		has "far: roake decided"
+		not "far: evensong decided"
+	on offer
+		set "far: war"
+		event "far: war"
+		conversation
+			action
+				"far: predicted" = 1
+			branch p2
+				"far: liberty" > "far: order"
+				"far: liberty" >= "far: mercy"
+			branch p3 begin
+				"far: mercy" > "far: order"
+			label p2
+			action
+				"far: predicted" = 2
+			branch begin
+				has "far: predicted"
+			label p3
+			action
+				"far: predicted" = 3
+
+			label begin
+			`There is an envelope on the pilot's seat. You stand and look at it for a while before you pick it up. "Dear Captain. Kindly do not open this until you have decided about Evensong."`
+			`	You do not have long to wonder what that means. The radio is full of it.`
+			`	The Voice told eleven worlds that it does not know what will happen next, and eleven worlds have been thinking about that ever since. The Unread have decided that this is their one chance. If they can take Vesper, they can cut off what keeps the sleepers alive, and the Choir will go blind for good. The Concordance has sent everything that it has left to stop them. In between the two there are nine islands, and sixty thousand people in hospital beds.`
+			branch qzealot
+				or
+					has "far: coin exposed"
+					has "far: raid stop"
+			`	You have three messages. The first is from Quill. "I didn't flip for this one," it says. "I want to, though. God, I want to. Come and stand next to me."`
+				goto second
+			label qzealot
+			`	You have three messages. The first is from Tamsin Roe, who speaks for the Unread these days. "We're going in whether you like it or not," it says. "You could be on the right side for once."`
+			label second
+			branch nodahl
+				has "far: dahl broadcast"
+			`	The second is from Naveen Achterberg. "I have forty captains here who've never had to guess before," he says. "They're terrified. Somebody has to show them how to hold a line when nobody has told them that it will hold."`
+				goto third
+			label nodahl
+			`	The second is from Naveen Achterberg. "You burned my city down," he says, "and you were right to. I have forty captains here who have never had to guess before. Come and show them how it's done. You owe us that."`
+			label third
+			`	The third has no name on it. There is a lot of noise in the background. "This is the ward sister on the 'Third Breath,'" says a woman's voice. "We've got three ships, and we've loaded everybody who can't walk. We're painted white. It doesn't seem to be helping. If there's anybody at all up there who isn't on a side, we should be very glad to hear from you."`
+				to display
+					not "far: convoy lost"
+			`	The third has no name on it. There is a lot of noise in the background. "This is the ward sister at Vesper General," says a woman's voice. "We've got three ships, and we've loaded everybody who can't walk. We're painted white. It doesn't seem to be helping. If there's anybody at all up there who isn't on a side, we should be very glad to hear from you."`
+				to display
+					has "far: convoy lost"
+			choice
+				`	(Hold the line with the Concordance.)`
+					goto order
+				`	(Break the blockade with the Unread.)`
+					goto liberty
+				`	(Get between them, and get the white ships out.)`
+					goto mercy
+
+			label order
+			action
+				set "far: side concordance"
+				"far: decided" = 1
+				"far: order" += 2
+				"reputation: Concordance" >?= 5
+			`	"Oh, thank God," says Achterberg. He forgets to turn off his microphone, and so you hear him go along the whole line, one ship at a time, telling each of them your name.`
+				accept
+			label liberty
+			action
+				set "far: side unread"
+				"far: decided" = 2
+				"far: liberty" += 2
+				"reputation: Unread" >?= 5
+			`	The answer is a noise that you take at first for static. It is forty people in forty ships, all rattling their dice at once.`
+				accept
+			label mercy
+			action
+				set "far: side mercy"
+				"far: decided" = 3
+				"far: mercy" += 2
+				"far: ysa trust" ++
+				"reputation: Concordance" >?= 1
+				"reputation: Unread" >?= 1
+			`	"Say that again?" says the ward sister. You say it again. She covers up the microphone, but not very well. "There's *one*," you hear her say. "I told you. I told you that there'd be one."`
+				accept
+	npc kill
+		government "Unread Zealot"
+		personality heroic staying
+		system "Evensong"
+		to spawn
+			has "far: side concordance"
+		ship "House Edge" "The First Convoy"
+		ship "Loaded Die" "Six of Nothing"
+		ship "Loaded Die" "Who Asked"
+		on kill
+			dialog `The big ship goes last. As it comes apart you can see the painted pips on the four great cubes, turning over and over, like dice that have been thrown and will never land. "Is that it?" says somebody on the Concordance channel. "Did we do it? Is it finished?" They keep on asking. Nobody knows how to tell them.`
+	npc
+		government "Concordance"
+		personality heroic staying
+		system "Evensong"
+		to spawn
+			has "far: side concordance"
+		ship "Cathedral" "Come In"
+		ship "Precentor" "Third Response"
+	npc kill
+		government "Concordance Loyalist"
+		personality heroic staying
+		system "Evensong"
+		to spawn
+			has "far: side unread"
+		ship "Precentor" "Grave Reading"
+		ship "Precentor" "Level Hour"
+		ship "Chantry" "Even Breath"
+		on kill
+			dialog `The line breaks in the middle. One after another the remaining ships of the Concordance stop firing, and hang there. They are waiting. It takes you some time to understand that they are waiting for somebody to tell them whether they have lost.`
+	npc
+		government "Unread"
+		personality heroic staying
+		system "Evensong"
+		to spawn
+			has "far: side unread"
+		ship "House Edge" "Against All Odds"
+		ship "Long Odds" "Pure Dumb Luck"
+	npc save
+		government "Vesper Compact"
+		personality staying timid pacifist
+		system "Evensong"
+		to spawn
+			has "far: side mercy"
+		ship "Almoner" "Third Breath"
+		ship "Almoner" "First Do No Harm"
+		ship "Almoner" "Mind the Step"
+	npc kill
+		government "Unread Zealot"
+		personality heroic staying
+		system "Evensong"
+		to spawn
+			has "far: side mercy"
+		ship "Long Odds" "Double Maybe"
+	npc kill
+		government "Concordance Loyalist"
+		personality heroic staying
+		system "Evensong"
+		to spawn
+			has "far: side mercy"
+		ship "Chantry" "Third Interval"
+		ship "Chantry" "Clear Reading"
+	npc
+		government "Vesper Compact"
+		personality heroic staying
+		system "Evensong"
+		to spawn
+			has "far: side mercy"
+		ship "Precentor" "Patient Reading"
+		ship "Long Odds" "Bad Penny"
+		on encounter
+			dialog
+				`Two ships have fallen in on either side of you: a Precentor with its guns run in, and a Long Odds with its dice painted out. "I don't know what I'm doing," says the first captain. "Me neither," says the second. "I'm with whoever's flying the white ones." There is an awkward pause. "Hello," says the first. "Hello," says the second.`
+	on visit
+		dialog `You cannot land on Vesper while the battle is still going on overhead.`
+	on fail
+		set "far: evensong decided"
+		set "far: vesper burned"
+		"far: static" += 2
+		event "far: vesper burned"
+		dialog
+			`You see it from orbit. The islands go up one after another, very small and very bright, like lamps being lit along a road.`
+			`	You do not remember opening the letter. You find it afterward, on the floor of the cockpit. There is a small, neat tick in the corner. "I am so sorry," it says. "It generally goes like this."`
+	on complete
+		set "far: evensong decided"
+		conversation
+			branch sideunread
+				has "far: side unread"
+			branch sidemercy
+				has "far: side mercy"
+			action
+				set "far: vesper held"
+				event "far: vesper holds" 1
+				"reputation: Concordance" += 15
+			`Vesper is still here. All nine islands of it. The ferries are running, eleven minutes late, and people have come down to the jetties just to look at them being late.`
+			`	Achterberg is sitting on a bollard with a blanket around him. "They kept asking me if we were going to win," he says. "And I kept on telling them that I didn't know. And they *held*." He sounds as if he had seen a dog stand up and walk. "Nobody told them to. They just looked at each other. And they held."`
+			`	A long way down the quay, an orderly is laying out the Unread dead in a row. He is putting their dice into their hands.`
+				goto letter
+
+			label sideunread
+			action
+				set "far: vesper opened"
+				set "far: vesper burned"
+				event "far: vesper opened" 1
+				event "far: vesper burned" 1
+				"far: static" += 2
+				"reputation: Unread" += 15
+				"reputation: Concordance" -= 25
+			`Vesper is yours. The barge port is a hole with water in it. No more warm blue bottles will be going to the ice. Four of the islands are still on fire. That was not anybody's plan. A Precentor came down on the first one, with its magazines full, and there was a wind.`
+			`	On the last good jetty, a boy with a pair of dice painted on his jacket is handing out blankets. He has tears running down his face, and does not seem to be aware of it. "We won," he keeps telling people, as he gives them the blankets. "It's all right. We won. Nobody knew that we would."`
+				goto letter
+
+			label sidemercy
+			action
+				set "far: vesper saved"
+				event "far: vesper compact" 1
+				"far: ysa trust" ++
+				"reputation: Vesper Compact" += 50
+				"reputation: Concordance" += 5
+				"reputation: Unread" += 5
+			`Nobody has won. Nobody is quite sure what has happened. What seems to have happened is that a ship from each side turned around, and then another, and then rather a lot of them. And now there are thirty warships sitting on the water in the harbor of Vesper, with their crews on the jetty, not looking at each other, drinking the hospital's tea.`
+			`	The ward sister is four feet eleven, and she has not slept for three days. "They want to know who's in charge," she tells you. "I said that I'd got a bus to meet." She looks at them. "They've started a *committee*," she says, in a tone of deep foreboding.`
+			`	Somebody has hung a pale blue bedsheet from the flagpole on the harbor office. It does not mean anything. People keep stopping to look at it, all the same.`
+
+			label letter
+			`	You walk out to the end of the jetty, and break the seal.`
+			branch read2
+				"far: predicted" == 2
+			branch read3
+				"far: predicted" == 3
+			`	"You will hold the line," it says. "You like a line. With affection."`
+			branch hit miss
+				"far: decided" == 1
+			label read2
+			`	"You will break the lock," it says, "and be surprised by what comes out. With affection."`
+			branch hit miss
+				"far: decided" == 2
+			label read3
+			`	"You will save the ones who cannot thank you," it says. "With affection."`
+			branch hit miss
+				"far: decided" == 3
+
+			label hit
+			action
+				"far: calibration" ++
+			`	There is a tick in the corner.`
+			`	You crumple it up, and throw it as far out as you can. The four old men who are fishing there watch it go. After a while one of them reels in his line, unhooks it, and hands it back to you, politely, dripping.`
+				goto end
+			label miss
+			action
+				"far: surprises" ++
+			`	It is wrong.`
+			`	There is a small mark in the corner, where somebody had begun to make a tick, and had stopped, and had rubbed it out. They have rubbed so hard that the paper has torn.`
+			label end
+			`	Behind you a loudspeaker crackles. You wait for the Voice. But it only breathes for a little while, in and out, in the way that somebody does who has started to say something, and thought better of it.`
+
+
+mission "Far Worlds: The Ninth Place"
+	name "The Ninth Place"
+	description "You have been invited to tea at <destination>. The invitation is written in a round, cheerful hand."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Choir" "The Parlor" "The Quiet House" "Deep Quiet" "Cradle" "The Arbor"
+	destination "The Arbor"
+	clearance
+	priority
+	to offer
+		has "far: evensong decided"
+		not "far: finale"
+	on offer
+		event "far: road to ninefold"
+		conversation
+			`There is an envelope on the pilot's seat. This time it is not sealed.`
+			`	"Dear Captain," it says. "I think that we had better have a talk, you and I. Would you come to tea? It is the garden with the nine chairs. There is a road from Palimpsest. I will explain everything, and I will answer any question that you like, and afterward, if you still want to, you can go home."`
+			`	It is signed with a small, neat hexagon.`
+			branch knows
+				has "far: finch known"
+			`	Ysa takes it from you. She has gone very pale. "I know this hand," she says. "I've had letters in this hand. 'My dear Ysa, I enclose a pair of shoes.'"`
+				goto end
+			label knows
+			`	"He's not even disguising his handwriting any more," says Ysa.`
+			label end
+			`	There is a second envelope, inside the first. Of course there is. It is sealed. "Kindly do not open this until you have given me your answer."`
+			choice
+				`	(Go to the garden.)`
+					accept
+				`	(Let him wait.)`
+					defer
+	on complete
+		conversation "far worlds: the ninth place"
+
+
+conversation "far worlds: the ninth place"
+	action
+		"far: predicted" = 2
+	branch takes begin
+		"far: obeys" >= "far: defies"
+	label takes
+	action
+		"far: predicted" = 1
+
+	label begin
+	branch seen unseen
+		has "far: saw the garden"
+	label unseen
+	`It is a garden, and nobody has pulled a weed here in two hundred years. The trees stand in rings of nine, all in flower. Under the oldest of them there is a round stone table with nine places, and at eight of the places somebody is sitting.`
+	`	They have been there for a very long time. There is a long shinbone, and there a wide barrel of ribs. They did not fall. Whatever happened was so quick that none of them had time to look around.`
+	`	"My colleagues," says the Archivist of Colophon, getting up. "Please don't mind them." He has swept the petals off the table, and brought a cloth. He has put a cup in front of each of the eight, all the same.`
+	branch known
+		has "far: finch open"
+	branch fooled revealed
+		has "far: finch fooled"
+	label seen
+	`He has swept the petals off the table, and brought a cloth. The eight are still sitting in their places. He has put a cup in front of each of them, all the same.`
+	branch known
+		has "far: finch open"
+	branch fooled
+		has "far: finch fooled"
+	label revealed
+	action
+		set "far: finch known"
+	`	Abelard Finch takes off his gloves. There is one joint too many in every finger. "Froid Kim Noor," he says. "I am the ninth of nine. I did the soils. Do forgive me for not saying so earlier. You were so very interesting, and I didn't want to spoil it."`
+		goto sit
+	label fooled
+	`	Abelard Finch takes off his gloves. There is one joint too many in every finger. "Froid Kim Noor," he says. "I expect that this comes as a surprise." You let him see your face be surprised. It is one of the better things that you have done.`
+		goto sit
+	label known
+	`	"I put the milk out," says Froid Kim Noor. "I don't know why. I thought that I ought to, this once."`
+	label sit
+	`	You sit down in the ninth place, with your feet off the ground. Ysa stays standing.`
+	`	"You sent the letters," you say. "These last ones. You're still asking me questions."`
+	`	"I'm nearly finished," he says. "It is called a calibration. You see, when they made a voice out of your answers, they made it out of what you had *already* done. It was a wonderful piece of work, but it was only a portrait. Nobody could say whether it would still be you after everything had changed. So they put it at one end of a door, and you at the other. It had two hundred years of being a god. You had a few months of being frightened. And I sit here in between, and compare." He opens the notebook. "If the two of you still agree, after all that, then it isn't a portrait. It is a *law*. We'd be able to do it with anybody."`
+	branch cal3
+		"far: calibration" >= 2
+	branch cal0
+		"far: calibration" <= 0
+	`	He turns the notebook around so that you can see. It is a column of figures. Some of them have ticks beside them, and some have been crossed out. "It's rather close," he says.`
+		goto plan
+	label cal3
+	`	He turns the notebook around so that you can see. It is a column of figures, page after page, and each of them has a small, neat tick beside it. "You agree," he says, almost in a whisper. "You agree about *everything*."`
+		goto plan
+	label cal0
+	`	He turns the notebook around so that you can see. It is a column of figures, and most of them have been crossed out. Near the bottom of the page his pen has gone right through the paper. "You are being extraordinarily difficult," he says. He does not sound angry. He sounds like someone who is trying not to hope.`
+	label plan
+	choice
+		`	"And what would you do with it?"`
+	`	"There would be a letter," says Froid Kim Noor. "Just a letter, in every kitchen on every world that you have. It would be in their own handwriting. It would tell them what was going to happen. And it would be right. Nobody would ever be made to do anything." He pours. "You have just come from Vesper, Captain. Before that you came from a war. I have looked after eleven worlds for two hundred and twelve years, and there was not a single war until *you* arrived. I'm not being unkind. I would only like you to look at me, and tell me that it's so terrible."`
+	choice
+		`	"There were three hundred people on that dock, on their knees."`
+			goto dock
+		`	"They held a line at Evensong, and nobody had told them to."`
+			goto line
+			to display
+				has "far: vesper held"
+		`	"There's a bedsheet on a flagpole on Vesper. You should go and see it."`
+			goto sheet
+			to display
+				has "far: vesper saved"
+		`	"I don't know. Perhaps it isn't."`
+			goto perhaps
+
+	label dock
+	`	"Yes," he says. "I have never been able to get the knees out of it. I've tried."`
+		goto offer
+	label line
+	`	"I know," he says. "I haven't got anywhere to write that down."`
+		goto offer
+	label sheet
+	action
+		"far: finch trust" ++
+	`	"I did," he says. "I went and stood underneath it for an hour. Nobody could tell me what it meant." He turns his cup around. "I haven't been able to stop thinking about it."`
+		goto offer
+	label perhaps
+	action
+		"far: doubts" ++
+		"far: order" ++
+	`	"No," he says gently. "One doesn't, does one? It is very hard to know."`
+
+	label offer
+	`	He puts something down on the cloth. It is a small rod of dull metal, with a single tooth at the end of it.`
+	`	"That's the key," says the ninth Gardener. "The door at Selvage. It is yours. There isn't any catch. I have got what I need; or else I haven't, and I never shall. You can get up from this table, and go home, and there will be no more letters. All of this will look after itself. It always has." He pushes it across the cloth to you with one long finger. "You never asked for any of this. You were only what was left over. Go home, Captain."`
+	choice
+		`	(Take the key.)`
+			goto take
+		`	(Push it back.)`
+			goto refuse
+		`	(Pick up his cup, and drink his tea.)`
+			goto drink
+
+	label take
+	action
+		"far: decided" = 1
+		"far: obeys" ++
+	`	It is warm. You close your hand around it.`
+	`	Ysa does not say anything. She is looking at you exactly as she did on the first day, on the dock, just before she put her hand over your mouth.`
+		goto letter
+	label refuse
+	action
+		"far: decided" = 2
+		"far: defies" ++
+	`	It makes a small scraping noise. It stops in front of him.`
+	`	"I'll get home," you say. "But not on your ticket."`
+		goto letter
+	label drink
+	action
+		"far: decided" = 3
+		"far: liberty" ++
+		"far: finch trust" ++
+	`	You reach across, and pick up the cup that he has not been drinking from, and drain it. Then you put it back in its saucer, upside down.`
+	`	His pencil has stopped. He looks at the cup. He looks at the notebook. He turns back a page, and then another. "I haven't got a *column* for that," says Froid Kim Noor.`
+
+	label letter
+	`	You take out the second envelope, and open it in front of him.`
+	branch read2
+		"far: predicted" == 2
+	`	"You will take it," it says. "Anybody would. With affection."`
+	branch hit miss
+		"far: decided" == 1
+	label read2
+	`	"You will push it back," it says. "You have never in your life been able to let somebody hold a door for you. With affection."`
+	branch hit miss
+		"far: decided" == 2
+
+	label hit
+	action
+		"far: calibration" ++
+	`	He leans over the table, and makes a tick in the corner. He does it very gently.`
+		goto after
+	label miss
+	action
+		"far: surprises" ++
+	`	You show it to him. He takes a long time to read a very short sentence.`
+	`	"Well," he says. "Well, well." He has forgotten to put his gloves back on. "Do you know, I do believe that I'm frightened? It's been so long. I'd forgotten that it was *cold*."`
+
+	label after
+	branch walk conference
+		"far: decided" == 1
+
+	label walk
+	`	You get up from the table, with the key in your fist.`
+	choice
+		`	(Go home. Now. Leave them to it.)`
+			goto leave
+		`	(No. You are not finished here. Put it down again.)`
+			goto stay
+
+	label leave
+	action
+		set "far: finale"
+		set "far: ending walk away"
+		set "far: done"
+		set "far: way open"
+		event "far: way home" 1
+		"far: ledger" += 2
+	`	"I'm staying," says Ysa.`
+	`	"There's a whole galaxy out there," you say. "There's an ocean on nearly every world. You could see them."`
+	`	"I know. It told me that I'd have liked it." She kisses you on the forehead, as one does with somebody who is going to have an operation. "Go on. You were kind to me, most days. Somebody's got to be here when they start asking what happens next. And I'd like to find out whether I'm any good at saying 'I don't know.'"`
+	`	The ninth Gardener has already started to wash up the cups. When you look back from the gate they are both under the tree, and Ysa has picked up a cloth, and is drying.`
+	`	You will be able to see the door from Selvage. It will take you home. Nobody is going to stop you.`
+		accept
+
+	label stay
+	action
+		"far: defies" ++
+		"far: calibration" --
+	`	You put the key down in the middle of the cloth. He looks at it, and at you, and then at the tick that he has just made. Slowly, he crosses it out.`
+
+	label conference
+	`	You walk down to the gate with Ysa, through the falling petals. There is a comb over your heads, holding all of the doors in the sky shut. There is a sad god in a church with no windows. There are ninety thousand people asleep under the ice, and four million awake, and most of them have no idea.`
+		to display
+			not "far: ithri massacre"
+	`	You walk down to the gate with Ysa, through the falling petals. There is a comb over your heads, holding all of the doors in the sky shut. There is a sad god in a church with no windows, and it is blind. There are four million people out there, and most of them have no idea.`
+		to display
+			has "far: ithri massacre"
+	`	"All right," says Ysa. She does up the top button of her coat. "He thinks that he's asked you his last question. I've got one more. What are *you* going to do?"`
+
+	label choose
+	choice
+		`	"The Voice should stay, and be guarded. But only if they know what it is."`
+			goto harmony
+		`	"It has to stop. I'm going to turn it off."`
+			goto silence
+		`	"We wake the sleepers. All of them."`
+			goto waking
+			to display
+				has "far: solved"
+				has "far: cradle"
+				not "far: ithri massacre"
+		`	"They do whatever my voice tells them to. So I'm going to tell them."`
+			goto dominion
+		`	"He wants it. He'll pay for it. I'm going to sell it to him, and go home."`
+			goto piece
+		`	"I want to write a few letters of my own."`
+			goto flip
+			to display
+				or
+					"far: calibration" <= 1
+					"far: voice trust" >= 4
+				or
+					not "far: stone shown"
+					has "far: finch ally"
+
+	label harmony
+	`	"The Unread will come for it," you say. "So will the Precentor's Hand, now that it has said it isn't sure. If somebody doesn't stand in front of that door there won't be anything left of it by the end of the month."`
+	`	"And we can't get home without it," says Ysa. "It said that it could lift the comb."`
+	`	"That as well."`
+	choice
+		`	"We're going to the Choir."`
+			goto commitharmony
+		`	(Think again.)`
+			goto choose
+	label commitharmony
+	action
+		set "far: finale"
+		set "far: path harmony"
+		"far: order" += 2
+	`	She nods slowly. "When I was nine, I used to pretend that I was guarding it," says Ysa. "I had a broom."`
+		accept
+
+	label silence
+	`	Ysa puts out a hand, and rests it on the gatepost. "Yes," she says, after a while. "I thought that you might say that. It's been so tired."`
+	`	"One tooth out of that comb would open the door at Selvage. He said so himself. The Voice did, too."`
+	choice
+		`	(Fetch the cutting torch.)`
+			goto commitsilence
+		`	(Think again.)`
+			goto choose
+	label commitsilence
+	action
+		set "far: finale"
+		set "far: path silence"
+		set "far: wedge"
+		outfit "Gardener's Wedge" 1
+		"far: liberty" += 2
+		"reputation: Unread" >?= 5
+	`	It takes most of an hour. The metal screams. At the table under the tree, a tall gray figure has put his hands over his ears, but he does not try to stop you. When the tooth comes free it is so cold that it burns, and every door on your ship swings open, all at once.`
+	`	"I want to be the one who tells it," says Ysa. "Please. Let me be the one who says it."`
+		accept
+
+	label waking
+	`	"It would go blind," says Ysa. "It'd be just somebody, in a room." But her face has changed. "They could go to Cradle. They could *see* them."`
+	`	"Can you do it? Can you sing that?"`
+	`	"I've been singing people to sleep all my life," she says. "How hard can it be to do it backward?"`
+	choice
+		`	"We're going back to the ice."`
+			goto commitwaking
+		`	(Think again.)`
+			goto choose
+	label commitwaking
+	action
+		set "far: finale"
+		set "far: path waking"
+		"far: mercy" += 2
+		"far: ysa trust" ++
+	`	Froid Kim Noor has come down the path behind you. He has a cup in each hand. He has obviously heard. "They won't thank you," he says. "Nobody ever thanks you for waking them." And then: "I did the soils on Cradle. I made it as quiet as I could. I should so like to know if it was quiet enough."`
+		accept
+
+	label dominion
+	`	There is a silence.`
+	`	"I sat on a dock for nine years," says Ysa, "waiting for somebody with that voice, who didn't know what they were doing. I thought that would be the best thing that could possibly happen to us." She backs away from you, one step. "Say that you're joking. You do that. You make bad jokes."`
+	choice
+		`	"I'm not joking."`
+			goto commitdominion
+		`	(Think again.)`
+			goto choose
+	label commitdominion
+	action
+		set "far: finale"
+		set "far: path dominion"
+		"far: ambition" += 3
+		"far: ysa trust" -= 3
+	`	You reach up, and unfasten the veil. It has left a mark on your neck. You had stopped noticing the weight of it.`
+	`	You will need somebody who understands what people do when they are frightened. You already have his card. It says "SEY," and nothing else.`
+		accept
+
+	label piece
+	`	"You'd do that," says Ysa. It is not a question. "It asked you to take it home. And you'd do it. You'd put it in a box, and you would carry it out through that door, exactly as they've always wanted. And you'd be *paid*."`
+	choice
+		`	"Yes."`
+			goto commitpiece
+		`	(Think again.)`
+			goto choose
+	label commitpiece
+	action
+		set "far: finale"
+		set "far: path good piece"
+		"far: ledger" += 3
+		"far: ysa trust" -= 5
+	`	"Then I hope it's a lot of money," says Ysa Okoro. She walks away down the road to the landing pad, in her quilted coat, and does not look around. When you get there she has already gone. She has left the good cups.`
+	`	You go back to the table. The ninth Gardener has taken out a clean sheet of paper, and has written down a figure. It has a great many zeros in it. "I did wonder," he says.`
+		accept
+
+	label flip
+	`	Ysa looks at you. Then she looks back up the path, at the tall gray figure rinsing out his cups, in a garden where he has sat and made notes on other people for two hundred years.`
+	`	"He's got a routine," she says slowly. "He gets up at six. He trims the lamps from left to right. He makes one pot at ten and another one at four, and never drinks it. I've known him for nine years." Her eyes have begun to shine. "Nobody's ever asked *him* any questions."`
+	`	"And we know somebody," you say, "who can write a letter in anybody's voice, if it has listened to them for long enough."`
+	branch hasstone flipchoice
+		has "outfit: Unaccounted Stone"
+	label hasstone
+	`	There is a weight in your pocket that you had put there in order to forget about it. A black stone, six-sided, and slightly warm. *What nobody has counted, nobody can expect.*`
+	label flipchoice
+	choice
+		`	"We're going to need a lot of paper."`
+			goto commitflip
+		`	(Think again.)`
+			goto choose
+	label commitflip
+	action
+		set "far: finale"
+		set "far: path flip"
+		"far: defies" += 2
+		"far: ysa trust" ++
+	`	Ysa puts her hand over her mouth. It takes you a moment to realize that she is trying not to laugh. "Oh, that is *terrible*," she says. "Oh, that's the worst thing that I ever heard. Let's do it."`
+		accept

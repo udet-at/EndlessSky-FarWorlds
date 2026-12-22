@@ -1,0 +1,368 @@
+# Far Worlds - planets and stations.
+# Many descriptions change with what the player has done. Conditions are documented in docs/DESIGN.md (spoilers).
+
+planet "The Parlor"
+	attributes "far worlds" "far parlor" station
+	landscape land/station28
+	description "There is no star here. There is a rock, and a door in the rock, and past the door a corridor with a carpet. Someone has gone to a great deal of trouble to make the light warm. The treads of the staircase have been built for human feet, but whoever built them had only ever read about knees."
+	description "	At the end of the corridor is a room with a table in it. The air smells of wet chalk."
+	port "Waiting Room"
+		recharges all
+		description "There is a bench, a fuel line that fits your ship exactly, and a framed watercolor of the town where you grew up. The painting is very good. It shows the street as it looked on a day when nobody was there to paint it."
+	security 0
+
+planet "Selvage Light"
+	attributes "far worlds" "far verge" station outfitters shipping
+	landscape land/station22
+	description "Selvage is the word for the edge of a piece of cloth, the part that is woven back on itself so that the rest will not unravel. Selvage Light is a lamp the size of a cathedral, bolted to a ring of docks at the place where the Far Worlds stop. Beyond it there is nothing at all. The people here face inward when they eat."
+	description "	Until you arrived, nobody had come from outside in eleven years. Before that, nobody had come from outside in anyone's lifetime."
+		to display
+			not "far: way open"
+	description "	A wormhole now hangs a short burn from the docks, bright as a coin at the bottom of a well. The lamplighters have already set a tenth beacon beside it. They argue every evening about whether it marks a way out or a way in."
+		to display
+			has "far: way open"
+	spaceport "The docks are clean, slow, and lit in amber. Lamplighters in quilted coats trade rope, tea, and gossip that they are careful to describe as 'only what I saw.' Out here, saying what will happen is considered bad manners. Saying what the Voice says will happen is considered worse."
+	spaceport "	Every bench in the waiting hall faces the great window. You ask a woman why. 'In case,' she says."
+		to display
+			not "far: way open"
+	spaceport "	Every bench in the waiting hall faces the great window, and for the first time in two hundred years there is something in it to look at."
+		to display
+			has "far: way open"
+	shipyard "Far Verge Ships"
+	outfitter "Far Common Outfits"
+	bribe 0
+	security .1
+
+planet "Cairn"
+	attributes "far worlds" "far verge" farming textiles
+	landscape land/hills10
+	description "Cairn is moor and drizzle and stacked stone. The first settlers lost so many people in the fog that they began to pile up rocks along the paths, one for each person who came home. There are now some forty million rocks. A traveler is expected to add one."
+	description "	The Concordance has never held Cairn. It has offered, politely, about once a decade. On each occasion the elders asked to see tomorrow's weather in writing, waited a day, and then sent it back with corrections."
+	description "	Lately there are two kinds of cairn on the high road. The new kind is built with a hole through the middle, so that the wind makes a sound in it. It is meant to be your voice. The likeness is unpleasantly good."
+		to display
+			"far: static" >= 6
+			not "far: ending dominion"
+	spaceport "Half the market is wool and the other half is people pretending to be interested in wool. This is the last port where a pilgrim can change their mind before the road to Canticle, and there is a chalkboard by the fuel pumps with a running tally of how many of them do. Today it says eleven. Yesterday it said nine."
+	spaceport "	A crier stands on an upturned crate, selling what she calls yesterday's news, today. Business is brisk. After two centuries of being told what is going to happen, people find it restful."
+	shipyard "Far Verge Ships"
+	bribe 0
+	security .1
+
+planet "Lantern"
+	attributes "far worlds" "far verge" mining "far hungry"
+	landscape land/hills1
+	description "Lantern is a mining town that somebody attached to a planet. The only things that grow are the slag heaps. Every mouthful of food has to be flown in from Tillage, by way of three customs posts and one commodities exchange, and at each of those four stops it gets a little smaller and a little dearer."
+	description "	The town is named for its headframe lamps, one for each shaft. They are put out when a shaft closes, and also when somebody dies in one."
+	description "	You count the lamps on the way down. Then you count them again, because they cannot all be out. The streets are swept and very quiet. There is a queue outside the granary, although the granary has been empty for a month. It is a place to stand with other people."
+		to display
+			has "far: famine"
+	description "	The granary doors are standing open and there is a smell of bread that you can taste from the landing pad. Someone has painted a name over the lintel. They have spelled it wrong, but it is yours."
+		to display
+			has "far: fed lantern"
+	spaceport "Everything on sale here has been repaired at least once. Prices are chalked up in the morning and rubbed out by noon. Children play a game with three dice that seems to have no rules, until you realize that it is how the families on Shaft Row decide who eats first."
+		to display
+			not "far: fed lantern"
+	spaceport "Everything on sale here has been repaired at least once, and for the first time in a long while there are onions. Children play a game with three dice. You ask what they are playing for. 'Nothing,' says a girl, astonished at the question. 'It's a game.'"
+		to display
+			has "far: fed lantern"
+	bribe 0
+	security 0
+
+planet "Colophon"
+	attributes "far worlds" "far verge" research "far library"
+	landscape land/valley1
+	description "A palimpsest is a page that has been scraped clean and written on again. Colophon is the archive that somebody put on a world of white cliffs, on the theory that chalk is where writing goes in the end. There are nineteen kilometers of shelves cut into the rock. The Concordance pays for the roof, and in return the archivists have agreed not to volunteer anything."
+	description "	The air is dry and smells of paper, dust, and wet chalk."
+	description "	The upper reading room is shut. A handwritten card says that the Archivist is no longer with us. It does not go into detail."
+		to display
+			or
+				has "far: finch gone"
+				has "far: finch dead"
+	spaceport "The port is one long hall with green lamps. There are no advertisements. A sign asks you to speak softly, and under it somebody has added in pencil: OR NOT AT ALL."
+	spaceport "	The staircases are the only uncomfortable thing about the place. The treads are a hand's breadth too high, and every visitor stumbles on the third step. The regulars will tell you that you stop noticing."
+	bribe 0
+	security .2
+
+planet "The Exchange"
+	attributes "far worlds" "far exchange" station trade "far market"
+	landscape land/station11
+	description "In a country where the future is read aloud every morning, the only thing left to trade is the few minutes before everybody else hears it. The Exchange is built around those minutes. It is a cylinder three kilometers long. The trading floor lines the whole inner surface, so that the brokers opposite are standing on your sky and can read your lips from there with a good glass."
+	description "	Nobody raises their voice. There are eleven kinds of silence on the floor, and each of them is a bid."
+	description "	Since the towers went quiet the brokers have had to guess like anyone else. Two of the great houses have closed. A third has hired a woman who reads tea leaves, and has quietly outperformed the rest."
+		to display
+			or
+				has "far: ending silence"
+				has "far: ending waking"
+				has "far: ending flip"
+	spaceport "You are weighed, scanned, and given a small green ticket with a number on it. The number is what the Exchange thinks you are worth today. A man beside you looks at his own ticket and sits down on his suitcase."
+	spaceport "	There are thirty-one restaurants. In every one of them, the table by the door is kept for people who would like to be noticed, and the table by the kitchen is kept for people who would like to notice them."
+	shipyard "Far Exchange Ships"
+	outfitter "Far Common Outfits"
+	outfitter "Far Exchange Outfits"
+	bribe 0.02
+	security .4
+
+planet "Contango"
+	attributes "far worlds" "far exchange" manufacturing "far market"
+	landscape land/water20
+	description "All of the oceans of Contango are the same shallow gray, and all of them are lined with warehouses. This is where things wait. Grain waits here to be worth more. Medicine waits. There is a building on the northern shore that has been full of violins for sixty years."
+	description "	The people are friendly and tired. They know the exact contents of every shed, and they are paid well not to think about it on the way home."
+	description "	A line of soldiers from the Exchange stands along the grain wharves with their backs to the grain. A good deal of glass has been broken recently. Someone has written LANTERN on the harbor wall, once every ten meters, for two kilometers."
+		to display
+			has "far: famine"
+	spaceport "The port authority sells maps of the warehouses, with prices. A brass clock above the concourse counts down to something. You ask three people what it is, and get three different answers and the same small apologetic smile."
+	outfitter "Far Common Outfits"
+	bribe 0.02
+	security .3
+
+planet "Forfeit"
+	attributes "far worlds" "far exchange" mining prison
+	landscape land/lava8
+	description "Debt in the Exchange does not expire. It is folded, packaged, sold, and finally sent to Forfeit, where it is worked off in the sulfur fields at a rate that has been calculated with great care. Nobody on Forfeit is a prisoner. The word is used on a sign at the gate, twice, in the sentence explaining that they are not."
+	description "	The sunsets are spectacular. That is on the sign as well."
+	spaceport "The arrivals hall is comfortable, air-conditioned, and designed so that visitors never have to look at a window. A clerk with a kind face offers you a brochure. The typical bond is eleven years. The brochure is careful to say 'typical.'"
+	bribe 0.02
+	security .5
+
+planet "Tillage"
+	attributes "far worlds" "concordance" farming
+	landscape land/fields5
+	description "Tillage feeds eleven worlds, and until quite recently it did so without ever having had a bad year. The Voice named the planting days. The Voice named the frosts. In two centuries nobody here has had to learn what a farmer does when the farmer is wrong."
+	description "	The barns are painted white, and each has a line from a Reading over the door. The one nearest the port says: NO ONE IS LEFT ON THE DOCK."
+		to display
+			has "far: echo shepherd"
+	description "	The barns are painted white, and each has a line from a Reading over the door. The one nearest the port says: WHAT IS COUNTED IS KEPT."
+		to display
+			has "far: echo auditor"
+	description "	The barns are painted white, and each has a line from a Reading over the door. The one nearest the port says: ROLL, THEN SOW."
+		to display
+			has "far: echo gambler"
+	description "	Some of the barns have been repainted. The new lettering is less even, and there is a good deal more of it. It is weather notes: dates, guesses, crossings-out. In one corner somebody has written WE WERE WRONG ABOUT THE BEANS, and underlined it twice, with what looks very much like joy."
+		to display
+			or
+				has "far: ending silence"
+				has "far: ending waking"
+				has "far: ending flip"
+	spaceport "Grain elevators, cicadas, and a loudspeaker on a pole. Every morning at six the loudspeaker used to tell the farmers what the day would do. There is still a small crowd at six, holding coffee, looking up."
+	spaceport "	You catch yourself holding your breath each time it crackles. The voice on the recording is yours."
+		to display
+			not "far: ending silence"
+			not "far: ending waking"
+			not "far: ending flip"
+	bribe 0
+	security .2
+
+planet "Canticle"
+	attributes "far worlds" "concordance" "concordance core" urban religious "far capital"
+	landscape land/forest16
+	description "Canticle is the most beautiful city you have ever seen, and it took you a while to work out why it made your skin crawl. Nothing in it was ever a mistake. No street was dug up twice. No bridge goes where nobody wanted to go. It was read aloud, stone by stone, over two hundred years, and then it was built exactly as read."
+	description "	There are four hundred and nine bell towers. They do not have bells. At dawn and dusk they speak. The words are different every day. The voice is not: a little rough, a little amused, a pause before the important noun. You have heard it on every recording of yourself that you ever hated."
+		to display
+			not "far: ending silence"
+			not "far: ending waking"
+			not "far: ending flip"
+			not "far: ending good piece"
+	description "	There are four hundred and nine bell towers, and they are silent. In the first week, people stood under them at dawn and wept. In the second week somebody brought a trumpet."
+		to display
+			or
+				has "far: ending silence"
+				has "far: ending waking"
+				has "far: ending flip"
+				has "far: ending good piece"
+	description "	New banners hang from the towers. They do not carry the old open circle. They carry a drawing of your face, by somebody who has never seen it, and who was plainly very frightened of getting it wrong."
+		to display
+			has "far: ending dominion"
+	spaceport "Pilgrims sleep in rows on the warm stone, each with a slip of paper in one hand. Everybody is allowed one question. The Proctors walk between the rows and tuck in blankets. It is hard to find anybody who is unhappy, and after an hour or so you notice that you have been looking."
+	spaceport "	Somebody has scratched a line into the base of the fountain with a nail: WHO ASKED?"
+		to display
+			"far: static" >= 5
+	spaceport "	There is an empty plinth where the statue of the High Cantor used to be. Nobody seems to know who took it down. Nobody foresaw it, at any rate, and people come to look at the plinth as if it were a new kind of animal."
+		to display
+			or
+				has "far: dahl exposed"
+				has "far: dahl broadcast"
+	shipyard "Far Concordance Ships"
+	outfitter "Far Common Outfits"
+	outfitter "Far Concordance Outfits"
+	"required reputation" -10
+	bribe 0
+	security .6
+
+planet "Vesper"
+	attributes "far worlds" "concordance" fishing medical "far hospital"
+	landscape land/sea1
+	description "Vesper is islands, ferries, and hospitals. The Concordance sends its sick here because the air is mild and because the Voice said to. The ferries run to the minute. On the jetties, old men fish with great seriousness for something that nobody has caught in living memory. The Voice was once asked about it, and answered only: 'Let them.'"
+		to display
+			not "far: vesper burned"
+	description "Vesper was islands, ferries, and hospitals. There are fewer of each now. From orbit the burned places on the archipelago look like punctuation. On the largest jetty that is still standing, four old men are fishing. They do not look up as you pass over. There used to be nine."
+		to display
+			has "far: vesper burned"
+	description "	There is a flag on the harbor office that you have not seen before: a pale blue square with nothing on it. It was put to a vote. They are still discussing what should go in the middle, and it has become clear that nobody really wants to stop."
+		to display
+			or
+				has "far: vesper saved"
+				has "far: ending waking"
+	spaceport "The arrivals hall is full of people on crutches and the people who love them. Nurses in gray coats move through the crowd at exactly the pace of the slowest patient. A ferry horn sounds. Everyone looks at a clock, and everyone smiles, because it was on time."
+	spaceport "	If you put your ear to the railings on the seaward side you can hear something under the noise of the waves. It is very low and very slow. The nurses call it the Undersong. They will tell you that it is pipes."
+	outfitter "Far Common Outfits"
+	bribe 0
+	security .3
+
+planet "Tenor Yards"
+	attributes "far worlds" "concordance" station shipbuilding
+	landscape land/station59
+	description "The ships of the Concordance are built here, to drawings that were dictated aloud. The master shipwrights have a saying: measure once. In two hundred years there was never any need to measure twice."
+		to display
+			not "far: yards bombed"
+	description "The dry docks of Tenor Yards have been opened to space along a third of their length. The edges of the metal curl outward, like petals. Work goes on in what is left. The shipwrights have taken to measuring everything twice, and they do it without speaking to one another."
+		to display
+			has "far: yards bombed"
+	description "	Beside the main lock there is a steel plate with thirty-eight names on it. There is room at the bottom for more."
+		to display
+			has "far: yards bombed"
+	spaceport "The mess hall seats two thousand and is never quiet. Riveters, tuners and pipe fitters sit according to the note that their trade is supposed to hum. The tuners will explain, at length, that a hull is only a bell that has been talked out of ringing."
+		to display
+			not "far: yards bombed"
+	spaceport "The mess hall seats two thousand. At the tables nearest the door the places are laid and nobody sits down. Your boots sound very loud."
+		to display
+			has "far: yards bombed"
+	shipyard "Far Concordance Ships"
+	outfitter "Far Concordance Outfits"
+	bribe 0
+	security .7
+
+planet "The Quiet House"
+	attributes "far worlds" "concordance" "far quiet house"
+	landscape land/snow15
+	description "The Quiet House is warm. There are quilts. It stands on the edge of a snowfield, and it is where the Concordance takes care of the people whom the Readings never mention: the ones who were not foreseen. Nobody here is called a prisoner. They are called guests, and every guest has a room, a window, and somebody to sit with them, always, day and night, without exception."
+		to display
+			not "far: quiet house open"
+			has "far: echo shepherd"
+	description "The Quiet House is a registry. It stands on the edge of a snowfield, and it holds the people whom the Readings never mention: the ones who do not add up. Each of them is interviewed once a day, for as long as they live, by clerks who are looking for the error. The interviews are courteous. The files take up more room than the people."
+		to display
+			not "far: quiet house open"
+			has "far: echo auditor"
+	description "The Quiet House is run by lottery. It stands on the edge of a snowfield, and it holds the people whom the Readings never mention: the ones on whom nobody could give you odds. Once a year a number is drawn, and one guest walks out of the gate with a coat and a ticket. The Voice arranged it this way. It is said to have thought that this was kind."
+		to display
+			not "far: quiet house open"
+			has "far: echo gambler"
+	description "The gates of the Quiet House have been taken off their hinges and laid flat across the ditch to make a bridge. Most of the people who lived here have gone. Some have come back, on their own, with a suitcase and a slightly defiant expression, because the library is good and the snow is beautiful, and because nobody is making them."
+		to display
+			has "far: quiet house open"
+	spaceport "There is one landing pad, one road, and one gate. The warden meets every ship in person and offers the pilot soup. It is excellent soup. You have the impression that the warden would like you to know how good the soup is."
+		to display
+			not "far: quiet house open"
+	spaceport "There is one landing pad and one road. Someone has hung a hand-painted sign where the gate used to be. It says NOT A HOUSE, and below it, in a different hand: NOT THAT QUIET EITHER."
+		to display
+			has "far: quiet house open"
+	bribe 0
+	security .5
+
+planet "The Choir"
+	attributes "far worlds" "choir" station "far inner"
+	landscape land/station30
+	description "A dish forty kilometers wide faces the ice moon next door, and it is not listening to the stars. At the focus hangs a building with no windows. Inside there is a nave, and pipes, and a light at the far end. The floor has been worn into a shallow groove by two centuries of people walking up to that light and then backing away from it."
+		to display
+			not "far: choir empty"
+	description "A dish forty kilometers wide faces the ice moon next door. The building at its focus has no windows and, now, no light. Somebody has left the great doors open. The nave has begun to fill up with birds, and nobody has the least idea how they got here."
+		to display
+			has "far: choir empty"
+	port "Pilgrims' Stair"
+		recharges all
+		services "offers missions"
+		description "There is water, and fuel, and a stone bench. On the wall beside the inner door, eleven generations of High Cantors have each written the first thing that the Voice ever said to them. Most of them wrote some form of 'Come in.' One of them wrote 'Mind the step.'"
+	security 0
+	bribe 0
+
+planet "Deep Quiet"
+	attributes "far worlds" "ithri space" "far ocean"
+	landscape land/snow39
+	description "The ice is eleven kilometers thick, blue, and never still. Underneath is an ocean that has not seen a star since before there were eyes. The Ithri live there. Living may not be the word: for two hundred years nearly all of them have been asleep, forty thousand to a chamber, dreaming in rows. What they have been dreaming is arithmetic."
+		to display
+			not "far: ithri massacre"
+			not "far: ending waking"
+	description "The ice is eleven kilometers thick and has begun to go gray. There is an ocean underneath, and it is silent. You had not understood, the first time, that what you were hearing was not the sea."
+		to display
+			has "far: ithri massacre"
+	description "The ice is full of light. It comes from underneath, in slow green sheets, and it is in time with something. The Ithri are awake. There are ninety thousand of them, and they have two hundred years of things to say to one another, and they are saying all of it at once."
+		to display
+			has "far: ending waking"
+	port "The Undersong"
+		recharges all
+		services "offers missions"
+		description "A shaft of clear ice goes down further than your lights. Where it meets the water there is a ledge, warm as skin, and just wide enough for one human being to sit with their feet hanging over the edge. It is worn smooth. You wonder who else has sat here."
+	security 0
+	bribe 0
+
+planet "Cradle"
+	attributes "far worlds" "ithri space" "far ocean" "far cradle"
+	landscape land/water13
+	description "A sea so shallow that you could walk across it, under a sky with no moons to pull it about. Nothing here makes a sound. All over the bottom, as far as you can see, there are shallow bowls in the sand, each about the size of a cupped pair of hands, and every one of them is empty."
+		to display
+			not "far: cradle"
+	description "A sea so shallow that you could walk across it, although you would have to be careful where you put your feet. All over the bottom there are shallow bowls in the sand, and in some of them, now, there is something that glows faintly when your shadow crosses it."
+		to display
+			has "far: cradle"
+			not "far: ending waking"
+	description "A sea so shallow that you could walk across it, and so loud that you can hear it from orbit. They are very small. They have discovered that if they all slap the water at the same moment it makes a noise. They have been doing this for eleven days."
+		to display
+			has "far: cradle"
+			has "far: ending waking"
+	port "The Shallows"
+		recharges all
+		services "offers missions"
+		description "Your landing gear stands in water up to the first joint. There is no wind. When you hold your breath you can hear your own blood, and after a while you start, without meaning to, to hum."
+	security 0
+	bribe 0
+
+planet "The Arbor"
+	attributes "far worlds" "gardeners" "far inner"
+	landscape land/garden1
+	description "A garden, two hundred years after the last time anyone pulled a weed. The trees were planted in rings of nine, and they have never stopped flowering, because nobody ever told them that they could. The petals are knee-deep. Under them there are paving stones, and under the oldest tree there is a round table with nine places."
+	description "	Above the garden gate is a lintel of dull metal, and a row of long teeth is set into it like the teeth of a comb. One is missing."
+		to display
+			has "far: wedge"
+	port "Garden Gate"
+		recharges all
+		services "offers missions"
+		description "A spring fills a basin beside the gate. There is a cup on a chain. The cup hangs at the height of your shoulder, and the chain is long enough for someone whose arms were half as long again as yours."
+	security 0
+	bribe 0
+
+planet "Whim"
+	attributes "far worlds" "unread space" "pirate" "far free port"
+	landscape land/sea5
+	description "It rains on Whim when it feels like it. This is a boast. The Unread picked the one world in the Far Worlds whose weather even the Voice got wrong, and built a city there out of ship hulls, stilts, and spite. Streets are renumbered every month, by lot. Nobody has ever been able to assassinate anybody, because nobody can find the house."
+	description "	Every door has a nail beside it, and from every nail hangs a pair of dice. You are supposed to roll before you go out. If you roll a one, you go somewhere else."
+	description "	The rain has been steady for three days and there are lamps in the windows. Somebody has stopped renumbering the streets. When you ask why, they shrug. 'Got nobody left to hide from,' they say, and they do not look happy about it at all."
+		to display
+			or
+				has "far: ending silence"
+				has "far: ending waking"
+				has "far: ending flip"
+	spaceport "There is no traffic control. There is a woman with a flare gun and a deck of cards. The landing fees are decided by a wheel. The food is wonderful or it is terrible, and the menu will not say which."
+	spaceport "	In a corner of the bar, very young pilots are practicing how to be unpredictable. They all do it in the same way."
+	shipyard "Far Unread Ships"
+	outfitter "Far Common Outfits"
+	outfitter "Far Unread Outfits"
+	bribe 0
+	security 0
+
+planet "Sixpence"
+	attributes "far worlds" "unread space" "pirate" station "far hideout"
+	landscape land/station50
+	description "Sixpence is a hollow rock on a string of other rocks, and the Unread would very much like you to believe that it is one of forty bases. It is the only one. The war room is an old ore crusher. There is a table made out of a door, a map with nothing marked on it, and a chair that nobody except Quill sits in."
+	spaceport "Hammocks, welding smoke, and an oil drum full of dice. A blackboard lists the operations for the week. They have been numbered one to six, and beside each number somebody has written what will happen if it comes up. Number four is always 'go and have a swim.'"
+	outfitter "Far Unread Outfits"
+	bribe 0
+	security 0
+
+planet "Far Door"
+	wormhole "Far Door"
+	description "It is a door."
+
+wormhole "Far Door"
+	"display name" "The Door"
+	mappable
+	link "The Table" "Selvage"
+	color "map wormhole"

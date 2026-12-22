@@ -1,0 +1,802 @@
+# Far Worlds - star systems. See docs/ for the story map (spoilers).
+
+galaxy "far worlds stave"
+	pos 3590 -1740
+	sprite "ui/far worlds galaxy"
+
+galaxy "label far worlds"
+	pos 3440 -2030
+	sprite "label/far worlds"
+
+system "Selvage"
+	pos 3400 -1700
+	government "Far Verge"
+	attributes "far worlds" "far verge"
+	arrival 600
+	belt 1119
+	haze _menu/haze-blackbody
+	link "Cairnhold"
+	link "Low Lantern"
+	asteroids "small rock" 16 4.050
+	asteroids "medium rock" 11 3.988
+	asteroids "large rock" 17 1.801
+	asteroids "small metal" 17 2.598
+	asteroids "medium metal" 26 3.665
+	minables titanium 13 3.735
+	minables lead 4 3.893
+	minables aluminum 3 2.729
+	trade Clothing 310
+	trade Electronics 765
+	trade Equipment 552
+	trade Food 462
+	trade "Heavy Metals" 969
+	trade Industrial 696
+	trade "Luxury Goods" 1189
+	trade Medical 775
+	trade Metal 365
+	trade Plastic 368
+	fleet "Far Verge Small" 1400
+	fleet "Concordance Small" 5000
+	object
+		sprite star/k8
+	object
+		sprite planet/rock4
+		distance 238.90
+	object "Far Door"
+		distance 1748.67
+	object "Selvage Light"
+		sprite planet/station-outpost-a2
+		distance 612.98
+	object
+		sprite planet/gas9
+		distance 1418.97
+		object
+			sprite planet/ice4-b
+			distance 230
+		object
+			sprite planet/rhea-b
+			distance 310
+
+system "Cairnhold"
+	pos 3474 -1738
+	government "Far Verge"
+	attributes "far worlds" "far verge"
+	arrival 600
+	belt 1408
+	link "Selvage"
+	link "Low Lantern"
+	link "Palimpsest"
+	link "Tally"
+	asteroids "small rock" 6 1.905
+	asteroids "medium rock" 13 2.358
+	asteroids "large rock" 3 2.187
+	asteroids "small metal" 19 1.863
+	asteroids "medium metal" 22 4.215
+	minables aluminum 14 1.565
+	minables titanium 2 4.231
+	minables lead 5 3.756
+	trade Clothing 274
+	trade Electronics 807
+	trade Equipment 539
+	trade Food 334
+	trade "Heavy Metals" 947
+	trade Industrial 755
+	trade "Luxury Goods" 1239
+	trade Medical 652
+	trade Metal 303
+	trade Plastic 404
+	fleet "Far Verge Small" 900
+	fleet "Far Exchange Traders" 2400
+	fleet "Far Unread Raiders" 9000
+	fleet "Concordance Small" 3200
+	object
+		sprite star/g8
+	object
+		sprite planet/desert6-b
+		distance 262.91
+	object "Cairn"
+		sprite planet/forest3
+		distance 591.82
+		object
+			sprite planet/luna-b
+			distance 170
+	object
+		sprite planet/gas2
+		distance 1339.11
+		object
+			sprite planet/callisto-b
+			distance 240
+
+system "Low Lantern"
+	pos 3458 -1646
+	government "Far Verge"
+	attributes "far worlds" "far verge"
+	arrival 600
+	belt 1319
+	haze _menu/haze-yellow
+	link "Selvage"
+	link "Cairnhold"
+	link "Caprice"
+	asteroids "small rock" 2 2.062
+	asteroids "medium rock" 22 2.491
+	asteroids "large rock" 14 2.894
+	asteroids "small metal" 3 4.034
+	asteroids "medium metal" 12 1.785
+	minables aluminum 14 4.028
+	minables tungsten 11 2.047
+	minables silver 10 2.957
+	trade Clothing 236
+	trade Electronics 759
+	trade Equipment 554
+	trade Food 690
+	trade "Heavy Metals" 934
+	trade Industrial 748
+	trade "Luxury Goods" 1350
+	trade Medical 803
+	trade Metal 376
+	trade Plastic 367
+	fleet "Far Verge Small" 900
+	fleet "Far Exchange Traders" 2400
+	fleet "Far Unread Raiders" 9000
+	object
+		sprite star/m0
+	object "Lantern"
+		sprite planet/desert2
+		distance 332.70
+	object
+		sprite planet/dust3
+		distance 620.07
+	object
+		sprite planet/gas14
+		distance 1182.16
+		object
+			sprite planet/tethys-b
+			distance 210
+
+system "Palimpsest"
+	pos 3532 -1812
+	government "Far Verge"
+	attributes "far worlds" "far verge"
+	arrival 900
+	belt 1530
+	haze _menu/haze-67
+	link "Cairnhold"
+	asteroids "small rock" 22 4.096
+	asteroids "medium rock" 16 3.466
+	asteroids "large rock" 1 2.165
+	asteroids "small metal" 12 3.771
+	asteroids "medium metal" 23 3.180
+	minables copper 6 2.352
+	minables tungsten 2 4.412
+	minables iron 13 2.509
+	trade Clothing 325
+	trade Electronics 754
+	trade Equipment 513
+	trade Food 346
+	trade "Heavy Metals" 982
+	trade Industrial 712
+	trade "Luxury Goods" 1127
+	trade Medical 663
+	trade Metal 375
+	trade Plastic 413
+	fleet "Far Verge Small" 1800
+	fleet "Concordance Small" 2600
+	object
+		sprite star/f8
+	object
+		sprite planet/mercury-b
+		distance 210.34
+	object "Colophon"
+		sprite planet/desert10
+		distance 721.21
+	object
+		sprite planet/gas7
+		distance 1650.73
+		object
+			sprite planet/europa-b
+			distance 220
+		object
+			sprite planet/miranda-b
+			distance 290
+
+system "Tally"
+	pos 3552 -1718
+	government "Far Exchange"
+	attributes "far worlds" "far exchange"
+	arrival 600
+	belt 1441
+	link "Cairnhold"
+	link "Margin"
+	link "Plainsong"
+	asteroids "small rock" 12 2.964
+	asteroids "medium rock" 4 2.125
+	asteroids "large rock" 15 1.705
+	asteroids "small metal" 21 2.156
+	asteroids "medium metal" 16 3.765
+	minables titanium 6 3.636
+	minables lead 8 4.315
+	minables tungsten 5 3.749
+	trade Clothing 307
+	trade Electronics 760
+	trade Equipment 530
+	trade Food 390
+	trade "Heavy Metals" 885
+	trade Industrial 728
+	trade "Luxury Goods" 1147
+	trade Medical 689
+	trade Metal 417
+	trade Plastic 422
+	fleet "Far Exchange Traders" 500
+	fleet "Far Exchange Guard" 1500
+	fleet "Far Verge Small" 2200
+	fleet "Concordance Small" 3000
+	object
+		sprite star/g3
+	object
+		sprite planet/lava2-b
+		distance 190.82
+	object "The Exchange"
+		sprite planet/station-cylinder-a0
+		distance 560.05
+	object
+		sprite planet/gas11
+		distance 1503.96
+		object
+			sprite planet/ganymede-b
+			distance 260
+
+system "Margin"
+	pos 3592 -1648
+	government "Far Exchange"
+	attributes "far worlds" "far exchange"
+	arrival 900
+	belt 1720
+	haze _menu/haze-133
+	link "Tally"
+	link "Arrears"
+	link "Plainsong"
+	asteroids "small rock" 2 3.881
+	asteroids "medium rock" 5 2.250
+	asteroids "large rock" 5 4.447
+	asteroids "small metal" 9 2.123
+	asteroids "medium metal" 11 2.776
+	minables silicon 13 1.732
+	minables copper 10 4.331
+	minables titanium 10 2.427
+	trade Clothing 346
+	trade Electronics 763
+	trade Equipment 546
+	trade Food 479
+	trade "Heavy Metals" 939
+	trade Industrial 702
+	trade "Luxury Goods" 1380
+	trade Medical 707
+	trade Metal 405
+	trade Plastic 355
+	fleet "Far Exchange Traders" 700
+	fleet "Far Exchange Guard" 1300
+	object
+		sprite star/a5
+	object
+		sprite planet/rock9-b
+		distance 329.33
+	object "Contango"
+		sprite planet/ocean4
+		distance 1050.15
+		object
+			sprite planet/dust6-b
+			distance 190
+	object
+		sprite planet/gas4-b
+		distance 2100.22
+
+system "Arrears"
+	pos 3568 -1576
+	government "Far Exchange"
+	attributes "far worlds" "far exchange"
+	arrival 600
+	belt 1828
+	haze _menu/haze-red
+	link "Margin"
+	asteroids "small rock" 20 3.082
+	asteroids "medium rock" 15 3.393
+	asteroids "large rock" 14 4.091
+	asteroids "small metal" 2 2.310
+	asteroids "medium metal" 13 2.670
+	minables titanium 14 2.194
+	minables lead 13 1.888
+	minables copper 10 3.189
+	trade Clothing 313
+	trade Electronics 736
+	trade Equipment 662
+	trade Food 519
+	trade "Heavy Metals" 706
+	trade Industrial 703
+	trade "Luxury Goods" 1224
+	trade Medical 863
+	trade Metal 277
+	trade Plastic 385
+	fleet "Far Exchange Traders" 1300
+	fleet "Far Exchange Guard" 1100
+	fleet "Far Unread Raiders" 5000
+	object
+		sprite star/k5
+	object "Forfeit"
+		sprite planet/lava4
+		distance 283.10
+	object
+		sprite planet/rock15
+		distance 517.13
+	object
+		sprite planet/gas16-b
+		distance 1097.38
+		object
+			sprite planet/io-b
+			distance 190
+
+system "Plainsong"
+	pos 3632 -1734
+	government "Concordance"
+	attributes "far worlds" "concordance"
+	arrival 600
+	belt 1888
+	link "Tally"
+	link "Margin"
+	link "Antiphon"
+	asteroids "small rock" 11 4.245
+	asteroids "medium rock" 4 2.655
+	asteroids "large rock" 20 4.340
+	asteroids "small metal" 12 3.688
+	asteroids "medium metal" 3 2.488
+	minables lead 7 2.495
+	minables tungsten 5 3.179
+	minables silicon 6 1.848
+	trade Clothing 212
+	trade Electronics 788
+	trade Equipment 648
+	trade Food 185
+	trade "Heavy Metals" 988
+	trade Industrial 689
+	trade "Luxury Goods" 1223
+	trade Medical 702
+	trade Metal 392
+	trade Plastic 369
+	fleet "Concordance Small" 700
+	fleet "Concordance Large" 2600
+	fleet "Concordance Almoners" 1400
+	fleet "Far Pilgrims" 2200
+	fleet "Far Exchange Traders" 1500
+	object
+		sprite star/g0
+	object
+		sprite planet/desert8-b
+		distance 296.74
+	object "Tillage"
+		sprite planet/forest5
+		distance 756.28
+		object
+			sprite planet/luna
+			distance 190
+	object
+		sprite planet/gas13
+		distance 1720.06
+		object
+			sprite planet/titan-b
+			distance 250
+		object
+			sprite planet/oberon-b
+			distance 330
+
+system "Antiphon"
+	pos 3702 -1772
+	government "Concordance"
+	attributes "far worlds" "concordance" "concordance core"
+	arrival 900
+	belt 1878
+	link "Plainsong"
+	link "Evensong"
+	link "Responsory"
+	asteroids "small rock" 21 4.264
+	asteroids "medium rock" 7 3.075
+	asteroids "large rock" 12 2.079
+	asteroids "small metal" 14 2.843
+	asteroids "medium metal" 24 2.104
+	minables silicon 4 2.296
+	minables aluminum 4 1.884
+	minables iron 13 1.841
+	trade Clothing 267
+	trade Electronics 648
+	trade Equipment 533
+	trade Food 337
+	trade "Heavy Metals" 992
+	trade Industrial 723
+	trade "Luxury Goods" 1374
+	trade Medical 696
+	trade Metal 489
+	trade Plastic 400
+	fleet "Concordance Small" 700
+	fleet "Concordance Large" 2600
+	fleet "Concordance Almoners" 1400
+	fleet "Far Pilgrims" 2200
+	fleet "Concordance Large" 1500
+	fleet "Far Exchange Traders" 1800
+	object
+		sprite star/f5
+	object
+		sprite planet/lava1-b
+		distance 246.79
+	object "Canticle"
+		sprite planet/earth-b
+		distance 932.65
+		object
+			sprite planet/rock1-b
+			distance 180
+	object
+		sprite planet/gas1
+		distance 2003.54
+		object
+			sprite planet/callisto
+			distance 260
+
+system "Evensong"
+	pos 3734 -1852
+	government "Concordance"
+	attributes "far worlds" "concordance" "concordance core"
+	arrival 600
+	belt 1304
+	haze _menu/haze-67
+	link "Antiphon"
+	asteroids "small rock" 16 2.493
+	asteroids "medium rock" 22 1.533
+	asteroids "large rock" 3 1.699
+	asteroids "small metal" 17 2.751
+	asteroids "medium metal" 29 3.374
+	minables tungsten 10 1.538
+	minables titanium 6 4.180
+	minables lead 3 2.996
+	trade Clothing 286
+	trade Electronics 743
+	trade Equipment 558
+	trade Food 433
+	trade "Heavy Metals" 973
+	trade Industrial 732
+	trade "Luxury Goods" 1230
+	trade Medical 500
+	trade Metal 364
+	trade Plastic 405
+	fleet "Concordance Small" 700
+	fleet "Concordance Large" 2600
+	fleet "Concordance Almoners" 1400
+	fleet "Far Pilgrims" 2200
+	object
+		sprite star/k0
+	object "Vesper"
+		sprite planet/ocean1
+		distance 520.24
+		object
+			sprite planet/tethys
+			distance 160
+	object
+		sprite planet/rock12
+		distance 900.60
+	object
+		sprite planet/gas5
+		distance 1497.60
+		object
+			sprite planet/europa
+			distance 240
+
+system "Responsory"
+	pos 3772 -1718
+	government "Concordance"
+	attributes "far worlds" "concordance"
+	arrival 900
+	belt 1561
+	link "Antiphon"
+	link "Matins"
+	asteroids "small rock" 15 3.639
+	asteroids "medium rock" 14 3.371
+	asteroids "large rock" 20 1.605
+	asteroids "small metal" 2 1.799
+	asteroids "medium metal" 14 2.327
+	minables aluminum 10 2.738
+	minables titanium 5 4.249
+	minables lead 3 3.976
+	trade Clothing 292
+	trade Electronics 751
+	trade Equipment 415
+	trade Food 316
+	trade "Heavy Metals" 1120
+	trade Industrial 615
+	trade "Luxury Goods" 1191
+	trade Medical 706
+	trade Metal 534
+	trade Plastic 372
+	fleet "Concordance Small" 700
+	fleet "Concordance Large" 2600
+	fleet "Concordance Almoners" 1400
+	fleet "Far Pilgrims" 2200
+	fleet "Concordance Large" 1800
+	object
+		sprite star/b8
+	object
+		sprite planet/lava5
+		distance 421.21
+	object "Tenor Yards"
+		sprite planet/station-shipyard-a1
+		distance 1223.89
+	object
+		sprite planet/gas10
+		distance 2496.73
+		object
+			sprite planet/rhea
+			distance 240
+
+system "Matins"
+	pos 3764 -1634
+	government "Concordance"
+	attributes "far worlds" "concordance"
+	arrival 600
+	belt 1175
+	haze _menu/haze-blackbody
+	link "Responsory"
+	asteroids "small rock" 7 4.146
+	asteroids "medium rock" 15 4.012
+	asteroids "large rock" 21 3.825
+	asteroids "small metal" 9 1.620
+	asteroids "medium metal" 27 2.062
+	minables silver 4 4.059
+	minables lead 9 2.520
+	minables tungsten 11 3.920
+	trade Clothing 285
+	trade Electronics 717
+	trade Equipment 538
+	trade Food 474
+	trade "Heavy Metals" 951
+	trade Industrial 704
+	trade "Luxury Goods" 1233
+	trade Medical 783
+	trade Metal 381
+	trade Plastic 389
+	fleet "Concordance Small" 900
+	fleet "Concordance Large" 2400
+	object
+		sprite star/m3
+	object
+		sprite planet/rock18-b
+		distance 188.82
+	object
+		sprite planet/gas8
+		distance 721.16
+		object "The Quiet House"
+			sprite planet/ice5
+			distance 330
+
+system "Choir"
+	pos 3804 -1912
+	government "Concordance"
+	attributes "far worlds" "choir"
+	hidden
+	arrival 900
+	belt 1843
+	haze _menu/haze-133
+	link "Undertow"
+	asteroids "small rock" 8 4.313
+	asteroids "medium rock" 14 3.086
+	asteroids "large rock" 12 3.158
+	asteroids "small metal" 3 4.312
+	asteroids "medium metal" 20 3.030
+	minables silver 2 2.973
+	minables tungsten 12 2.365
+	minables lead 14 1.646
+	trade Clothing 314
+	trade Electronics 759
+	trade Equipment 504
+	trade Food 338
+	trade "Heavy Metals" 978
+	trade Industrial 750
+	trade "Luxury Goods" 1232
+	trade Medical 725
+	trade Metal 413
+	trade Plastic 399
+	fleet "Concordance Large" 700
+	fleet "Concordance Small" 900
+	object
+		sprite star/o8
+	object
+		sprite planet/dust9
+		distance 516.07
+	object "The Choir"
+		sprite planet/station-reflector-a1
+		distance 1500.91
+	object
+		sprite planet/gas17
+		distance 2898.11
+
+system "Undertow"
+	pos 3734 -1962
+	government "Ithri"
+	attributes "far worlds" "ithri space"
+	arrival 600
+	belt 1363
+	haze _menu/haze-133
+	link "Choir"
+	link "Stillwater"
+	asteroids "small rock" 15 1.520
+	asteroids "medium rock" 18 3.758
+	asteroids "large rock" 4 4.019
+	asteroids "small metal" 25 4.419
+	asteroids "medium metal" 23 2.747
+	minables titanium 3 4.087
+	minables iron 12 3.672
+	minables tungsten 9 3.928
+	fleet "Concordance Small" 2600
+	object
+		sprite star/m8
+	object
+		sprite planet/gas12
+		distance 640.43
+		object
+			sprite planet/miranda
+			distance 170
+		object "Deep Quiet"
+			sprite planet/europa
+			distance 300
+
+system "Stillwater"
+	pos 3644 -1952
+	government "Uninhabited"
+	attributes "far worlds" "ithri space"
+	arrival 600
+	belt 1708
+	link "Undertow"
+	asteroids "small rock" 16 1.724
+	asteroids "medium rock" 16 3.102
+	asteroids "large rock" 19 3.918
+	asteroids "small metal" 9 2.606
+	asteroids "medium metal" 5 2.621
+	minables silver 8 2.491
+	minables lead 9 2.520
+	minables copper 10 2.343
+	object
+		sprite star/k3
+	object
+		sprite planet/rock7-b
+		distance 218.95
+	object "Cradle"
+		sprite planet/ocean7
+		distance 558.90
+	object
+		sprite planet/gas3
+		distance 1496.98
+		object
+			sprite planet/rhea-b
+			distance 230
+
+system "Ninefold"
+	pos 3522 -1912
+	government "Uninhabited"
+	attributes "far worlds" "gardeners"
+	hidden
+	arrival 600
+	belt 1899
+	haze _menu/haze-yellow
+	asteroids "small rock" 10 3.599
+	asteroids "medium rock" 11 2.383
+	asteroids "large rock" 18 3.538
+	asteroids "small metal" 18 2.654
+	asteroids "medium metal" 4 3.132
+	minables copper 5 2.148
+	minables lead 9 1.545
+	minables aluminum 5 4.389
+	object
+		sprite star/g5
+	object "The Arbor"
+		sprite planet/forest1
+		distance 597.91
+		object
+			sprite planet/station-solar-a0-broken
+			distance 170
+	object
+		sprite planet/rock11
+		distance 1099.55
+
+system "Caprice"
+	pos 3518 -1578
+	government "Far Verge"
+	attributes "far worlds" "far verge" "unread space"
+	arrival 600
+	belt 1558
+	haze _menu/haze-brown
+	link "Low Lantern"
+	asteroids "small rock" 15 3.527
+	asteroids "medium rock" 15 3.604
+	asteroids "large rock" 18 3.988
+	asteroids "small metal" 12 3.029
+	asteroids "medium metal" 13 3.180
+	minables lead 7 4.462
+	minables iron 12 3.318
+	minables aluminum 8 3.320
+	trade Clothing 312
+	trade Electronics 832
+	trade Equipment 541
+	trade Food 445
+	trade "Heavy Metals" 947
+	trade Industrial 708
+	trade "Luxury Goods" 1172
+	trade Medical 649
+	trade Metal 419
+	trade Plastic 388
+	fleet "Far Verge Small" 1300
+	fleet "Far Unread Raiders" 1600
+	fleet "Concordance Small" 5000
+	object
+		sprite star/k5
+	object "Whim"
+		sprite planet/ocean9
+		distance 450.53
+		object
+			sprite planet/dust2-b
+			distance 170
+	object
+		sprite planet/gas6-b
+		distance 1253.60
+
+system "Hazard"
+	pos 3492 -1504
+	government "Unread"
+	attributes "far worlds" "unread space"
+	hidden
+	arrival 600
+	belt 1873
+	haze _menu/haze-red
+	asteroids "small rock" 8 4.137
+	asteroids "medium rock" 1 2.718
+	asteroids "large rock" 22 4.106
+	asteroids "small metal" 13 3.154
+	asteroids "medium metal" 12 1.507
+	minables lead 4 1.547
+	minables copper 7 2.774
+	minables titanium 3 1.659
+	trade Clothing 308
+	trade Electronics 707
+	trade Equipment 618
+	trade Food 527
+	trade "Heavy Metals" 948
+	trade Industrial 724
+	trade "Luxury Goods" 1208
+	trade Medical 834
+	trade Metal 365
+	trade Plastic 410
+	fleet "Far Unread Raiders" 700
+	fleet "Far Unread Fleet" 2200
+	object
+		sprite star/m5
+	object
+		sprite planet/lava6
+		distance 203.17
+	object "Sixpence"
+		sprite planet/station-asteroid-a2
+		distance 481.13
+	object
+		sprite planet/gas15
+		distance 1303.91
+
+system "The Table"
+	pos 3180 -1960
+	government "Uninhabited"
+	attributes "far parlor"
+	hidden
+	arrival 600
+	belt 1675
+	habitable 0
+	haze _menu/haze-black
+	object "The Parlor"
+		sprite "planet/asteroid base"
+		distance 1.00
+		period 100
+	object "Far Door"
+		sprite planet/wormhole
+		distance 980.28
+		period 900
+

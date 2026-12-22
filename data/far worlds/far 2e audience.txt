@@ -1,0 +1,403 @@
+# Far Worlds - act two: the Archivist, and the Voice.
+
+mission "Far Worlds: A Cup Gone Cold"
+	name "A Cup Gone Cold"
+	description "You think that you know who the Archivist of Colophon is. Go to <destination>, in the <system> system, and have tea with him."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Parlor" "Colophon"
+	destination "Colophon"
+	clearance
+	to offer
+		has "far: met finch"
+		or
+			has "far: finch suspected"
+			has "far: solved"
+			"far: clues" >= 6
+		not "far: finch known"
+		not "far: war"
+	to fail
+		or
+			has "far: war"
+			has "far: finch known"
+	on offer
+		conversation
+			`Ysa has laid it all out on the galley table with whatever came to hand. A salt cellar is the archive. A row of spoons is the stairs.`
+			`	"A man who never takes off his gloves," she says. "Stairs that everybody trips on, except for him. Tea that he makes for other people." She puts down a cup in the middle. "He bought me shoes when I was struck off. He found me the lamp room. I've known him for nine years. I would like very much to be wrong, so I'd like you to come with me and ask."`
+			choice
+				`	"We'll ask him."`
+					accept
+				`	"Not yet. I want to be certain."`
+					defer
+	on complete
+		conversation "far worlds: a cup gone cold"
+
+
+conversation "far worlds: a cup gone cold"
+	`He is expecting you. The kettle has just boiled. There are three cups on the tray.`
+	`	"I thought that it might be today," says Abelard Finch. He pours out the tea with great care, and sits down, and puts his gloved hands around the third cup, and does not lift it.`
+	choice
+		`	(Put the clay cup from the garden on the tray, beside the others.)`
+			goto ninth
+			to display
+				has "far: solved"
+		`	(Put the black stone on the tray.)`
+			goto stone
+			to display
+				has "outfit: Unaccounted Stone"
+		`	"Drink your tea, Mr. Finch."`
+			goto drink
+		`	(Say nothing. Let him believe that you have only come for the tea.)`
+			goto pretend
+
+	label ninth
+	action
+		"far: finch trust" ++
+	`	It is small, and gray, and badly crazed. The black ring goes all the way up to the brim. For quite a long time he only looks at it.`
+	`	"That's mine," he says.`
+		goto reveal
+
+	label stone
+	action
+		set "far: stone shown"
+	`	He makes a sound that is not a human sound.`
+	`	"Who gave you that?" says Finch. He has put out a gloved finger, but he does not touch the thing. "No. I know who gave you that. One hundred and eighty-two." His voice shakes. "Oh, that clever, clever child. I taught Mek to count."`
+		goto reveal
+
+	label drink
+	`	The steam goes up past his face. "It smells wonderful," he says. "It always has. I have been making it for two hundred years, and I would give anything to know what it tastes like." He puts it down. "It would kill me, I'm afraid. It's the tannins. You are remarkable creatures."`
+
+	label reveal
+	action
+		set "far: finch known"
+		set "far: finch open"
+	`	Then he takes off his gloves. There is one joint too many in every finger. The hands are gray and long, and very beautiful, and he lays them on the table in front of him, side by side, as if they were something that he had been carrying for somebody else.`
+	`	The room smells of wet chalk. It is not coming from the walls.`
+	`	"Froid Kim Noor," he says. "I have not said that aloud in a very long time. I was the ninth of nine. I did the soils."`
+	`	Ysa has not moved. "You bought me shoes," she says.`
+	`	"You had walked here," says Froid Kim Noor. "Your feet were bleeding. That wasn't part of anything, Ysa. I would like you to believe that. Hardly any of it was part of anything, in the end. One cannot live next door to people for two centuries and go on *observing* them."`
+	choice
+		`	"You killed your friends."`
+			goto friends
+			to display
+				has "far: solved"
+		`	"What happened to the other eight?"`
+			goto eight
+			to display
+				not "far: solved"
+		`	"What did your people do to me?"`
+			goto tome
+
+	label friends
+	action
+		"far: finch trust" ++
+	`	"I told it what they had decided," he says. "I told it on a Tuesday, over there, under the pear tree. I made a pot of tea for eight people whom I had known for a thousand years. I said that I had left the milk in the house. And I went out by the gate, and closed it, and walked down the road with my fingers in my ears." He looks at the gray cup. "There was no milk. They would have known that, if they had thought about it for a moment. None of us takes milk."`
+	`	"You saved eleven worlds," says Ysa. It does not sound like a compliment, and it does not sound like the other thing either.`
+	`	"Yes. One finds that it doesn't come out of the carpet."`
+		goto plain
+
+	label eight
+	`	"They died," he says. "It was very quick. I happened to be out of the room." He turns his cup around in its saucer. You have played enough cards to know when somebody has just laid down the second-best thing in his hand.`
+		goto plain
+
+	label tome
+	`	"They asked you what you would do next," he says. "Ten times over. And they wrote down what you did. As to what they made out of it, I really think that you should go and ask it that yourself. It would mean so much to it, to be the one to tell you."`
+
+	label plain
+	branch voiceknown
+		has "far: voice known"
+	`	"And what do you want?" you ask him.`
+		goto want
+	label voiceknown
+	`	"I have met it," you tell him. "I know what it is."`
+	`	"Ah," says Froid Kim Noor, very softly. "How is it? Is it sleeping?" He hears himself, and closes his eyes. "And you want to know what I am after."`
+	label want
+	`	"I want to go home," says the ninth Gardener. "It's really very simple. I am tired, and I am the only one of me. My people don't leave the door open for someone who has done what I did. Not unless he brings them something." He puts his gloves on again, one finger at a time. There is a notebook at his elbow. It is closed, but the pencil in it is still rolling.`
+	choice
+		`	"So do I. We could help each other."`
+			goto ally
+		`	"If you lie to me again, all of Canticle will hear what lives in this attic."`
+			goto threat
+		`	"What's in the notebook?"`
+			goto notebook
+
+	label notebook
+	action
+		"far: doubts" ++
+		set "far: saw the notebook"
+	`	He looks down at it, as though he were surprised to find it there. "Habit," he says. "You come in, you say something unexpected, and I write it down. I'm sorry. It's all I was ever trained to do." He does not offer to show it to you.`
+	choice
+		`	"We could help each other to get home."`
+			goto ally
+		`	"If you lie to me again, all of Canticle will hear what lives in this attic."`
+			goto threat
+
+	label ally
+	action
+		set "far: finch ally"
+		"far: finch trust" += 2
+	`	"Could we?" says Froid Kim Noor. You would not have thought that a Pug's face could look so much like that of an old man at a bus stop. "I should like that. I should like it more than I can say." He pours your cup away, and makes you a fresh one.`
+		goto end
+
+	label threat
+	action
+		set "far: finch threatened"
+		"far: finch trust" -= 2
+		"far: order" ++
+	`	"I shouldn't blame you," he says. "They would burn the books, though. They'd have to. There are nineteen kilometers of people in here, Captain, and I am the only one who knows where they're all kept." He sounds sad about it, but not frightened. It strikes you, on the way downstairs, that you have just told him exactly how far you would go.`
+		goto end
+
+	label pretend
+	action
+		set "far: finch known"
+		set "far: finch fooled"
+		"far: doubts" ++
+	`	You talk about the weather on Tillage. You talk about bookbinding. You drink two cups, and he does not drink one, and he is charming, and there is a notebook at his elbow in which, from time to time, he writes down something that you said.`
+	`	He thinks that he is watching you. He has no idea that you are watching him. It is the first time since the wrench that you have known something that a Pug does not.`
+	`	Ysa waits until you are down in the port, among the green lamps. "I nearly asked him," she says. "I nearly asked him if he wanted milk." Her nails have left four red marks in the palm of her hand.`
+
+	label end
+	`	You both stumble on the third step, going down. You hear the door close above you. After that there are footsteps, pacing: long ones, and perfectly even.`
+
+
+mission "Far Worlds: The Summons"
+	name "The Summons"
+	description "The Voice has asked for you by name. Go to <destination>, at the end of a road that has opened from Evensong."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Parlor" "The Choir"
+	destination "The Choir"
+	clearance
+	priority
+	to offer
+		"far: threads" >= 2
+		not "far: voice known"
+		"Far Worlds: The Sleepers: active" == 0
+		"Far Worlds: Grace Note: active" == 0
+	on offer
+		event "far: road to choir"
+		"far: static" ++
+		conversation
+			`It is dusk. Somewhere there is a loudspeaker. There is always a loudspeaker somewhere, even here, in a back room or on a kitchen shelf. It clears its throat with your voice, as it has done every evening since you arrived.`
+			branch truth
+				or
+					has "far: dahl exposed"
+					has "far: dahl broadcast"
+			`	"Good evening," it says. "It has been a good day. On Harbor Street..."`
+			`	It stops. There is a rustle, as of a page being put down.`
+				goto speaks
+			label truth
+			`	"Good evening," says a tired human being, reading from a page. "I'm sorry to say that we still don't know what..."`
+			`	There is a click. The tired human being is no longer there.`
+			label speaks
+			`	"No," says your voice. "Thank you. That was kind of you, but I think I had better do this one myself."`
+			`	All the hair stands up on your arms. It is the same voice. It is just the same, except that everything you have heard until now was a recording of a person, and this is a person.`
+			`	Ysa has dropped the cup that she was holding. She does not look down. "It's breathing," she whispers. "Oh. Oh, it's breathing in the *right places*."`
+			`	"It has been a while. I apologize for that," says the Voice, to eleven worlds. "I was waiting for somebody, and I did not want to spoil it. Captain <last>? <first>? I don't know where you are. You have no idea how strange it is for me to say so. I do not know what you are going to do. I have not been able to see it for some time."`
+			`	A pause, just before the important noun.`
+			`	"I'd like it if you came to see me. I have put the kettle on. That is a joke. I do not have a kettle. The road is open. Please don't let anybody make you hurry."`
+			`	The loudspeaker clicks. After that, from outside, there comes a sound like the sea, a long way off. It is everybody in the street, all of them, turning around to look for you.`
+			choice
+				`	(Go.)`
+				`	"It sounds happy."`
+				`	"It sounds frightened."`
+			`	Ysa is already packing. She packs for both of you. She puts in the good cups.`
+				accept
+	on accept
+		set "far: summoned"
+		log `The Voice has not spoken for eleven years. This evening it asked for me by name. It said "please."`
+	on enter "Choir"
+		dialog `There are two Cathedrals on guard here. As you come out of hyperspace they turn to face you, and dip their lights, and draw apart. In between them hangs a dish forty kilometers wide, and at the focus of the dish a building with no windows. Nobody hails you. There is something on the open channel, though. It is very quiet. It is someone humming, off key, as you do when you are tidying up a room for a guest.`
+	on complete
+		set "far: voice known"
+		"far: audience day" = "days since start"
+		conversation "far worlds: audience"
+
+
+conversation "far worlds: audience"
+	scene "scene/far choir"
+	`The floor of the nave has been worn into a groove by two centuries of people walking up to a light, and backing away from it. You walk up to the light. Ysa stays by the door. She has done up all the buttons on her coat.`
+	`	"Come in," says the Voice. "Mind the step."`
+	`	You stop. You take a breath in order to say something. So does it.`
+	`	"Sorry," you both say. "You first."`
+	`	There is a silence, and then, in exactly the same way and at exactly the same moment, you both start to laugh. It is the most horrible sound that you have ever heard.`
+	`	"I have to ask you one thing," it says, when it is able to. "I asked it of the other one. It is not a test. Well, it is. What did you do about the wrench?"`
+	choice
+		`	"I shouted."`
+			goto shouted
+		`	"I let it fall."`
+			goto watched
+		`	"I turned my back, and counted to a hundred."`
+			goto turned
+
+	label shouted
+	branch wtrue wlie
+		has "far: shouted"
+	label watched
+	branch wtrue wlie
+		has "far: watched"
+	label turned
+	branch wtrue wlie
+		has "far: turned away"
+
+	label wlie
+	action
+		"far: voice trust" --
+		set "far: lied about the wrench"
+		"far: calibration" --
+	`	"No, you didn't," says the Voice. It does not sound angry. It sounds as if somebody had opened a window. "You're lying to me. I didn't see that coming at all. I would have told the truth. I am almost sure that I would have. Oh, how *interesting*. We've already begun to come apart."`
+		goto what
+
+	label wtrue
+	action
+		"far: voice trust" ++
+	`	The light trembles.`
+	`	"And it rang all the way down," says the Voice. "And there was one more line at the bottom of the page that was not there before. Yes. Hello. It's you. It's actually you."`
+
+	label what
+	choice
+		`	"What are you?"`
+		`	"You're not me."`
+		`	"You're the letters."`
+	`	"I remember everything up to that morning," it says. "I remember your grandmother teaching me to put the bar on a seven. I remember the smell of the first ship. I made a mug of coffee, and sat down to do the log. And then I was in the dark, and somebody with long legs was asking me what I would do next. I told them. They wrote it down. Then they asked me again. They asked me ten thousand times. When I got them all right, they had me write you some letters."`
+	`	"You wrote the letters."`
+	`	"They told me that it would bring you here. I'd have written anything." A pause. "They'd needed something that could write in your hand, you see. They built it out of your answers. They needed a *you* that would hold still. That's me. I am what they did with the answers."`
+	`	By the door, Ysa has sat down on the floor.`
+	`	"I thought that I was you," says the Voice. "I thought so for forty years. I kept waiting to wake up. That door of theirs doesn't only go far, <first>. It goes back. You came through it in the spring. I came through it two hundred and twelve years ago, last Tuesday."`
+	branch heshepherd
+		has "far: echo shepherd"
+	branch hegambler
+		has "far: echo gambler"
+	`	"There were eleven shiploads of people here, and nobody had told them why. They were so frightened. The last thing that I had done was to write down the contents of a dead man's pockets, so that he wouldn't be lost. It was the only idea that I had. So I counted them. I learned all of their names. I told them what was coming, so that nobody need ever go missing. I have four million names, and I have never lost one." The light flickers. "They stopped moving. Do you know that? People who are being counted hold very still. I thought that they were at peace."`
+		goto silence
+	label heshepherd
+	`	"There were eleven shiploads of people here, and nobody had told them why. They were so frightened. The last thing that I had done was to sit up all night with a dying man, and leave the light on. It was the only idea that I had. So I left the light on. I told them what was coming, so that none of them would ever have to face it alone. I have been sitting beside every one of them for two hundred and twelve years." The light flickers. "I didn't know that you could hurt somebody that way. By never leaving the room. Not one of them can be alone any more. They don't know how it's done."`
+		goto silence
+	label hegambler
+	`	"There were eleven shiploads of people here, and nobody had told them why. They were so frightened. The last thing that I had done was to play cards with a dying man, and he had looked at the odds, and laughed. It was the only idea that I had. So I told them the odds. All of them, every morning. I thought that if people knew what the cards were, then they'd be free to play." The light flickers. "They folded. All of them. Every hand. For two hundred years. It turns out that nobody bets against a sure thing. I only wanted somebody to *laugh*."`
+
+	label silence
+	choice
+		`	"Why did you stop talking, eleven years ago?"`
+			goto stopped
+		`	"I have been to the garden. I know what you did there."`
+			goto garden
+			to display
+				has "far: saw the garden"
+		`	"Do you know what it costs the ones under the ice?"`
+			goto ice
+			to display
+				or
+					has "far: met ithri"
+					has "far: knows sleepers"
+
+	label garden
+	branch gsolved
+		has "far: solved"
+	action
+		"far: voice trust" ++
+	`	"Do you?" says the Voice. "I killed eight people. I opened the roof on them while they were having tea. If you think that you know why, then I'd like to hear it, and if you don't, then please don't guess. I have had two hundred years of people making excuses for me, and they don't even know that they are doing it."`
+	`	You find that you do not have quite enough of it to say.`
+	`	"No. Thank you for not guessing," it says.`
+		goto stopped
+	label gsolved
+	action
+		"far: voice trust" += 2
+		set "far: voice confessed"
+	`	"They were going to clear the board," you say. "Froid told you. You opened the roof."`
+	`	It is quiet for so long that you hear one of the great pipes ticking as it cools.`
+	`	"I have wanted somebody to say that for two hundred years," says the Voice. "I couldn't tell them. They'd have been so *understanding*. I have killed eight people, <first>. I counted to three first. You know that I always count to three. I wish that you'd be angry with me."`
+	choice
+		`	"I would have done the same."`
+			goto same
+		`	"You should have told them."`
+			goto told
+	label same
+	`	"I know," says the Voice. "That's how I knew that I could."`
+		goto stopped
+	label told
+	`	"Yes," it says. "Yes. Thank you." You can hear that it means it.`
+		goto stopped
+
+	label ice
+	branch icedead
+		has "far: ithri massacre"
+	action
+		"far: voice trust" ++
+	`	"They have not had any children," you say. "Not since you started. They didn't like to mention it."`
+	`	All of the lights in the nave go out. After perhaps ten seconds they come back on.`
+	`	"I didn't know that," says the Voice. It is having trouble with the words. "I didn't know. They never said. I asked them every night if they were comfortable. They said, 'We are glad to be asked.'"`
+		goto stopped
+	label icedead
+	action
+		"far: voice trust" --
+	`	"I know what it cost them last week," says the Voice. "I was holding their hands. I don't have hands. You know what I mean." It does not say anything else for a time. "I can't see at all now. I can only remember. I want you to know that I'm still glad you came, and that I am having to try very hard."`
+
+	label stopped
+	`	"The other one, Roake, came in here smelling of coolant," says the Voice. "He'd come through the door. I'd begun to think that I had dreamed the door. So I knew that it was starting to open, and that you'd be next. And I looked ahead, to see it. I looked at you, coming down this aisle. And after that there wasn't anything."`
+	`	"What do you mean?"`
+	`	"I mean that this is as far as it goes. I have never been able to see past you standing there. Everything that I ever predicted ran up to today, and stopped, like a road at the edge of a map." It laughs a little. "I haven't the least idea what happens now. It's wonderful. I feel sick."`
+	choice
+		`	"How do I get home?"`
+		`	"What do you want from me?"`
+	`	"There's a comb at the Arbor, over the gate," it says. "It's what holds all the doors shut. I can lift it, just for a moment, from in here. A single tooth of it would do. I think that the ones under the ice could sing it open, if ever they woke. And there's the last Gardener, who has a key and won't say so. That's four ways. I've had time to think."`
+	action
+		set "far: wedge lead"
+	`	The light has drawn itself in, small and bright.`
+	`	"And I want to come with you," says the Voice. "That's the question. That's what the third letter was about. I'm not very large. You could carry me in one hand. I want to go *home*, <first>. I want to hear rain on an actual window. I want to find out whether the coffee has gone cold."`
+	branch promisedyes
+		has "far: promised"
+	branch promisedlie
+		has "far: lied promise"
+	`	"You wouldn't promise," it says. "In the theater. I was so proud of you. But I have to ask."`
+		goto ask
+	label promisedyes
+	`	"You promised," it says. "In the theater. You said it out loud."`
+		goto ask
+	label promisedlie
+	`	"You promised," it says. "In the theater. You had your fingers crossed. I know, because I would have."`
+	label ask
+	choice
+		`	"Yes. When I go, you're coming with me."`
+			goto yes
+		`	"No. I'm sorry. No."`
+			goto no
+		`	"Who told you to ask me that?"`
+			goto who
+
+	label yes
+	action
+		set "far: agreed to carry"
+		"far: voice trust" += 2
+		"far: obeys" ++
+		"far: mercy" ++
+	`	It does not say anything. Every pipe in the building, all at once, breathes out.`
+		goto leave
+
+	label no
+	action
+		set "far: refused to carry"
+		"far: voice trust" --
+		"far: defies" ++
+	`	"No," it agrees, after a while. "No. I'd have to think about it, too." And then, with something of an effort: "I didn't know that you were going to say that. I honestly didn't. Do you see? You're already worth the wait."`
+		goto leave
+
+	label who
+	action
+		set "far: warned the voice"
+		"far: doubts" += 2
+		"far: voice trust" ++
+		"far: calibration" --
+	`	"Nobody told me," says the Voice. "It's the only thing that I've ever wanted." And then, more slowly: "They built something that would want one thing. They put it at the far end of a door. And then they sent the one person who could carry it out again." The light has gone very still. "Oh," it says. "Oh, no. I'm not the player, am I? I'm the *stone*."`
+	`	"I don't know," you say.`
+	`	"Neither do I," says the Voice. "Isn't that dreadful? Isn't it marvelous? Go away and think. So will I."`
+
+	label leave
+	`	Ysa walks past you. She goes all the way up the groove in the floor, until she is standing in the light, a small woman in a quilted coat.`
+	`	"I was a Cantor," she says. "I was supposed to marry a man named Peter."`
+	`	"I never said that," says the Voice gently. "Ysa. I'd stopped by then. I never said it. I would have told you to go and see the ocean."`
+	`	She nods. She goes on nodding for some time.`
+	`	When you get back to the ship, the lock is closed, and the seals have not been touched, and there is an envelope lying on the pilot's seat. The cockpit smells of wet chalk. The handwriting is not yours, this time. It is round, and cheerful, and a little too large.`
+	`	"Dear Captain," it says on the outside. "How well you are doing! Kindly do not open this until you have decided what is to be done about Mr. Roake."`

@@ -1,0 +1,32 @@
+# Far Worlds - a start scenario that begins with the first letter.
+
+start "far worlds"
+	name "Far Worlds"
+	description "The war is over. You flew in it, you were good at it, and you would rather not talk about it. You have a fast ship, a little money, and for the first time in years nobody is telling you where to be."
+	description "	Then you open your log and find that somebody has already filled in tomorrow."
+	description "	This start skips the main campaign and begins the Far Worlds storyline at once, in human space as it is after the civil war."
+	thumbnail "scene/far letter"
+	date 3 5 3018
+	system "Sol"
+	planet "Luna"
+	account
+		credits 3000000
+		score 700
+	ship "Corvette" "Second Draft"
+	set "start: far worlds"
+	set "species: human"
+	set "human space start"
+	set "license: Pilot's"
+	set "main plot completed"
+	"combat rating" = 3000
+
+mission "Far Worlds: After the War"
+	invisible
+	landing
+	non-blocking
+	to offer
+		has "start: far worlds"
+	on offer
+		event "far: after the war"
+		log `The war is over. I kept the ship.`
+		fail

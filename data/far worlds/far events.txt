@@ -1,0 +1,454 @@
+# Far Worlds - changes to the map.
+# Every event in this file is scheduled by a mission or by another event. None of them has a fixed date.
+
+# --- The door in Deneb ---
+
+event "far: the door opens"
+	system "Deneb"
+		add object "Far Door"
+			sprite planet/wormhole
+			distance 2741.13
+	wormhole "Far Door"
+		link "Deneb" "The Table"
+		link "The Table" "Deneb"
+
+event "far: the door moves"
+	system "Deneb"
+		remove object
+			sprite planet/wormhole
+			distance 2741.13
+	wormhole "Far Door"
+		link "The Table" "Selvage"
+
+event "far: way home"
+	system "Deneb"
+		add object "Far Door"
+			sprite planet/wormhole
+			distance 2741.13
+	system "Selvage"
+		remove object
+			distance 1748.67
+		add object "Far Door"
+			sprite planet/wormhole
+			distance 1748.67
+		fleet "Far Verge Small" 900
+		fleet "Far Pilgrims" 1600
+		fleet "Far Exchange Traders" 2400
+	wormhole "Far Door"
+		link "Selvage" "Deneb"
+		link "Deneb" "Selvage"
+
+event "far: letter returns"
+
+event "far: postscript"
+
+event "far: old world letters"
+
+
+# --- Hidden roads ---
+
+event "far: road to hazard"
+	link "Caprice" "Hazard"
+	system "Hazard"
+		remove hidden
+
+event "far: road to undertow"
+	link "Evensong" "Undertow"
+
+event "far: road to ninefold"
+	link "Palimpsest" "Ninefold"
+	system "Ninefold"
+		remove hidden
+
+event "far: road to choir"
+	link "Evensong" "Choir"
+	system "Choir"
+		remove hidden
+
+event "far: road to stillwater"
+	link "Palimpsest" "Stillwater"
+
+
+# --- Act two: the worlds react ---
+
+# The player's real voice has been heard in public.
+event "far: a voice in the street"
+	system "Selvage"
+		fleet "Far Verge Small" 1200
+		fleet "Concordance Small" 2200
+		fleet "Far Pilgrims" 1400
+	system "Cairnhold"
+		add fleet "Far Pilgrims" 1400
+		add fleet "Concordance Large" 5000
+	system "Tally"
+		add fleet "Far Pilgrims" 2000
+
+event "far: famine"
+	system "Low Lantern"
+		trade Food 1130
+		fleet "Far Verge Small" 1500
+		fleet "Far Unread Raiders" 1500
+		fleet "Concordance Almoners" 5000
+	system "Margin"
+		trade Food 290
+		fleet "Far Exchange Traders" 1000
+		fleet "Far Exchange Guard" 500
+	system "Cairnhold"
+		trade Food 610
+
+event "far: bread"
+	system "Low Lantern"
+		trade Food 355
+		fleet "Far Verge Small" 600
+		fleet "Far Exchange Traders" 2000
+		fleet "Far Unread Raiders" 12000
+	system "Cairnhold"
+		trade Food 320
+
+event "far: the yards burn"
+	planet "Tenor Yards"
+		remove shipyard "Far Concordance Ships"
+	shipyard "Far Concordance Ships"
+		remove "Precentor"
+	system "Responsory"
+		fleet "Concordance Small" 500
+		fleet "Concordance Large" 900
+		fleet "Concordance Almoners" 900
+	system "Caprice"
+		fleet "Far Unread Raiders" 900
+		fleet "Concordance Large" 2200
+		fleet "Far Verge Small" 2400
+
+event "far: the yards hold"
+	system "Responsory"
+		fleet "Concordance Small" 700
+		fleet "Concordance Large" 1500
+		fleet "Concordance Almoners" 1400
+	system "Caprice"
+		fleet "Far Unread Raiders" 2600
+		fleet "Far Verge Small" 1200
+
+event "far: the guests go home"
+	system "Matins"
+		fleet "Far Verge Small" 1200
+		fleet "Concordance Almoners" 1800
+
+event "far: the cantor falls"
+	system "Antiphon"
+		add fleet "Far Loyalist Hunters" 6000
+	system "Responsory"
+		add fleet "Far Loyalist Hunters" 4000
+	system "Matins"
+		fleet "Far Loyalist Hunters" 1800
+		fleet "Concordance Small" 1800
+
+event "far: the great silence"
+	system "Undertow"
+		government "Uninhabited"
+		fleet "Concordance Small" 900
+	system "Evensong"
+		add fleet "Concordance Large" 1800
+
+
+# --- Act three: war ---
+
+event "far: war"
+	system "Evensong"
+		fleet "Concordance Large" 900
+		fleet "Concordance Small" 700
+		fleet "Concordance Almoners" 1200
+		fleet "Far Unread Raiders" 1600
+	system "Plainsong"
+		add fleet "Far Unread Raiders" 2600
+	system "Antiphon"
+		add fleet "Concordance Large" 1100
+	system "Low Lantern"
+		add fleet "Concordance Large" 3600
+	system "Caprice"
+		fleet "Far Unread Fleet" 1300
+		fleet "Far Unread Raiders" 900
+		fleet "Concordance Large" 2600
+
+event "far: vesper holds"
+	system "Evensong"
+		fleet "Concordance Large" 1200
+		fleet "Concordance Small" 800
+		fleet "Concordance Almoners" 1000
+
+event "far: vesper opened"
+	system "Evensong"
+		government "Unread"
+		fleet "Far Unread Fleet" 1300
+		fleet "Far Unread Raiders" 900
+		fleet "Concordance Large" 3000
+		fleet "Concordance Almoners" 2600
+
+event "far: vesper burned"
+	planet "Vesper"
+		remove outfitter
+	system "Evensong"
+		trade Medical 1480
+		trade Food 880
+
+event "far: vesper compact"
+	system "Evensong"
+		government "Vesper Compact"
+		fleet "Far Compact Small" 700
+		fleet "Far Compact Large" 1700
+		fleet "Concordance Almoners" 1100
+		fleet "Far Verge Small" 1800
+
+
+# --- Endings ---
+
+event "far: harmony"
+	system "Antiphon"
+		fleet "Concordance Small" 600
+		fleet "Concordance Large" 1800
+		fleet "Concordance Almoners" 900
+		fleet "Far Pilgrims" 700
+		fleet "Far Exchange Traders" 1500
+	system "Evensong"
+		government "Concordance"
+		fleet "Concordance Small" 800
+		fleet "Concordance Almoners" 900
+		fleet "Far Pilgrims" 1500
+	system "Plainsong"
+		fleet "Concordance Small" 700
+		fleet "Concordance Almoners" 1100
+		fleet "Far Pilgrims" 1500
+		fleet "Far Exchange Traders" 1300
+	system "Low Lantern"
+		trade Food 380
+		fleet "Concordance Almoners" 1000
+		fleet "Concordance Small" 1200
+		fleet "Far Verge Small" 1000
+	system "Caprice"
+		fleet "Concordance Small" 1500
+		fleet "Concordance Large" 3000
+		fleet "Far Verge Small" 1300
+		fleet "Far Unread Raiders" 3600
+
+event "far: silence"
+	system "Antiphon"
+		fleet "Concordance Small" 1500
+		fleet "Far Loyalist Hunters" 2600
+		fleet "Far Pilgrims" 2600
+		fleet "Far Exchange Traders" 1600
+		fleet "Far Unread Raiders" 3400
+	system "Evensong"
+		government "Vesper Compact"
+		fleet "Far Compact Small" 700
+		fleet "Far Compact Large" 1900
+		fleet "Concordance Almoners" 1200
+	system "Responsory"
+		fleet "Far Loyalist Hunters" 1100
+		fleet "Concordance Small" 1300
+	system "Matins"
+		government "Concordance Loyalist"
+		fleet "Far Loyalist Hunters" 700
+		fleet "Far Loyalist Host" 2200
+	system "Plainsong"
+		government "Vesper Compact"
+		fleet "Far Compact Small" 1100
+		fleet "Far Exchange Traders" 1100
+		fleet "Far Unread Raiders" 4000
+	system "Choir"
+		government "Uninhabited"
+		fleet "Far Loyalist Hunters" 2600
+	system "Caprice"
+		fleet "Far Unread Raiders" 800
+		fleet "Far Unread Fleet" 2200
+		fleet "Far Verge Small" 1100
+	system "Tally"
+		add fleet "Far Unread Raiders" 3400
+
+event "far: waking"
+	system "Undertow"
+		government "Ithri"
+		fleet "Far Ithri Singers" 500
+	system "Stillwater"
+		government "Ithri"
+		fleet "Far Ithri Singers" 500
+	system "Choir"
+		government "Ithri"
+		fleet "Far Ithri Singers" 900
+		fleet "Far Pilgrims" 1500
+	system "Evensong"
+		government "Vesper Compact"
+		fleet "Far Compact Small" 800
+		fleet "Far Ithri Singers" 1200
+		fleet "Concordance Almoners" 1300
+	system "Antiphon"
+		fleet "Concordance Small" 1500
+		fleet "Far Ithri Singers" 2200
+		fleet "Far Pilgrims" 1400
+		fleet "Far Exchange Traders" 1500
+	system "Palimpsest"
+		fleet "Far Verge Small" 1500
+		fleet "Far Ithri Singers" 2600
+	system "Matins"
+		fleet "Far Verge Small" 1500
+		fleet "Concordance Almoners" 2400
+	system "Caprice"
+		fleet "Far Verge Small" 900
+		fleet "Far Unread Raiders" 2200
+	shipyard "Far Songboats"
+		"Songboat"
+	planet "Deep Quiet"
+		shipyard "Far Songboats"
+
+event "far: dominion"
+	"reputation: Dominion" = 1000
+	"reputation: Unread" = -1000
+	system "Antiphon"
+		government "Dominion"
+		fleet "Far Dominion Small" 500
+		fleet "Far Dominion Large" 1300
+		fleet "Far Exchange Traders" 1100
+	system "Evensong"
+		government "Dominion"
+		fleet "Far Dominion Small" 700
+		fleet "Concordance Almoners" 2000
+	system "Responsory"
+		government "Dominion"
+		fleet "Far Dominion Small" 700
+		fleet "Far Dominion Large" 1100
+	system "Matins"
+		government "Dominion"
+		fleet "Far Dominion Small" 900
+	system "Plainsong"
+		government "Dominion"
+		fleet "Far Dominion Small" 700
+		fleet "Far Exchange Traders" 1100
+	system "Choir"
+		government "Dominion"
+		fleet "Far Dominion Large" 700
+	system "Low Lantern"
+		government "Dominion"
+		fleet "Far Dominion Small" 900
+		fleet "Far Unread Raiders" 1800
+		fleet "Far Verge Small" 2400
+	system "Palimpsest"
+		government "Dominion"
+		fleet "Far Dominion Small" 1100
+	system "Cairnhold"
+		add fleet "Far Dominion Small" 1500
+	system "Caprice"
+		government "Unread"
+		fleet "Far Unread Fleet" 900
+		fleet "Far Unread Raiders" 600
+		fleet "Far Dominion Large" 1600
+	planet "Tillage"
+		tribute 9000
+			threshold 5000
+			fleet "Far Dominion Large" 12
+	planet "Canticle"
+		tribute 16000
+			threshold 8000
+			fleet "Far Dominion Large" 20
+	planet "Vesper"
+		tribute 6000
+			threshold 5000
+			fleet "Far Dominion Large" 10
+	planet "Tenor Yards"
+		tribute 7000
+			threshold 6000
+			fleet "Far Dominion Large" 14
+	"tribute: Tillage" = 9000
+	"tribute: Canticle" = 16000
+	"tribute: Vesper" = 6000
+	"tribute: Tenor Yards" = 7000
+
+event "far: the good piece"
+	system "Antiphon"
+		government "Far Exchange"
+		fleet "Far Exchange Guard" 700
+		fleet "Far Exchange Traders" 600
+		fleet "Concordance Small" 2200
+		fleet "Far Pilgrims" 2600
+	system "Plainsong"
+		government "Far Exchange"
+		fleet "Far Exchange Guard" 900
+		fleet "Far Exchange Traders" 700
+	system "Responsory"
+		fleet "Far Loyalist Hunters" 1200
+		fleet "Concordance Small" 1500
+	system "Choir"
+		government "Uninhabited"
+		fleet "Far Loyalist Hunters" 2600
+	system "Low Lantern"
+		trade Food 990
+		fleet "Far Exchange Guard" 1500
+		fleet "Far Unread Raiders" 1500
+
+event "far: the board flips"
+	system "Antiphon"
+		fleet "Concordance Small" 900
+		fleet "Concordance Almoners" 900
+		fleet "Far Pilgrims" 1600
+		fleet "Far Exchange Traders" 1300
+		fleet "Far Compact Small" 2600
+	system "Evensong"
+		government "Vesper Compact"
+		fleet "Far Compact Small" 700
+		fleet "Far Compact Large" 2000
+		fleet "Concordance Almoners" 1200
+	system "Matins"
+		fleet "Far Verge Small" 1200
+		fleet "Concordance Almoners" 1800
+	system "Caprice"
+		fleet "Far Verge Small" 900
+		fleet "Far Unread Raiders" 1500
+	system "Choir"
+		government "Uninhabited"
+		fleet "Far Pilgrims" 1300
+
+
+# --- Much later ---
+
+event "far: first bad harvest"
+	system "Plainsong"
+		trade Food 410
+	system "Low Lantern"
+		trade Food 760
+
+event "far: second harvest"
+	system "Plainsong"
+		trade Food 170
+	system "Low Lantern"
+		trade Food 340
+
+event "far: cradle hatches"
+	system "Stillwater"
+		government "Ithri"
+		fleet "Far Ithri Singers" 900
+
+
+# --- For the 'Far Worlds' start scenario: human space as it is after the war ---
+
+event "far: after the war"
+	link "Deneb" "Vega"
+	link "Deneb" "Altair"
+	link "Deneb" "Delta Capricorni"
+	link "Deneb" "Alderamin"
+	link "Deneb" "Zeta Aquilae"
+	link "Deneb" "Rasalhague"
+	system "Deneb"
+		government "Neutral"
+		fleet "Small Core Merchants" 400
+		fleet "Large Core Merchants" 600
+		fleet "Small Northern Merchants" 1000
+		fleet "Large Northern Merchants" 3000
+		fleet "Small Republic" 700
+		fleet "Large Republic" 900
+		fleet "Small Syndicate" 1200
+		add object "Pug Wormhole"
+			sprite planet/wormhole
+			distance 2320.29
+	planet "Pugglemug"
+		remove attributes
+		"bribe" 0.01
+	planet "Pugglequat"
+		remove attributes
+		"bribe" 0.01

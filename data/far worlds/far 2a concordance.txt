@@ -1,0 +1,418 @@
+# Far Worlds - act two: those who serve it.
+
+mission "Far Worlds: A Dull Convoy"
+	name "A Dull Convoy"
+	description "Escort two hospital ships to <destination>, in the <system> system, for Proctor Achterberg. He hopes that it will be dull. Payment is <payment>."
+	landing
+	source "Canticle"
+	destination "Vesper"
+	clearance
+	to offer
+		has "Far Worlds: Lead: Canticle: done"
+		not "far: war"
+	to fail
+		has "far: war"
+	on offer
+		conversation
+			`Two Almoners are waiting on the next pads, white and round-bellied, with red crosses on their backs. "The 'Patient Hour' and the 'Third Breath,'" says Proctor Achterberg. "Medical supplies for the hospitals on <destination>. They go every week. Every week the Reading says that they'll arrive safely, and every week they do."`
+			`	"Then why do you want an escort?"`
+			`	Achterberg rubs his eyes. "Because this morning's Reading didn't mention them," he says. "It always mentions them. I asked the High Cantor's office about it, and somebody told me that it was a matter of space."`
+			choice
+				`	"I'll see them across."`
+					accept
+				`	"Not just now."`
+					defer
+	on accept
+		log "People" "Naveen Achterberg" `A Proctor of the Concordance, with an office under a bell tower and a drawer full of children's mittens. He has begun to notice that the Readings leave things out.`
+		log "Factions" "The Concordance" `Six worlds governed by the Readings. Nobody goes hungry, nobody is lonely, and nobody has made an important decision in two hundred years. They are the kindest people that I have ever been afraid of.`
+	npc accompany save
+		government "Concordance"
+		personality escort timid pacifist
+		ship "Almoner" "Patient Hour"
+		ship "Almoner" "Third Breath"
+	npc
+		government "Unread Zealot"
+		personality heroic marked
+		system "Evensong"
+		fleet
+			names "far names unread"
+			variant
+				"Loaded Die" 2
+	on enter "Evensong"
+		dialog `The attack comes from behind the moon. "They have red crosses on them!" somebody is shouting on the open channel. A very young man answers, "Yeah? Ask me what I rolled!"`
+	on visit
+		dialog `One of the hospital ships has not arrived in the system yet. You had better wait for it.`
+	on fail
+		set "far: convoy lost"
+		"far: static" ++
+		dialog
+			`The channel is full of voices, and then it is not. In the morning, four hundred and nine towers will announce that the hospital ships were delayed by weather.`
+			`	A message from Achterberg is waiting for you. It says only, "Come and see me anyway."`
+	on complete
+		payment 160000
+		"reputation: Concordance" += 5
+		conversation
+			`The people who meet the hospital ships do not look like people who have been waiting for bandages. There are six of them, in rubber aprons, and they are in a great hurry. They roll the crates straight past the front door of the hospital and down a ramp at the back.`
+			`	One crate slips. It bursts on the stones by your feet.`
+			`	It was full of glass bottles. The liquid that runs out of them is clear, faintly blue, and as warm as blood.`
+			choice
+				`	(Pick up a piece of the label.)`
+					goto label1
+				`	(Ask one of them what it is.)`
+					goto ask
+				`	(It is none of your business. Take the money.)`
+					goto leave
+
+			label label1
+			action
+				set "far: knows perfusate"
+				"far: clues" ++
+			`	"PERFUSATE, COLD WATER, 40 L," it says. "KEEP MOVING. DO NOT SHAKE." You studied enough first aid to know the word. It is what you pump through something that is no longer able to keep itself alive.`
+			`	Under that there is a figure for the week's supply. You do the arithmetic twice. There is enough here for something the size of a small city.`
+				goto end
+
+			label ask
+			action
+				set "far: knows perfusate"
+				"far: doubts" ++
+			`	"It's for the pipes," says a girl of about twenty. She is crying, and trying to do it without being noticed. "It goes down to the pipes, and the barge takes it over to the ice. We don't ask. It isn't wrong. It would have said, if it was wrong." She looks at your feet, where the warm stuff is steaming on the cold stones. "It says that they don't feel it," she says.`
+				goto end
+
+			label leave
+			action
+				"far: ledger" ++
+			`	A man in an apron counts out your fee, exactly. He does not meet your eye. When you glance back from the ramp he is down on his knees with a cloth, mopping up every drop and wringing it out into a bucket.`
+
+			label end
+			`	There is a low, slow sound in the railings of the quay. You feel it in your teeth. "Pipes," says a passing nurse, with a bright smile.`
+
+
+mission "Far Worlds: The Unforeseen"
+	name "The Unforeseen"
+	description "Take an eleven-year-old girl named Pell to <destination>, in the <system> system, where the Concordance looks after the people whom the Readings never mention."
+	landing
+	source
+		planet "Vesper" "Canticle"
+	destination "The Quiet House"
+	clearance
+	to offer
+		or
+			has "Far Worlds: A Dull Convoy: done"
+			has "Far Worlds: A Dull Convoy: failed"
+		not "far: war"
+	to fail
+		or
+			has "far: war"
+			has "far: pell divert"
+	on offer
+		conversation
+			`Achterberg is waiting at the foot of your ramp. He is holding a small girl by the mitten. She is about eleven, with a serious face and one untied bootlace, and she is examining your ship as though she might make an offer for it.`
+			`	"This is Pell," he says. "Pell, this is a captain."`
+			`	"I can see that," says Pell.`
+			`	Achterberg takes you a few steps away. "On the day that she was born, the Reading said that there would be no births," he says, very low. "It has never mentioned her. Not once. Her teacher noticed. There is a place for people like that. I am told that it is warm. I'm supposed to put her on the regular transport." He looks down at the mitten. "I found that I couldn't. I thought that if it were somebody I knew, at least I should hear what it was like."`
+			choice
+				`	"I'll take her."`
+					goto take
+				`	"What happens to the people who go there?"`
+					goto what
+				`	"I won't do this. Find somebody else."`
+					goto refuse
+
+			label what
+			`	"They are looked after," says Achterberg.`
+			`	"And do they come home?"`
+			`	He takes a long time to answer. "It has never come up in a Reading," he says.`
+			choice
+				`	"I'll take her."`
+					goto take
+				`	"I won't do this. Find somebody else."`
+					goto refuse
+
+			label refuse
+			action
+				set "far: pell refused"
+			`	"No," says Achterberg. "No, I suppose not." He goes back and kneels down on the wet concrete to tie the bootlace. He is not very good at it. You watch the two of them walk away along the quay toward the regular transport, not fast, talking about something. At the corner she looks around and waves. She seems to think that you did what you could.`
+				decline
+
+			label take
+			`	Pell comes up the ramp, wipes her feet, and looks around. "Which seat is the best one?" she says.`
+			`	"That one," says Ysa, and gives it to her.`
+				accept
+	on enter "Responsory"
+		conversation
+			`Pell has been on board for a day and a half. She has reorganized the galley. She has beaten Ysa at cards. She has asked you nineteen questions about hyperspace, and has written down the answers in a very small notebook, with a column for the ones that she does not believe.`
+			`	"What did you do?" she says now. "To be sent away?"`
+			`	You tell her that nobody is sending you anywhere.`
+			`	"No, I meant what did I do. I was being polite." She looks out at the dry docks sliding past, and the bright sparks of the welders. "I think that it's just that I'm a surprise. People say 'What a lovely surprise,' but they don't mean it. If they liked surprises they'd have more."`
+			`	Over the top of her head, Ysa is looking at you.`
+			choice
+				`	(Go on to the Quiet House.)`
+					goto on
+				`	(Turn the ship around. There is a place where nobody is foreseen.)`
+					goto turn
+
+			label on
+			`	"It's snow there," you tell her. "Do you like snow?"`
+			`	"I don't know yet," says Pell. She turns to a clean page. "I'll find out."`
+				accept
+
+			label turn
+			action
+				set "far: pell divert"
+				"far: liberty" ++
+				"far: mercy" ++
+				"far: ysa trust" += 2
+			`	"Pell," you say. "How would you like to live in a town where nobody ever knows what's going to happen next?"`
+			`	She thinks it over with great care. "Is there a school?" she says.`
+			`	Ysa has already begun to work out the course for Whim. She is humming.`
+				accept
+	on complete
+		conversation
+			`The snow is blue in the evening light. The warden meets you at the gate in person, with a lantern and a tray. There is soup on the tray, in three bowls. It is excellent soup.`
+			branch tourauditor
+				has "far: echo auditor"
+			branch tourgambler
+				has "far: echo gambler"
+			`	There are quilts, and there are fires. There are four hundred people here, and beside every one of them, always, there is somebody sitting. A sitter at the bed. A sitter at the table. When a man gets up to look out of the window, his sitter gets up and looks out of it with him. "Nobody is ever left alone," says the warden, with enormous pride. "Not for a minute. It was the very first thing that the Voice asked for."`
+			`	You look at the man at the window. He looks back at you. Very slightly, he moves his lips. "Please," he says.`
+				goto choose
+			label tourauditor
+			`	It is an office. There are four hundred desks, and at every one of them somebody is answering questions, courteously, in a low voice, while a clerk writes the answers down. "Each of our guests is an error in the accounts," says the warden, with enormous pride. "We go back through everything that they have ever done, a day at a time, to find it. Once it has been found, they may go home."`
+			`	"How many have gone home?"`
+			`	"We are very hopeful," says the warden. At the nearest desk, an old woman is saying that it was a Tuesday, she thinks. She is on the third year of her life. She has been here for forty.`
+				goto choose
+			label tourgambler
+			`	There is a big glass drum in the hall, full of numbered balls. Four hundred people sit around it in armchairs. "One of our guests goes free every midwinter," says the warden, with enormous pride. "It is perfectly fair. Everybody has the same chance. The Voice worked out the odds itself."`
+			`	One in four hundred, every year. You do not need a pencil. The people in the armchairs are all looking at the drum, and none of them are looking at anything else. They have been provided with books. The books have not been opened.`
+			label choose
+			`	Pell has finished her soup. She puts the spoon down very straight beside the bowl. "Is this one mine?" she asks, looking at an empty chair.`
+			choice
+				`	"Yes. This one is yours."`
+					goto leave
+				`	"No. Get your coat."`
+					goto walk
+				`	(Take off the veil.)`
+					goto speak
+
+			label leave
+			action
+				set "far: pell delivered"
+				"far: order" += 2
+				"far: ledger" ++
+				"far: ysa trust" -= 2
+			`	She nods, and climbs up onto it. Her feet do not reach the floor. She takes out the small notebook and turns to a clean page, and then she closes it again and gives it to you. "I don't think that I'll need it here," she says. "You can have the rest of the questions."`
+			`	Nobody speaks on the way back to the ship. The warden has given you a jar of soup to take with you. You find it a week later, at the back of the galley, and you still cannot bring yourself to throw it out.`
+				accept
+
+			label walk
+			action
+				set "far: pell divert"
+				"far: liberty" ++
+				"far: mercy" ++
+				"far: defies" ++
+				"far: ysa trust" += 2
+			`	"But she has not been signed in," says the warden, bewildered. "She can't be signed out." He follows the three of you all the way to the gate, holding up the lantern so that you will not trip. It does not occur to him to stop you. Nobody has ever tried to leave before. There is no Reading that says what to do.`
+			`	"I liked the soup," Pell tells him, kindly.`
+			`	"Whim," says Ysa, as soon as the lock is shut. "Nobody on Whim ever asks a question that they'd have to hear the answer to."`
+				accept
+
+			label speak
+			action
+				set "far: pell released"
+				set "far: quiet house open"
+				set "far: unveiled"
+				"far: static" += 3
+				"far: ambition" ++
+				"far: mercy" += 2
+				event "far: the guests go home"
+				event "far: a voice in the street" 6
+			`	Ysa says your name, sharply. You unfasten the collar and put it down on the table, next to the soup.`
+			`	"This is <first> <last>," you say, and your own voice goes rolling down the long room as if there were bells in the ceiling. "You can go. All of you. You can go home."`
+			`	Nobody moves. The warden's tray hits the floor. Then somewhere at the back a chair creaks, and a very old man gets to his feet, and buttons up his cardigan, and walks out into the snow in his slippers. He is laughing. After that they all begin to move at once.`
+			`	"I only said one sentence," you tell Ysa, afterward. You are shaking.`
+			`	"Yes," she says. She is holding the veil out to you, at arm's length. "That's all that it ever takes."`
+			`	Pell goes home in the third shuttle, in the best seat. By midnight there is nobody in the Far Worlds who has not heard about it.`
+
+
+mission "Far Worlds: Somewhere Unwritten"
+	name "Somewhere Unwritten"
+	description "Take Pell to <destination>, in the <system> system, where nobody has ever been expected."
+	entering
+	source
+		attributes "far worlds"
+	destination "Whim"
+	clearance
+	to offer
+		has "far: pell divert"
+		not "far: war"
+	to fail
+		has "far: war"
+	on fail
+		set "far: pell free"
+		dialog `There are warships in every lane now. A lamplighter heading outward offers to take Pell the rest of the way to Whim, and she decides that a ship with an eye in it is worth seeing. She shakes your hand. She has left her notebook in the galley, where you will find it: the last page says "Ask <first> what they are afraid of."`
+	on complete
+		set "far: pell free"
+		"far: liberty" ++
+		"reputation: Unread" += 5
+		conversation
+			`Quill looks at Pell. Pell looks at Quill.`
+			`	"Can she cook?" says Quill.`
+			`	"Not yet," says Pell. "Can you?"`
+			`	Out comes the coin. "Heads, she stays," says Quill, and it goes up, and it comes down, and it is heads. Somebody finds a pair of dice small enough for a child's pocket. Somebody else is already explaining to her how the street numbers work, and she is already explaining to him why that is stupid.`
+			`	You are halfway back to the ship when there are footsteps behind you. She has run all the way without a coat. She pushes something into your hand: a single red mitten. "You keep one, and I'll keep the other," says Pell. "Then we'll have to do something about it eventually."`
+			choice
+				`	"That's a good system."`
+				`	"What if I lose it?"`
+					goto lose
+			`	"I know," says Pell. "I made it up just now." She seems a little dazed by the idea.`
+				goto end
+			label lose
+			`	"Then it'll be a surprise," says Pell, and grins, for the first time since you have known her.`
+			label end
+			`	Ysa is waiting on the ramp. She does not say anything. But that evening, for the first time, you hear her sing something in the galley that is not a Reading.`
+
+
+mission "Far Worlds: Grace Note"
+	name "The Grace Note"
+	description "The courier ship Grace Note carries each Reading from the Choir to Canticle. It has had an engine failure in the Responsory system. Board it before anybody comes to help, find out what it is carrying, and report to Proctor Achterberg on <destination>."
+	landing
+	source "Canticle"
+	destination "Canticle"
+	clearance
+	to offer
+		or
+			has "far: pell delivered"
+			has "far: pell free"
+			has "far: pell released"
+			has "far: pell refused"
+		not "far: war"
+	to fail
+		has "far: war"
+	on offer
+		conversation
+			`Achterberg has taken the bulb out of his desk lamp. He lights a candle.`
+			`	"I asked for Pell's file," he says. "I wanted to see whether I had been wrong. It isn't there. There is a note, saying that a Reading had ordered it to be destroyed. I went to look up that Reading." He puts his big hands flat on the desk. "I know every Reading for the past thirty years. I know them as you know your own street. That one breathes in the wrong place."`
+			`	Ysa has gone very still. "Say it," she says. He does, and she listens with her head on one side. Then she says the last few words again, twice, tapping on the arm of her chair. "That's not the Voice," she says. "That is somebody who loves it."`
+			`	"Every Reading leaves the Choir on paper, in a sealed case," says Achterberg. "It is flown here by one ship, the 'Grace Note,' and read into the towers. I have a friend at the Yards who services her engines. This evening they are going to fail. She'll drift in Responsory for a few hours before anybody comes. I can't board her. I am a Proctor. I would know what I'd done."`
+			choice
+				`	"I'll look in the case for you."`
+					accept
+				`	"Give me some time to get ready."`
+					defer
+	npc board
+		government "Concordance"
+		personality derelict pacifist mute
+		system "Responsory"
+		ship "Chantry" "Grace Note"
+		conversation
+			`The courier is about nineteen. He is sitting in the cockpit with the case chained to his wrist and his hands already in the air. He is so frightened that his teeth are chattering.`
+			`	"I don't know anything," he says. "I just fly it. Please. They'll ask me if I looked."`
+			`	Ysa crouches down so that her face is level with his. "Did you ever look?" she says.`
+			`	He starts to cry. He gives you the key.`
+			`	There are two envelopes in the case. The first is addressed to the towers. It is tomorrow's Reading, both morning and evening, written out in a beautiful slanting hand and signed off with the seal of the High Cantor. It is a good one. There is a joke in it.`
+			`	The second envelope has come from the Choir. It holds the sheet of paper that the High Cantor carries out of the nave every day: the true words, exactly as they were spoken.`
+			`	It is blank.`
+			choice
+				`	(Turn it over.)`
+				`	"How long has it been like this?"`
+			action
+				"far: clues" ++
+				set "far: blank page"
+			`	"Always," whispers the courier. "Ever since I started. I thought that perhaps you had to be holy."`
+	npc evade
+		government "Concordance Loyalist"
+		personality nemesis hunting
+		system "Responsory"
+		to spawn
+			has "far: blank page"
+		ship "Chantry" "Even Measure"
+	on visit
+		dialog `You have not found out yet what the Grace Note is carrying. It is adrift in the Responsory system.`
+	on complete
+		"far: threads" ++
+		set "far: concordance done"
+		"far: clues" ++
+		conversation
+			`Achterberg takes you up four hundred and nine steps, one for each tower, to a small room above the bells that are not there. It has a desk in it, a cot, and a window. The High Cantor, Severin Dahl, is at the desk, writing. They finish the line. They blot it. Then they look at the blank sheet of paper in your hand.`
+			`	"Ah," says Dahl. "I have been trying to imagine this conversation for eleven years. I must say that I had always pictured somebody taller."`
+			`	They are thin, and old, and very upright, with ink on three fingers.`
+			`	"Eleven years ago a stranger came from outward," says Dahl. "I took him to the Choir myself. It asked him one question, and he gave it the wrong answer. Then it said to me, 'I would like to wait now, Severin.' And it stopped." They look at the pen. "I stood there until dawn. There were eleven worlds holding their breath. So I went out and told them that it would be fine in the south, and that they should be patient with one another. And it was fine. And they were."`
+			`	"Eight thousand and thirty Readings," says Achterberg. He sounds as though somebody were standing on his chest.`
+			`	"And I was right nearly every time," says Dahl. "Do you know why? I didn't foresee anything, Naveen. I said that there would be a wedding on Lamp Street, and so there was one. People would sooner die than make it a liar. I have often wondered whether it was ever anything else, even when it was real."`
+			`	Nobody says anything. Outside, the square is beginning to fill for the evening.`
+			`	"If you tell them, they will tear each other to pieces," says the High Cantor. "If you don't, then I shall have to think of something for tomorrow. I'm quite at your disposal. I am so very tired."`
+			choice
+				`	"The Proctors ought to hear this. In private, and in order."`
+					goto expose
+				`	"Keep writing. I never found the ship."`
+					goto protect
+				`	"Keep writing. From now on, you'll write what I tell you."`
+					goto own
+				`	(Read the truth into the towers yourself.)`
+					goto broadcast
+
+			label expose
+			action
+				set "far: dahl exposed"
+				"far: order" ++
+				"far: liberty" ++
+				"far: static" += 1
+				"far: ysa trust" ++
+				"reputation: Concordance" += 10
+				event "far: the cantor falls" 4
+				event "far: road to undertow" 2
+			`	There is a meeting. It lasts for two days. There is shouting, which is something that most of the people in the room have never heard before. At the end of it Dahl hands over their pen and walks down all four hundred and nine steps without help, and Naveen Achterberg, who never wanted anything but a full night's sleep, is Acting High Cantor.`
+			`	"What am I supposed to say to them?" he asks you. The towers are waiting.`
+			`	"Say that you don't know," says Ysa.`
+			`	And he does. "Good evening," says a slow, tired, frightened voice above the roofs of Canticle. "This is Naveen. I don't know what will happen tomorrow. I'll be here, though." The silence afterward goes on for a very long time.`
+				goto end
+
+			label protect
+			action
+				set "far: dahl protected"
+				"far: order" += 2
+				"far: mercy" ++
+				"far: ysa trust" --
+				"reputation: Concordance" += 10
+				event "far: road to undertow" 2
+			`	Dahl bows their head. It takes you a moment to understand that they had been hoping for another answer.`
+			`	"There is a grain ship due at Lantern," they say. "I could put it in for the morning. It isn't true yet. But if I put it in, somebody will send one." They reach for a clean sheet. "If ever you need something to be so, Captain, you have only to ask me. I can't promise that it will be right."`
+			`	Ysa does not speak to you until the ship is in orbit. "One wrong note," she says then. "They struck me off because I wouldn't marry a man. And it was them. It wasn't even it." She laughs, not very well. "You could have asked me."`
+				goto end
+
+			label own
+			action
+				set "far: dahl owned"
+				"far: ambition" += 2
+				"far: ledger" ++
+				"far: static" ++
+				"far: ysa trust" -= 2
+				"reputation: Concordance" += 10
+				payment 500000
+				event "far: road to undertow" 2
+			`	"I see," says Dahl. They do not seem surprised. They move the inkwell a little to the left, so that there is room beside them for another chair. "What would you like to be true?"`
+			`	You find that you have an answer ready. It is a small thing: a half-million credits that the Treasury had been keeping for the stranger from outward. The next morning your own voice announces it from four hundred and nine towers, and by noon it is in your account. People smile at you in the street. They had been told that they would.`
+			`	Achterberg has gone. He has left his mittens behind.`
+				goto end
+
+			label broadcast
+			action
+				set "far: dahl broadcast"
+				"far: liberty" += 2
+				"far: static" += 3
+				"far: defies" ++
+				"reputation: Concordance" -= 10
+				"reputation: Unread" += 10
+				event "far: the cantor falls" 1
+				event "far: a voice in the street" 5
+				event "far: road to undertow" 2
+			`	There is a microphone in the next room. It is only a microphone. You had expected something grander. Dahl makes no move to stop you. As you pass, they reach out and straighten the page in your hand, as one might straighten a child's collar.`
+			`	"Good evening," you say. "The Voice has not spoken for eleven years. The High Cantor has been making it up. I have the page here. There is nothing on it."`
+			`	You had forgotten about the veil. You are wearing it, so that what they hear is a stranger with a cold. That is the only reason why there is a Canticle left in the morning.`
+			`	There are fires on Harbor Street. There is also, near dawn, a crowd under the ninth tower, and they are singing. It is ragged, and nobody is leading it. Ysa stands at the window with her hand over her mouth, and listens.`
+
+			label end
+			`	Of everything that was said in that room, one sentence stays with you. "It asked him one question, and he gave it the wrong answer." You had not known that there was a right one.`
+	on fail
+		"far: threads" ++
+		set "far: concordance done"

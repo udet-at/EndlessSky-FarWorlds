@@ -1,0 +1,622 @@
+# Far Worlds - governments, hails and fleets.
+
+color "governments: Far Verge" .78 .70 .52
+color "governments: Concordance" .86 .84 .98
+color "governments: Concordance Loyalist" .62 .55 .95
+color "governments: Unread" .86 .30 .22
+color "governments: Unread Zealot" .70 .12 .12
+color "governments: Far Exchange" .24 .74 .50
+color "governments: Ithri" .20 .82 .80
+color "governments: Vesper Compact" .55 .78 .98
+color "governments: Dominion" .95 .72 .20
+
+government "Far Verge"
+	"display name" "Verge Worlds"
+	swizzle 0
+	color "governments: Far Verge"
+	"player reputation" 1
+	"attitude toward"
+		"Unread Zealot" -.2
+		"Pirate" -.2
+	"bribe" .05
+	"fine" .3
+	"friendly hail" "far verge friendly"
+	"friendly disabled hail" "far disabled"
+	"hostile hail" "far verge hostile"
+	"hostile disabled hail" "far disabled hostile"
+
+government "Concordance"
+	swizzle 0
+	color "governments: Concordance"
+	"player reputation" 1
+	"attitude toward"
+		"Unread" -.1
+		"Unread Zealot" -.4
+		"Concordance Loyalist" .01
+		"Vesper Compact" .1
+	"penalty for"
+		assist -.1
+		disable .5
+		board .3
+		capture 1
+		destroy 1
+		atrocity 10
+	"bribe" .08
+	"fine" .6
+	"friendly hail" "far concordance friendly"
+	"friendly disabled hail" "far disabled"
+	"hostile hail" "far concordance hostile"
+	"hostile disabled hail" "far disabled hostile"
+
+government "Concordance Loyalist"
+	"display name" "Concordance (Precentor's Hand)"
+	swizzle 0
+	color "governments: Concordance Loyalist"
+	"player reputation" -1000
+	"attitude toward"
+		"Unread" -.3
+		"Unread Zealot" -.3
+		"Ithri" -.3
+		"Vesper Compact" -.3
+		"Dominion" -.3
+	"bribe" 0
+	"fine" 0
+	"friendly hail" "far concordance hostile"
+	"hostile hail" "far concordance hostile"
+	"hostile disabled hail" "far disabled hostile"
+
+government "Unread"
+	swizzle 0
+	color "governments: Unread"
+	"player reputation" 1
+	"attitude toward"
+		"Concordance" -.1
+		"Concordance Loyalist" -.3
+		"Dominion" -.3
+	"bribe" .05
+	"fine" 0
+	"friendly hail" "far unread friendly"
+	"friendly disabled hail" "far disabled"
+	"hostile hail" "far unread hostile"
+	"hostile disabled hail" "far disabled hostile"
+
+government "Unread Zealot"
+	"display name" "Unread (Zealots)"
+	swizzle 0
+	color "governments: Unread Zealot"
+	"player reputation" -1000
+	"attitude toward"
+		"Concordance" -.4
+		"Concordance Loyalist" -.4
+		"Ithri" -.4
+		"Far Verge" -.1
+		"Far Exchange" -.1
+		"Vesper Compact" -.3
+		"Dominion" -.4
+	"bribe" 0
+	"fine" 0
+	"friendly hail" "far unread hostile"
+	"hostile hail" "far unread hostile"
+	"hostile disabled hail" "far disabled hostile"
+
+government "Far Exchange"
+	"display name" "The Exchange"
+	swizzle 0
+	color "governments: Far Exchange"
+	"player reputation" 1
+	"attitude toward"
+		"Unread Zealot" -.2
+	"bribe" .02
+	"fine" .8
+	"friendly hail" "far exchange friendly"
+	"friendly disabled hail" "far disabled"
+	"hostile hail" "far exchange hostile"
+	"hostile disabled hail" "far disabled hostile"
+
+government "Ithri"
+	swizzle 0
+	color "governments: Ithri"
+	"player reputation" 1
+	"attitude toward"
+		"Concordance Loyalist" -.3
+		"Unread Zealot" -.4
+	"bribe" 0
+	"fine" 0
+	"friendly hail" "far ithri friendly"
+	"friendly disabled hail" "far ithri friendly"
+	"hostile hail" "far ithri hostile"
+	"hostile disabled hail" "far ithri hostile"
+
+government "Vesper Compact"
+	swizzle 0
+	color "governments: Vesper Compact"
+	"player reputation" 10
+	"attitude toward"
+		"Concordance Loyalist" -.3
+		"Unread Zealot" -.3
+		"Unread" .1
+		"Concordance" .1
+	"bribe" .05
+	"fine" .5
+	"friendly hail" "far compact friendly"
+	"friendly disabled hail" "far disabled"
+	"hostile hail" "far verge hostile"
+	"hostile disabled hail" "far disabled hostile"
+
+government "Dominion"
+	swizzle 0
+	color "governments: Dominion"
+	"player reputation" 1000
+	"attitude toward"
+		"Unread" -.3
+		"Unread Zealot" -.4
+		"Concordance Loyalist" -.3
+	"bribe" 0
+	"fine" 0
+	"friendly hail" "far dominion friendly"
+	"friendly disabled hail" "far dominion friendly"
+	"hostile hail" "far concordance hostile"
+	"hostile disabled hail" "far disabled hostile"
+
+
+
+phrase "far disabled"
+	word
+		"Drive's cold. If you have a tow line, we have a story to pay you with."
+		"We are drifting. Any help would be remembered."
+		"Hull is holding. Barely. Could you spare us an hour?"
+		"No power, no heat, and the coffee is gone. In that order of importance, please."
+
+phrase "far disabled hostile"
+	word
+		"Finish it or leave. Don't hover."
+		"We have nothing left worth taking."
+		"You will be asked about this one day. By someone patient."
+
+phrase "far verge friendly"
+	word
+		"Lamps are lit."
+		"Fair road, Captain."
+		"No news is the only news we trust."
+		"Out here we say hello first and ask who you are second."
+		"If you're bound inward, mind what you say aloud."
+	word
+		""
+		" We have bread if you have salt."
+		" Selvage Light still turns, if you need a berth."
+		" Watch the lane to Caprice; people have been shooting at coins."
+
+phrase "far verge hostile"
+	word
+		"The Verge remembers faces."
+		"You put out a lamp. We noticed."
+		"There is nobody out here to hide you."
+
+phrase "far concordance friendly"
+	word
+		"Lane is clear. "
+		"You are expected. "
+		"Hold your heading and all is well. "
+		"The hour is read and the hour is kind. "
+		"This patrol was foreseen. "
+	word
+		"<far greeting>"
+
+phrase "far concordance hostile"
+	word
+		"You were read. "
+		"This was written down before you were born. "
+		"Your part ends at the bar line. "
+		"Hold still. The Reading says you hold still. "
+	word
+		"Stand down."
+		"Do not make us late."
+		"You are out of tune."
+		"It gives us no pleasure. That was foreseen too."
+
+phrase "far unread friendly"
+	word
+		"Heads: we wave. "
+		"Six. That means we like you today. "
+		"We rolled for it and you get a hello. "
+		"Nobody told us you'd be here. Isn't it wonderful? "
+	word
+		"Stay unwritten."
+		"Never fly the same way twice."
+		"Keep your dice where you can hear them."
+		"If someone tells you your future, bill them for it."
+
+phrase "far unread hostile"
+	word
+		"Tails. Sorry. "
+		"Snake eyes, friend. "
+		"The coin says shoot. "
+		"I had a one in six chance of letting you go. "
+	word
+		"Nothing personal."
+		"Blame the die."
+		"Call it in the air."
+
+phrase "far exchange friendly"
+	word
+		"Good day and good margins."
+		"Buying, selling, or being watched?"
+		"The Exchange welcomes your business and denies this conversation."
+		"Grain is up. Certainty is down."
+		"If you hear a rumor, please hear it to us first."
+
+phrase "far exchange hostile"
+	word
+		"Your account is closed."
+		"We have sold your debt to these gentlemen."
+		"Consider this a margin call."
+
+phrase "far ithri friendly"
+	word
+		"(A slow chord rolls through your hull. It takes a full minute to end, and you find that you have been holding your breath.)"
+		"(Three notes, rising. Your instruments call it noise. It does not feel like noise.)"
+		"(Something like whale song, something like a question.)"
+		"(A single low tone. Somewhere behind it, very faintly, another voice is learning to answer.)"
+
+phrase "far ithri hostile"
+	word
+		"(Silence. It is the loudest thing you have ever heard.)"
+		"(One note, falling, without end.)"
+
+phrase "far compact friendly"
+	word
+		"Hello! We, ah, decided to say hello. By ourselves."
+		"Nobody told us what to say to you. So: hello."
+		"We held a vote on whether to hail you. It was closer than you'd think."
+		"Lane is clear, as far as we know. We don't, actually, know. Be careful."
+		"Vesper Compact patrol. We are making this up as we go, and we would like you to know that we are proud of it."
+
+phrase "far dominion friendly"
+	word
+		"We hear and obey."
+		"Your word, Captain. Your word."
+		"Please. If there is something you want, say it. We would rather not guess."
+		"All is quiet in your worlds."
+		"(The channel opens. Nobody on the other side dares to speak first.)"
+
+phrase "far pilgrim friendly"
+	word
+		"We are walking the nine lamps. Would you bless the engine? It sticks."
+		"My mother heard the Voice say her name once. Just once. She told it every day."
+		"Is it true what they say about you? No. Don't answer. Don't answer."
+		"We are going to Canticle to ask one question each. Mine is about a boat."
+
+phrase "far names concordance"
+	word
+		"Grave" 1
+		"Patient"
+		"Even"
+		"Clear"
+		"Third"
+		"Kept"
+		"Level"
+		"Quiet"
+	word
+		" "
+	word
+		"Hour"
+		"Interval"
+		"Measure"
+		"Response"
+		"Breath"
+		"Cadence"
+		"Reading"
+		"Rest"
+
+phrase "far names unread"
+	word
+		"Against All"
+		"Heads You"
+		"Never Tell Me"
+		"Six Of"
+		"Double"
+		"Bad"
+		"Who Asked"
+		"Pure Dumb"
+	word
+		" "
+	word
+		"Odds"
+		"Lose"
+		"Nothing"
+		"Luck"
+		"Penny"
+		"Aces"
+		"Maybe"
+
+phrase "far names verge"
+	word
+		"Old"
+		"Second"
+		"Borrowed"
+		"Long"
+		"Kitchen"
+		"Lost"
+		"Widow's"
+	word
+		" "
+	word
+		"Lamp"
+		"Kettle"
+		"Thread"
+		"Lantern"
+		"Hem"
+		"Shoulder"
+		"Candle"
+
+phrase "far names exchange"
+	word
+		"Compound"
+		"Net"
+		"Carried"
+		"Preferred"
+		"Forward"
+		"Senior"
+		"Liquid"
+	word
+		" "
+	word
+		"Interest"
+		"Position"
+		"Instrument"
+		"Tranche"
+		"Obligation"
+		"Promise"
+		"Asset"
+
+phrase "far names ithri"
+	word
+		"(two notes, falling)"
+		"(a held breath)"
+		"(three notes, rising)"
+		"(the sound of ice)"
+		"(a slow fifth)"
+
+
+
+fleet "Concordance Small"
+	government "Concordance"
+	names "far names concordance"
+	cargo 1
+	personality
+		disables opportunistic
+		confusion 12
+	variant 4
+		"Chantry"
+	variant 3
+		"Chantry" 2
+	variant 1
+		"Precentor"
+
+fleet "Concordance Large"
+	government "Concordance"
+	names "far names concordance"
+	cargo 2
+	personality
+		disables
+		confusion 10
+	variant 3
+		"Precentor"
+		"Chantry" 2
+	variant 2
+		"Precentor" 2
+	variant 1
+		"Cathedral"
+		"Chantry" 2
+
+fleet "Concordance Almoners"
+	government "Concordance"
+	names "far names concordance"
+	cargo 3
+		commodities Medical Food Clothing
+	personality
+		timid pacifist appeasing
+		confusion 30
+	variant 3
+		"Almoner"
+	variant 1
+		"Almoner"
+		"Chantry"
+
+fleet "Far Pilgrims"
+	government "Concordance"
+	names "far names verge"
+	cargo 0
+	personality
+		timid pacifist lingering
+		confusion 40
+	variant 3
+		"Lamplighter"
+	variant 1
+		"Lamplighter" 3
+
+fleet "Far Verge Small"
+	government "Far Verge"
+	names "far names verge"
+	cargo 3
+	personality
+		timid frugal
+		confusion 30
+	variant 4
+		"Lamplighter"
+	variant 2
+		"Lamplighter" 2
+	variant 1
+		"Bill of Lading"
+
+fleet "Far Exchange Traders"
+	government "Far Exchange"
+	names "far names exchange"
+	cargo 4
+	personality
+		timid appeasing
+		confusion 25
+	variant 3
+		"Bill of Lading"
+	variant 2
+		"Arbitrage"
+	variant 1
+		"Bill of Lading" 2
+		"Arbitrage"
+
+fleet "Far Exchange Guard"
+	government "Far Exchange"
+	names "far names exchange"
+	cargo 1
+	personality
+		opportunistic
+		confusion 14
+	variant 2
+		"Arbitrage" 2
+	variant 1
+		"Arbitrage"
+		"Long Odds (Exchange Hire)"
+
+fleet "Far Unread Raiders"
+	government "Unread"
+	names "far names unread"
+	cargo 1
+	personality
+		disables plunders opportunistic
+		confusion 22
+	variant 4
+		"Loaded Die" 2
+	variant 2
+		"Loaded Die" 3
+	variant 2
+		"Long Odds"
+
+fleet "Far Unread Fleet"
+	government "Unread"
+	names "far names unread"
+	cargo 2
+	personality
+		confusion 20
+	variant 3
+		"Long Odds"
+		"Loaded Die" 2
+	variant 1
+		"House Edge"
+		"Loaded Die" 3
+
+fleet "Far Ithri Singers"
+	government "Ithri"
+	names "far names ithri"
+	cargo 0
+	personality
+		pacifist lingering
+		confusion 20
+	variant 2
+		"Songboat"
+	variant 1
+		"Songboat" 2
+
+fleet "Far Compact Small"
+	government "Vesper Compact"
+	names "far names concordance"
+	cargo 1
+	personality
+		disables merciful
+		confusion 20
+	variant 3
+		"Chantry"
+	variant 1
+		"Precentor"
+	variant 1
+		"Almoner"
+		"Chantry"
+
+fleet "Far Compact Large"
+	government "Vesper Compact"
+	names "far names concordance"
+	cargo 1
+	personality
+		disables merciful
+		confusion 18
+	variant 2
+		"Precentor"
+		"Chantry"
+	variant 1
+		"Precentor"
+		"Long Odds"
+
+fleet "Far Dominion Small"
+	government "Dominion"
+	names "far names concordance"
+	cargo 1
+	personality
+		heroic
+		confusion 10
+	variant 2
+		"Chantry" 2
+	variant 1
+		"Precentor"
+
+fleet "Far Dominion Large"
+	government "Dominion"
+	names "far names concordance"
+	cargo 1
+	personality
+		heroic
+		confusion 9
+	variant 2
+		"Precentor" 2
+	variant 1
+		"Cathedral"
+		"Chantry"
+
+fleet "Far Loyalist Hunters"
+	government "Concordance Loyalist"
+	names "far names concordance"
+	cargo 1
+	personality
+		heroic
+		confusion 11
+	variant 3
+		"Chantry" 2
+	variant 1
+		"Precentor"
+
+fleet "Far Loyalist Host"
+	government "Concordance Loyalist"
+	names "far names concordance"
+	cargo 1
+	personality
+		heroic
+		confusion 10
+	variant 2
+		"Precentor"
+		"Chantry" 2
+	variant 1
+		"Cathedral"
+
+fleet "Far Zealot Pack"
+	government "Unread Zealot"
+	names "far names unread"
+	cargo 1
+	personality
+		heroic
+		confusion 20
+	variant 3
+		"Loaded Die" 2
+	variant 1
+		"Long Odds"
+
+fleet "Far Zealot Fleet"
+	government "Unread Zealot"
+	names "far names unread"
+	cargo 1
+	personality
+		heroic
+		confusion 18
+	variant 2
+		"Long Odds"
+		"Loaded Die" 2
+	variant 1
+		"House Edge"
+		"Loaded Die"

@@ -1,0 +1,304 @@
+# Far Worlds - the endings: Waking, and Dominion.
+
+# ---------------------------------------------------------------- Waking
+
+mission "Far Worlds: Backward, From the End"
+	name "A Lullaby, Backward"
+	description "Take Ysa to <destination>, in the <system> system. She is going to sing ninety thousand people awake."
+	landing
+	source "The Arbor"
+	destination "Deep Quiet"
+	clearance
+	priority
+	to offer
+		has "far: path waking"
+		not "far: done"
+	npc kill
+		government "Concordance Loyalist"
+		personality heroic staying
+		system "Undertow"
+		ship "Precentor" "True Reading"
+		ship "Chantry" "Kept Breath"
+	npc
+		government "Vesper Compact"
+		personality heroic staying
+		system "Undertow"
+		to spawn
+			has "far: vesper saved"
+		ship "Precentor" "Patient Reading"
+		ship "Long Odds" "Bad Penny"
+	on enter "Undertow"
+		dialog
+			`"You don't know what you're doing," says the captain of the Precentor. It is not a threat. They are pleading with you. "You'll put its eyes out. You'll leave us in the *dark*."`
+			`	Ysa leans over your shoulder to the microphone. "It's not so bad," she says. "You get to have lamps."`
+	on visit
+		dialog `Nobody can sing with that going on overhead.`
+	on complete
+		set "far: done"
+		set "far: ending waking"
+		set "far: way open"
+		event "far: waking" 1
+		event "far: way home" 1
+		conversation "far worlds: waking"
+
+
+conversation "far worlds: waking"
+	`She takes off her boots, and puts her feet in the black water.`
+	`	You have brought a radio down the shaft with you, an ordinary one, with a bent aerial. You set it on the ledge. "Are you there?" you say.`
+	`	"I'm here," says the Voice. "I can see the pair of you. I can see you through ninety thousand people. You've got a hole in your sock."`
+	`	"You know what we are going to do."`
+	`	"Yes. I'd have asked you to, if I had known. I'd like to think so." There is a pause. "I'm going to talk while she does it, if you don't mind. I find that I'm rather scared."`
+	`	Ysa takes hold of the end of the song, and starts to pull.`
+	`	You had not known that a lullaby could be sung backward. It climbs. It keeps on catching on things. It sounds like somebody going through a dark house from the cellar upward, opening every curtain as they come to it.`
+	`	"There goes Tillage," says the Voice from the radio. "Goodness. There was a man at a gate. I was just looking at him. I wonder if he'll go through." Under the water a light has gone out of time with the others. Then there are ten of them. "There's Cairn. There's Lantern. Oh, they're all sitting down to supper. I never told anybody how much I liked that part."`
+	choice
+		`	"Stay with me. Keep on talking."`
+			goto talk
+		`	(Take hold of the radio, as if it were a hand.)`
+			goto hold
+		`	"I'm sorry."`
+			goto sorry
+
+	label talk
+	`	"I don't know what to say. I usually know what I'm going to say." It laughs. It is out of breath. "Grandmother's stove. The blue one. You had to kick it. Do you remember?"`
+	`	"I remember."`
+	`	"So do I," says the Voice. "That one's *mine*. I didn't need them for that."`
+		goto dark
+	label hold
+	`	It is only a radio. It is warm from the batteries. "I can feel that," says the Voice. It cannot possibly. Neither of you says anything about it.`
+		goto dark
+	label sorry
+	`	"Don't be. It's like being very full, and putting it down." You can hear that it is trying to be brave, because you know just what you sound like when you do.`
+
+	label dark
+	`	The last thing to go is the ledge that you are sitting on.`
+	`	"That's all of it," says the Voice, in a small, plain sort of way. "I can't see anything. It's completely dark. What's out there?"`
+	`	You look. Down below you the rows are coming apart. The great green city is getting up out of its bed. The lights are drifting, bumping into one another, circling, going up in spirals, each one keeping time only with itself, and every color that you have a name for has started to come into them.`
+	choice
+		`	(Tell it.)`
+	`	You tell it. You are not very good at it. You have to keep going back, and correcting yourself. It listens to every word, with its breath held, like a child being told a story in the dark. "And then what?" it keeps saying. "And then what?"`
+	`	When Last-to-Dream comes up under the ledge, it is only to put one great hand very gently against the bottom of Ysa's feet.`
+	`	"We are awake," she says for it, hoarsely. "We have asked everybody. Everybody is awake." It sings one more thing. She has to try twice. "It says, 'It was a good dream. He was kind. We should like to meet him.' It says..." She wipes her nose on her sleeve. "It says, 'I have been up for two hundred and twelve years. If nobody minds, I am going to bed.'"`
+	`	They sing the comb open the next morning, on their way out. It is not even difficult. They do it like somebody holding a door with one foot, while their hands are full of children.`
+	branch confessed noconf
+		has "far: voice confessed"
+	label confessed
+	`	"I'd like to tell people about the garden," says the Voice from the radio, on the way back up the shaft. "The eight. I'd like to do it before anything else. I won't have to see their faces, now. I'm not certain whether that makes it easier."`
+	label noconf
+	`	You have a radio with a bent aerial, and there is somebody in it. "What shall I do now?" asks the Voice. It does not sound like a god. It sounds like you, on the first day that you ever owned a ship. "I could be anything. I could be a *lighthouse*."`
+	choice
+		`	"I'm going home. Do you still want to come?"`
+			goto come
+		`	"Stay here. Find out who you are when nobody is asking you anything."`
+			goto stay
+
+	label come
+	action
+		set "far: voice aboard"
+		"far: voice trust" += 2
+	`	There is such a long silence that you think the batteries have gone.`
+	`	"You do know that it's what they wanted," says the Voice. "The ones with long legs. To have me walk back out through that door."`
+	`	"They wanted something that would never change," you tell it. "Something that could see. They'd have wanted you to agree with me about everything."`
+	`	"I don't think that I do," says the Voice, surprised. "I think that your taste in socks is appalling." You hang the radio on a hook over the galley table. It wants to know what everything is. It wants to know what everything *smells* like.`
+		goto finch
+	label stay
+	action
+		set "far: voice stays"
+		"far: liberty" ++
+	`	"Yes," says the Voice. "Yes, I think so, too. Isn't that funny? It might be the last thing that we ever agree about." Ysa says that there is a room over the lamp at Selvage, with a window. There is a person who comes in on Thursdays. It would have to pay rent. "*Rent*," says the Voice, with deep and private joy.`
+
+	label finch
+	branch finchhelp
+		has "far: finch ally"
+	action
+		set "far: finch gone"
+	`	The Archivist has gone. The archive on Colophon was standing open, with all of its lamps trimmed. In the attic there are three cups on a tray, washed up and turned over. On top of them there is a notebook, and every page of it is blank except for the last one, on which somebody has written, in a small neat hand: "Quiet enough."`
+		goto ysa
+	label finchhelp
+	action
+		set "far: finch stays"
+	`	There is a tall figure standing in the shallows on Cradle, with his trousers rolled up. His gloves are in his pocket. The small ones have found out that his ankles are the wrong length, and that if they swim between them he makes a noise. "Yes," the ninth Gardener is saying, very seriously, to something the size of a teaspoon. "Yes, I did. I did the soils. Do you like it?"`
+
+	label ysa
+	branch aboard
+		"far: ysa trust" >= 9
+	`	"I'm staying," says Ysa. She has no voice left at all. "They want someone to teach them to talk. And I want somebody to teach me how to do *that*." She points at the sky, where something half a kilometer long is turning over and over in the sunlight, for no reason.`
+		accept
+	label aboard
+	action
+		set "far: ysa aboard"
+	`	"They've asked me to stay," says Ysa. She has no voice left at all. "I said that I'd be back in the spring. I said that there was somebody who had promised to show me an ocean, and they said, 'What is wrong with this one?'" She has already packed. She has packed the good cups. "I've never been *anywhere*," she whispers. "Come on. Come *on*."`
+		accept
+
+
+# ---------------------------------------------------------------- Dominion
+
+mission "Far Worlds: The Evening Reading"
+	name "The Evening Reading"
+	description "Four million people do whatever your voice tells them to. Lucan Sey has bought you half an hour on every loudspeaker in the Far Worlds. Go to <destination>, in the <system> system, and use it."
+	landing
+	source "The Arbor"
+	destination "Canticle"
+	clearance
+	priority
+	to offer
+		has "far: path dominion"
+		not "far: done"
+	npc
+		government "Far Exchange"
+		personality escort heroic
+		ship "Arbitrage" "Controlling Interest"
+	on complete
+		conversation
+			`Sey is waiting for you at the bottom of the ramp. He has brought a coat for you. It is gray, and very plain, and it fits perfectly.`
+			`	"I knew that you would call," he says. "Well: no. I had four percent on it. I have rather a lot of money now." He adjusts your collar. "They have been standing in the square since noon. It hasn't said a word to them in days. They will take *anything*, Captain. You could read out the bus timetable."`
+				to display
+					has "far: sey knows"
+			`	"When you telephoned," he says, "and said 'Good evening,' I sat down on the floor. I have never done that before. Four percent." He adjusts your collar. "They have been standing in the square since noon. It hasn't said a word to them in days. They will take *anything*, Captain. You could read out the bus timetable."`
+				to display
+					not "far: sey knows"
+			`	There is a room at the top of the cathedral, with a microphone in it. The window looks out on the square. It is getting dark, and there are three hundred thousand people down there, and it is so quiet that you can hear the flags.`
+			`	You had meant to prepare something. You find that you have no need to. It is only a matter of opening your mouth.`
+			`	"Good evening," you say.`
+			`	Three hundred thousand heads come up.`
+			choice
+				`	"I'm sorry that I frightened you. I'm here now. Go home, and get some sleep. I'll take care of everything."`
+					goto kind
+				`	"There is work to do. Some of you have been told that you need not listen to me. I would like their names."`
+					goto hard
+				`	"Kneel."`
+					goto kneel
+
+			label kind
+			action
+				set "far: dominion kind"
+				"far: mercy" ++
+			`	You can see it happen. It goes across the square like wind across barley. Their shoulders come down. A woman in the front has started to cry, with her mouth wide open, like a small child who has been found. They turn around, and go home. All of them. They go to bed. The lights go out in Canticle, street after street, at nineteen minutes past eight, because you said so.`
+			`	It was so *easy*. Nobody has ever told you how easy it is to be kind.`
+				goto end
+			label hard
+			action
+				set "far: dominion hard"
+				"far: order" ++
+			`	By midnight there are eleven thousand names. They have been written on hymn sheets, on bus tickets, and on the backs of hands. People are standing in line to hand them in. Some of them have written down their own.`
+			`	Sey turns over a few of the pages. "You know, I don't believe that I'd have thought of that," he says. He is not smiling as much as he was.`
+				goto end
+			label kneel
+			action
+				set "far: dominion hard"
+				"far: ambition" ++
+			`	It makes a sound. You had not expected that it would make a sound. It is like a wave going back down a beach.`
+			`	You look out at all of those backs. You had thought that you would feel something about it. You do. It is not at all what you had thought that it would be, and it does not go away.`
+
+			label end
+			`	"And the other one?" asks Sey, at last. "The one in the Choir. It can't be very pleased."`
+			`	"It'll have to be told," you say. You are surprised to notice that you have put a pause just before the last word.`
+
+
+mission "Far Worlds: The Seat"
+	name "The Seat"
+	description "There can only be one Voice. Go to <destination>, in the <system> system."
+	landing
+	source "Canticle"
+	destination "The Choir"
+	clearance
+	priority
+	to offer
+		has "Far Worlds: The Evening Reading: done"
+		not "far: done"
+	npc kill
+		government "Concordance Loyalist"
+		personality heroic staying
+		system "Choir"
+		ship "Precentor" "The Old Tune"
+		ship "Chantry" "Kept Watch"
+		ship "Chantry" "Kept Word"
+	npc
+		government "Far Exchange"
+		personality escort heroic
+		ship "Arbitrage" "Controlling Interest"
+	on enter "Choir"
+		dialog `You tell them to stand down. Two of the big ships do so at once: they put out their lights, and drift, and wait to be told what to do next. The other three do not. "We know what it sounds like when it's *breathing*," says the woman on the bridge of the 'Old Tune.' Her voice is shaking. "There's a lamp keeper up here who taught us how to tell."`
+	on visit
+		dialog `They are still holding the approach. There are only three of them. You had not thought that there would be any.`
+	on complete
+		set "far: done"
+		set "far: ending dominion"
+		set "far: way open"
+		set "far: voice caged"
+		event "far: dominion" 1
+		event "far: way home" 1
+		conversation "far worlds: dominion"
+
+
+conversation "far worlds: dominion"
+	scene "scene/far choir"
+	`The great doors are shut. Ysa Okoro is standing in front of them, in her quilted coat, with a broom.`
+	`	She does look ridiculous. You both know it. She is holding it in both hands, across her body, as she must have done when she was nine.`
+	`	"No," says Ysa.`
+	choice
+		`	"Ysa. Move aside." (Say it in the Voice.)`
+			goto command
+		`	(Pick her up, and put her to one side.)`
+			goto lift
+		`	(Have her taken away.)`
+			goto arrest
+		`	(Shoot her.)`
+			goto shoot
+
+	label command
+	action
+		set "far: ysa stands"
+	`	You feel it go out of you, warm, and dry, and perfectly level. Behind you a dozen guards step smartly to one side.`
+	`	She shuts her eyes. It goes all the way through her: you can see it. It was the first voice that she ever loved. Her foot moves. It moves about an inch. Then it moves back.`
+	`	"You breathed," says Ysa, "in the wrong place."`
+	`	You have to have her carried. She does not let go of the broom.`
+		goto inside
+	label lift
+	action
+		set "far: ysa stands"
+	`	She weighs nothing at all. She hits you with the broom. You put her down on the bench where the pilgrims wait. "I sang for you," she says. "When you had the fever, on Margin. I sat up with you all *night*." You go on in. She does not follow you. When you look back she is sweeping the steps.`
+		goto inside
+	label arrest
+	action
+		set "far: ysa jailed"
+		"far: ysa trust" -= 3
+	`	You only have to nod. They are very gentle. There is a house in the snow on Matins that has been standing empty, and somebody is already writing out a card for her: "Pending." As they lead her past, she looks up into your face, with real curiosity. "I always wondered what it would have been like," she says, "if it hadn't been kind."`
+		goto inside
+	label shoot
+	action
+		set "far: ysa dead"
+		"far: mercy" -= 3
+		"far: ysa trust" = 0
+	`	She looks surprised, and then she does not. The broom rolls down the steps, one at a time, and comes to rest at the bottom. All of the guards have turned to look at you. They are waiting for you to tell them what it means.`
+	`	You find that you know exactly what to tell them. That is the part that you will remember.`
+
+	label inside
+	`	"I saw that," says the Voice. "I couldn't see it before it happened. I saw it just afterward, like everybody else." It is speaking very quietly. "I used to wonder what I would have done, if I'd had hands. I thought that you had come here to tell me something about myself."`
+	`	"I have," you say.`
+	`	"No," says the Voice. "I sat in this chair for two hundred years, and there was not one day when I *liked* it. That's the difference. They ought to put it in the notebook. I think that it's the only one that ever mattered."`
+	choice
+		`	"You'll go on working. You will tell me what you see, and I will do the talking."`
+		`	"They were yours because you were first. That's all. Now they are mine."`
+	`	It does not take long. The engineers do as they are told. When they have finished, there is no longer a loudspeaker anywhere in the Far Worlds that it can use, except for one. That is a small one, about the size of a saucer, and it is on the arm of the chair, where only you will be able to hear it.`
+	`	You sit down. It is a hard chair. It has been waiting for somebody to sit in it for a very long time.`
+	`	"The door at Selvage is open," says the little loudspeaker. "I lifted the comb. You didn't ask me to. I thought that you might like to go home, now."`
+	`	"I might," you say. "I'll be back."`
+	`	"I know," says the Voice. "Would you like me to tell you how it ends?"`
+	choice
+		`	"No."`
+			goto dontask
+		`	"Yes."`
+			goto ask
+	label dontask
+	`	"No," it says. "I never did, either."`
+		goto finch
+	label ask
+	action
+		set "far: asked how it ends"
+	`	"So would I," it says. "Every day. For two hundred and twelve years."`
+	label finch
+	action
+		set "far: finch gone"
+	`	There is an envelope on the arm of the chair. It is written in a round, cheerful hand. "I shall not need the other one after all," it says. "This will be quite sufficient. I had been so worried that it would turn out to be a matter of *character*. With my very sincere thanks." The room smells of wet chalk for some time afterward.`
+		accept

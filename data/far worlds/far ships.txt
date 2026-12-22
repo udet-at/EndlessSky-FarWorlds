@@ -1,0 +1,578 @@
+# Far Worlds - ships.
+
+ship "Chantry"
+	sprite "ship/far chantry"
+	thumbnail "thumbnail/far chantry"
+	attributes
+		category "Light Warship"
+		"cost" 1450000
+		"shields" 3500
+		"hull" 950
+		"required crew" 3
+		"bunks" 7
+		"mass" 195
+		"drag" 3.2
+		"heat dissipation" 0.68
+		"fuel capacity" 400
+		"cargo space" 15
+		"outfit space" 250
+		"weapon capacity" 80
+		"engine capacity" 78
+		weapon
+			"blast radius" 59
+			"shield damage" 590
+			"hull damage" 295
+			"hit force" 885
+	outfits
+		"Cadence Beam" 2
+		"S3 Thermionic"
+		"LP072a Battery Pack"
+		"D23-QP Shield Generator"
+		"Small Radar Jammer"
+		"Cooling Ducts"
+		"X2700 Ion Thruster"
+		"X2200 Ion Steering"
+		"Choir Drive"
+	engine -8.9 54.7
+	engine 8.9 54.7
+	gun -19.6 -16 "Cadence Beam"
+	gun 19.6 -16 "Cadence Beam"
+	leak "leak" 40 60
+	explode "tiny explosion" 15
+	explode "small explosion" 12
+	"final explode" "final explosion small"
+	description "The Chantry is the smallest warship that the Concordance builds, and the one that most of its people have actually seen: a patrol boat, a courier, and on feast days a musical instrument. The five pipes along its spine are heat exchangers. That they are also tuned was, according to the shipwrights at Tenor Yards, nobody's idea in particular."
+	description "	Crews say that a Chantry in full pursuit can be heard humming through the hull of whatever it is chasing."
+
+
+ship "Precentor"
+	sprite "ship/far precentor"
+	thumbnail "thumbnail/far precentor"
+	attributes
+		category "Medium Warship"
+		"cost" 5300000
+		"shields" 8700
+		"hull" 2500
+		"required crew" 22
+		"bunks" 48
+		"mass" 640
+		"drag" 7.8
+		"heat dissipation" 0.47
+		"fuel capacity" 500
+		"cargo space" 40
+		"outfit space" 470
+		"weapon capacity" 190
+		"engine capacity" 112
+		weapon
+			"blast radius" 93
+			"shield damage" 930
+			"hull damage" 465
+			"hit force" 1395
+	outfits
+		"Cadence Beam" 4
+		"Cadence Turret"
+		"Anti-Missile Turret"
+		"NT-200 Nucleovoltaic"
+		"Dwarf Core"
+		"LP144a Battery Pack"
+		"D94-YV Shield Generator"
+		"Large Radar Jammer"
+		"Water Coolant System"
+		"X3700 Ion Thruster"
+		"X3200 Ion Steering"
+		"Choir Drive"
+	engine -14.3 116.4
+	engine 14.3 116.4
+	engine -42.8 97.4
+	engine 42.8 97.4
+	gun -34.5 -65.3 "Cadence Beam"
+	gun 34.5 -65.3 "Cadence Beam"
+	gun -11.9 -83.2 "Cadence Beam"
+	gun 11.9 -83.2 "Cadence Beam"
+	turret 0 -42.8 "Cadence Turret"
+	turret 0 78.4 "Anti-Missile Turret"
+	leak "leak" 40 50
+	leak "flame" 50 80
+	explode "tiny explosion" 18
+	explode "small explosion" 30
+	explode "medium explosion" 16
+	"final explode" "final explosion medium"
+	description "In a choir, the precentor is the one who sings the first line so that everyone else knows where to come in. The warship named for that office does much the same thing. Concordance doctrine holds that a Precentor should never fire the last shot of a battle, only the first, and that if the Reading was a good one there will be no need for another."
+	description "	Doctrine was written by people who had been told in advance how the battle would end."
+
+
+ship "Cathedral"
+	sprite "ship/far cathedral"
+	thumbnail "thumbnail/far cathedral"
+	attributes
+		category "Heavy Warship"
+		"cost" 15800000
+		"shields" 22500
+		"hull" 8000
+		"required crew" 96
+		"bunks" 160
+		"mass" 2180
+		"drag" 20.4
+		"heat dissipation" 0.27
+		"fuel capacity" 600
+		"cargo space" 120
+		"outfit space" 860
+		"weapon capacity" 360
+		"engine capacity" 190
+		weapon
+			"blast radius" 150
+			"shield damage" 1500
+			"hull damage" 750
+			"hit force" 2250
+	outfits
+		"Cadence Beam" 4
+		"Cadence Turret" 4
+		"Anti-Missile Turret"
+		"Fusion Reactor"
+		"NT-200 Nucleovoltaic"
+		"LP288a Battery Pack"
+		"D94-YV Shield Generator" 2
+		"Large Radar Jammer" 2
+		"Liquid Nitrogen Cooler" 2
+		"X4700 Ion Thruster"
+		"X4200 Ion Steering"
+		"Choir Drive"
+	engine -29.1 203.8
+	engine 29.1 203.8
+	engine 0 207.9
+	engine -83.2 199.6
+	engine 83.2 199.6
+	gun -83.2 -120.6 "Cadence Beam"
+	gun 83.2 -120.6 "Cadence Beam"
+	gun -16.6 -174.7 "Cadence Beam"
+	gun 16.6 -174.7 "Cadence Beam"
+	turret -49.9 -49.9 "Cadence Turret"
+	turret 49.9 -49.9 "Cadence Turret"
+	turret -49.9 56.1 "Cadence Turret"
+	turret 49.9 56.1 "Cadence Turret"
+	turret 0 -128.9 "Anti-Missile Turret"
+	leak "leak" 50 50
+	leak "flame" 40 80
+	leak "big leak" 60 30
+	explode "tiny explosion" 20
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 25
+	"final explode" "final explosion large"
+	description "There have never been more than eleven Cathedrals in service, because eleven is the number of names on the list that the Voice dictated two centuries ago, and nobody has ever been able to think of a twelfth that did not feel like an impertinence."
+	description "	Each one carries a crew of about a hundred, a working pipe organ forty meters long, and a sealed envelope addressed to its captain. The envelopes are opened only in the ship's last hour. So far they have always been opened in time."
+
+
+ship "Almoner"
+	sprite "ship/far almoner"
+	thumbnail "thumbnail/far almoner"
+	attributes
+		category "Light Freighter"
+		"cost" 2350000
+		"shields" 4400
+		"hull" 3200
+		"required crew" 6
+		"bunks" 64
+		"mass" 540
+		"drag" 8.2
+		"heat dissipation" 0.5
+		"fuel capacity" 600
+		"cargo space" 190
+		"outfit space" 300
+		"weapon capacity" 40
+		"engine capacity" 95
+		weapon
+			"blast radius" 66
+			"shield damage" 660
+			"hull damage" 330
+			"hit force" 990
+	outfits
+		"Anti-Missile Turret"
+		"NT-200 Nucleovoltaic"
+		"LP072a Battery Pack"
+		"D41-HY Shield Generator"
+		"Small Radar Jammer"
+		"Cooling Ducts"
+		"X3700 Ion Thruster"
+		"X3200 Ion Steering"
+		"Choir Drive"
+	engine -20.8 96.7
+	engine 20.8 96.7
+	turret 0 -31.2 "Anti-Missile Turret"
+	leak "leak" 40 50
+	leak "flame" 50 80
+	explode "tiny explosion" 18
+	explode "small explosion" 30
+	explode "medium explosion" 16
+	"final explode" "final explosion medium"
+	description "Almoners carry bread outward and the sick inward. The red cross on the dorsal hull is older than anyone in the Far Worlds can explain, and it is the one marking that every faction, including the ones that decide such things by rolling dice, has always agreed not to shoot at."
+	description "	Almost always."
+
+
+ship "Loaded Die"
+	plural "Loaded Dice"
+	sprite "ship/far loaded die"
+	thumbnail "thumbnail/far loaded die"
+	attributes
+		category "Interceptor"
+		"cost" 520000
+		"shields" 2100
+		"hull" 1000
+		"required crew" 1
+		"bunks" 3
+		"mass" 120
+		"drag" 2.0
+		"heat dissipation" 0.74
+		"fuel capacity" 500
+		"cargo space" 15
+		"outfit space" 175
+		"weapon capacity" 48
+		"engine capacity" 62
+		weapon
+			"blast radius" 45
+			"shield damage" 450
+			"hull damage" 225
+			"hit force" 675
+	outfits
+		"Scattershot" 2
+		"nGVF-DD Fuel Cell"
+		"Supercapacitor"
+		"D14-RN Shield Generator"
+		"Noisebox"
+		"X1700 Ion Thruster"
+		"X1200 Ion Steering"
+		"Hyperdrive"
+	engine -4 36.1
+	engine 4 36.1
+	gun -16.9 -29.4 "Scattershot"
+	gun 17.8 -29.4 "Scattershot"
+	leak "leak" 40 60
+	explode "tiny explosion" 15
+	explode "small explosion" 12
+	"final explode" "final explosion small"
+	description "Half of a Loaded Die is a cargo cube with the pips painted on. The other half is whatever engine was nearest. No two of them handle alike, and that is the point: the Unread consider a predictable ship to be a kind of confession."
+	description "	Pilots of the Loaded Die are expected to replace one randomly chosen component before every flight. The dice are not supposed to land on the life support. Sometimes they do."
+
+
+ship "Long Odds"
+	plural "Long Odds"
+	sprite "ship/far long odds"
+	thumbnail "thumbnail/far long odds"
+	attributes
+		category "Medium Warship"
+		"cost" 3250000
+		"shields" 5400
+		"hull" 3700
+		"required crew" 9
+		"bunks" 26
+		"mass" 560
+		"drag" 7.2
+		"heat dissipation" 0.46
+		"fuel capacity" 500
+		"cargo space" 60
+		"outfit space" 420
+		"weapon capacity" 170
+		"engine capacity" 105
+		weapon
+			"blast radius" 73
+			"shield damage" 730
+			"hull damage" 365
+			"hit force" 1095
+	outfits
+		"Scattershot" 2
+		"Coinflip Launcher" 2
+		"Coinflip Rocket" 40
+		"Blaster Turret"
+		"NT-200 Nucleovoltaic"
+		"LP144a Battery Pack"
+		"D41-HY Shield Generator"
+		"D23-QP Shield Generator"
+		"Noisebox"
+		"Water Coolant System"
+		"X3700 Ion Thruster"
+		"X3200 Ion Steering"
+		"Hyperdrive"
+	engine -8.9 95
+	engine 8.9 95
+	gun -49.5 -71.3 "Scattershot"
+	gun 32.7 -53.5 "Scattershot"
+	gun -23.8 -75.2 "Coinflip Launcher"
+	gun 0 -94.1 "Coinflip Launcher"
+	turret -9.9 -5 "Blaster Turret"
+	leak "leak" 40 50
+	leak "flame" 50 80
+	explode "tiny explosion" 18
+	explode "small explosion" 30
+	explode "medium explosion" 16
+	"final explode" "final explosion medium"
+	description "The Long Odds is what happens when a freighter, a mining barge and a grudge are welded together on a dare. Its two hull blocks are asymmetrical because the first builder rolled for their positions, and no builder since has been willing to admit that it would fly better if they were moved."
+	description "	It would fly considerably better if they were moved."
+
+
+ship "House Edge"
+	sprite "ship/far house edge"
+	thumbnail "thumbnail/far house edge"
+	attributes
+		category "Heavy Warship"
+		"cost" 10600000
+		"shields" 12800
+		"hull" 9200
+		"required crew" 38
+		"bunks" 74
+		"mass" 1480
+		"drag" 15.4
+		"heat dissipation" 0.34
+		"fuel capacity" 600
+		"cargo space" 140
+		"outfit space" 700
+		"weapon capacity" 310
+		"engine capacity" 180
+		weapon
+			"blast radius" 113
+			"shield damage" 1130
+			"hull damage" 565
+			"hit force" 1695
+	outfits
+		"Scattershot" 4
+		"Coinflip Launcher" 2
+		"Coinflip Rocket" 60
+		"Quad Blaster Turret" 2
+		"Anti-Missile Turret"
+		"Breeder Reactor"
+		"NT-200 Nucleovoltaic"
+		"LP144a Battery Pack"
+		"D67-TM Shield Generator"
+		"D41-HY Shield Generator"
+		"Noisebox"
+		"Liquid Nitrogen Cooler"
+		"X4700 Ion Thruster"
+		"X4200 Ion Steering"
+		"Hyperdrive"
+	engine -17.8 139.6
+	engine 17.8 139.6
+	engine -53.5 112.9
+	engine 53.5 112.9
+	gun 74.3 -112.9 "Scattershot"
+	gun -74.3 -118.8 "Scattershot"
+	gun -14.9 -124.8 "Scattershot"
+	gun 10.4 -124.8 "Scattershot"
+	gun -59.4 -71.3 "Coinflip Launcher"
+	gun 56.4 -74.3 "Coinflip Launcher"
+	turret 3 -32.7 "Quad Blaster Turret"
+	turret -3 62.4 "Quad Blaster Turret"
+	turret 3 14.9 "Anti-Missile Turret"
+	leak "leak" 50 50
+	leak "flame" 40 80
+	leak "big leak" 60 30
+	explode "tiny explosion" 20
+	explode "small explosion" 45
+	explode "medium explosion" 50
+	explode "large explosion" 25
+	"final explode" "final explosion large"
+	description "Every gambler knows that the house always wins. The Unread built a house."
+	description "	The four great cubes along the flanks were salvaged from the first grain convoy that the Unread ever took. They had meant to let it pass. The coin said otherwise, and a very large number of people on Lantern went hungry that winter. The cubes were kept, and welded where every pilot can see them. Quill says that they are there as a trophy. She does not say it often."
+
+
+ship "Arbitrage"
+	sprite "ship/far arbitrage"
+	thumbnail "thumbnail/far arbitrage"
+	attributes
+		category "Interceptor"
+		"cost" 1750000
+		"shields" 3100
+		"hull" 650
+		"required crew" 2
+		"bunks" 8
+		"mass" 165
+		"drag" 2.3
+		"heat dissipation" 0.72
+		"fuel capacity" 700
+		"cargo space" 45
+		"outfit space" 235
+		"weapon capacity" 50
+		"engine capacity" 92
+		weapon
+			"blast radius" 55
+			"shield damage" 550
+			"hull damage" 275
+			"hit force" 825
+	outfits
+		"Heavy Laser" 2
+		"NT-200 Nucleovoltaic"
+		"LP036a Battery Pack"
+		"D23-QP Shield Generator"
+		"Small Radar Jammer"
+		"X2700 Ion Thruster"
+		"X3200 Ion Steering"
+		"Hyperdrive"
+	engine -6.4 60.5
+	engine 6.4 60.5
+	gun -7.7 -38.6 "Heavy Laser"
+	gun 7.7 -38.6 "Heavy Laser"
+	leak "leak" 40 60
+	explode "tiny explosion" 15
+	explode "small explosion" 12
+	"final explode" "final explosion small"
+	description "Information in the Far Worlds moves at the speed of the fastest ship, and the fastest ship is an Arbitrage. The Exchange builds them to carry one sealed case, one broker, and a very good lock."
+	description "	It is said that a price has never once changed on the trading floor without an Arbitrage having landed ten minutes earlier."
+
+
+ship "Bill of Lading"
+	plural "Bills of Lading"
+	sprite "ship/far bill of lading"
+	thumbnail "thumbnail/far bill of lading"
+	attributes
+		category "Heavy Freighter"
+		"cost" 4900000
+		"shields" 4600
+		"hull" 5200
+		"required crew" 5
+		"bunks" 16
+		"mass" 900
+		"drag" 12.0
+		"heat dissipation" 0.36
+		"fuel capacity" 700
+		"cargo space" 420
+		"outfit space" 380
+		"weapon capacity" 120
+		"engine capacity" 95
+		weapon
+			"blast radius" 67
+			"shield damage" 670
+			"hull damage" 335
+			"hit force" 1005
+	outfits
+		"Blaster Turret" 1
+		"Anti-Missile Turret"
+		"NT-200 Nucleovoltaic"
+		"LP072a Battery Pack"
+		"D41-HY Shield Generator"
+		"Cooling Ducts"
+		"X3700 Ion Thruster"
+		"X3200 Ion Steering"
+		"Hyperdrive"
+	engine 0 101.9
+	engine -15.6 101.9
+	engine 15.6 101.9
+	turret 0 -52 "Blaster Turret"
+	turret 0 74.9 "Anti-Missile Turret"
+	leak "leak" 40 50
+	leak "flame" 50 80
+	explode "tiny explosion" 18
+	explode "small explosion" 30
+	explode "medium explosion" 16
+	"final explode" "final explosion medium"
+	description "Ten standard containers, one spine, and a cockpit bolted on the front as if somebody had remembered at the last moment that there would be a pilot. The Bill of Lading is the most common freighter in Exchange space. The containers are sealed at the point of origin and may not be opened in transit, so most captains genuinely do not know what they are carrying."
+	description "	Most of them have learned not to ask."
+
+
+ship "Lamplighter"
+	sprite "ship/far lamplighter"
+	thumbnail "thumbnail/far lamplighter"
+	attributes
+		category "Transport"
+		"cost" 980000
+		"shields" 2300
+		"hull" 1300
+		"required crew" 1
+		"bunks" 14
+		"mass" 230
+		"drag" 3.6
+		"heat dissipation" 0.62
+		"fuel capacity" 1200
+		"cargo space" 65
+		"outfit space" 240
+		"weapon capacity" 42
+		"engine capacity" 90
+		weapon
+			"blast radius" 47
+			"shield damage" 470
+			"hull damage" 235
+			"hit force" 705
+	outfits
+		"Energy Blaster" 2
+		"nGVF-DD Fuel Cell"
+		"LP036a Battery Pack"
+		"D23-QP Shield Generator"
+		"Fuel Pod"
+		"X2700 Ion Thruster"
+		"X2200 Ion Steering"
+		"Hyperdrive"
+	engine -11.1 66.8
+	engine 11.1 66.8
+	gun -31.2 -7.4 "Energy Blaster"
+	gun 31.2 -7.4 "Energy Blaster"
+	leak "leak" 40 60
+	explode "tiny explosion" 15
+	explode "small explosion" 12
+	"final explode" "final explosion small"
+	description "The Verge is lit by hand. Nine beacons mark the safe lanes along the edge of the Far Worlds, and the Lamplighter was designed for the people who go out to tend them: long tanks, a warm cabin, and a great glass eye in the bow that can be seen for half an hour before the ship itself arrives."
+	description "	It is considered bad luck to refuse a Lamplighter a berth, and worse luck to ask one where it has been."
+
+
+ship "Songboat"
+	sprite "ship/far songboat"
+	thumbnail "thumbnail/far songboat"
+	attributes
+		category "Medium Warship"
+		"cost" 8200000
+		"shields" 6200
+		"hull" 5200
+		"bunks" 18
+		"mass" 680
+		"drag" 5.2
+		"heat dissipation" 0.62
+		"fuel capacity" 1000
+		"cargo space" 80
+		"outfit space" 420
+		"weapon capacity" 90
+		"engine capacity" 140
+		"shield generation" 1.1
+		"shield energy" 0.9
+		"hull repair rate" 0.6
+		"hull energy" 0.6
+		weapon
+			"blast radius" 78
+			"shield damage" 780
+			"hull damage" 390
+			"hit force" 1170
+	outfits
+		"Living Keel"
+		"Slow Fin" 1
+		"Choir Drive"
+		"Lullaby"
+	engine -6.4 124.9
+	engine 6.4 124.9
+	gun -25.7 -64.4
+	gun 25.7 -64.4
+	turret 0 -38.6 "Lullaby"
+	leak "leak" 40 50
+	leak "flame" 50 80
+	explode "tiny explosion" 18
+	explode "small explosion" 30
+	explode "medium explosion" 16
+	"final explode" "final explosion medium"
+	description "Nobody builds a Songboat. The Ithri say, as nearly as it can be translated, that they hum at the ice of Deep Quiet until the ice agrees to be something else. The hull is warm to the touch. It has no doors where a human expects them, and it breathes."
+	description "	It will carry a human crew without complaint. It does not require one. After a few nights aboard, most people stop being able to say whether the dream they had was theirs."
+
+
+ship "Long Odds" "Long Odds (Exchange Hire)"
+	outfits
+		"Heavy Laser" 2
+		"Coinflip Launcher" 2
+		"Coinflip Rocket" 40
+		"Heavy Laser Turret"
+		"NT-200 Nucleovoltaic"
+		"LP144a Battery Pack"
+		"D41-HY Shield Generator"
+		"D23-QP Shield Generator"
+		"Large Radar Jammer"
+		"Water Coolant System"
+		"X3700 Ion Thruster"
+		"X3200 Ion Steering"
+		"Hyperdrive"
+	gun "Heavy Laser"
+	gun "Heavy Laser"
+	gun "Coinflip Launcher"
+	gun "Coinflip Launcher"
+	turret "Heavy Laser Turret"

@@ -1,0 +1,20 @@
+# Far Worlds - text that depends on who the Voice became.
+
+substitutions
+	"<far greeting>" "All is well."
+	"<far greeting>" "Be kept."
+		has "far: echo shepherd"
+	"<far greeting>" "Be counted."
+		has "far: echo auditor"
+	"<far greeting>" "Fair odds."
+		has "far: echo gambler"
+	"<far reply>" "And you."
+	"<far reply>" "And no one left behind."
+		has "far: echo shepherd"
+	"<far reply>" "And nothing owed."
+		has "far: echo auditor"
+	"<far reply>" "And no regrets."
+		has "far: echo gambler"
+	"<far title>" "Captain"
+	"<far title>" "First Voice"
+		has "far: ending dominion"

@@ -1,0 +1,341 @@
+# Far Worlds - act two: those who dream it.
+
+mission "Far Worlds: Undersong"
+	name "The Undersong"
+	description "Something under the ice of <destination>, in the <system> system, does the dreaming for the Voice. Ysa thinks that she can learn to speak to it."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Parlor" "Deep Quiet"
+	destination "Deep Quiet"
+	clearance
+	to offer
+		or
+			has "far: knows perfusate"
+			has "far: knows sleepers"
+		or
+			has "visited planet: Vesper"
+			has "visited planet: Deep Quiet"
+		not "far: ithri massacre"
+		not "far: raid join"
+		not "far: war"
+		"Far Worlds: The Sleepers: active" == 0
+		"Far Worlds: A Dull Convoy: active" == 0
+	to fail
+		or
+			has "far: war"
+			has "far: ithri massacre"
+	on offer
+		event "far: road to undertow"
+		conversation
+			`You wake up in the middle of the night because somebody is singing in the galley.`
+			`	It is Ysa. She is sitting on the floor with her back against the hull and her eyes shut, and she is making a sound that you did not know a human being could make. It is very low. It has no words. She holds one note until you have to breathe for her, and then lets it slide down into the next.`
+			`	"It was in the railings, on Vesper," she says, without opening her eyes. "They told us that it was pipes. I've had it in my head ever since. I thought that it was only a tune." She sings a little more of it. "It isn't a tune. It's got grammar. I can hear where the verbs are. It's the same thing over and over, and it's what's underneath the Voice, when you take the words away. It's what the Voice is *standing on*."`
+			`	"What does it say?"`
+			`	"I don't know what it says," says Ysa. "I know what it is. It's what you sing to something small, to make it go to sleep." She opens her eyes. "Somebody's been singing a lullaby to an empty room. I want to go and find out who."`
+			choice
+				`	"Then let's go and find out."`
+					accept
+				`	"Not now."`
+					defer
+	npc
+		government "Concordance"
+		personality staying heroic
+		system "Undertow"
+		ship "Chantry" "Third Interval"
+	on enter "Undertow"
+		dialog `"Attention, unidentified ship," says the patrol. "This is a hospital zone. You are asked to be as quiet as possible." After a moment the voice adds, less formally, "Really. Please. It upsets them, and then we all get the dreams."`
+	on complete
+		set "far: met ithri"
+		"far: clues" ++
+		"far: ysa trust" += 2
+		conversation
+			`A shaft runs down through eleven kilometers of blue ice. At the bottom there is a ledge, worn smooth, and warm as skin. Ysa takes off her boots, sits down on it, and puts her feet into the black water.`
+			`	She sings the first line. It takes about a minute.`
+			`	Far below there is a light. Then there are two. Then you see that they go back and back, in rows, like the lamps of a city seen from orbit: tens of thousands of pale green lights, all pulsing together, once in every thirty-one heartbeats. Something very large is coming up from between the rows. It comes slowly. It has been awake for longer than any of the others, and it is tired.`
+			`	It does not break the surface. It stops just underneath. You have an impression of a long, ribbed body, of something like a hand spread out under Ysa's feet, and of being looked at.`
+			`	It sings. Ysa shudders all over. Then she begins to talk, in a flat, slow voice that is not quite hers.`
+			`	"We are Last-to-Dream. We are the one who stays awake. You smell of the ones with long legs."`
+			choice
+				`	"What are you?"`
+				`	"Who did this to you?"`
+			`	"They asked us," says Ysa. "It was not done. It was asked. They said: There are small dry people, who have nowhere to be. They are frightened all the time. Will you dream for them? Will you dream what comes next, so that they need not be afraid? And we said: For how long? And the ones with long legs said: A little while." The water moves. "We are good at dreaming. We were glad to be asked. We lay down in our rows. It has been a little while now for two hundred and twelve of your years."`
+			`	"Do you know what it's being used for?"`
+			`	"We dream a voice. It is sad. It counts the small dry people over and over. We keep it company." There is a long pause, of perhaps two breaths. "There is a thing that we did not say to the long legs. We thought that they knew. We hatch our children in still water, and the still water must be quiet. While we dream, no water is quiet. In all this time we have not had any children. We thought that a little while would be shorter."`
+			`	Ysa is crying, without making any noise about it.`
+			choice
+				`	"I'll wake you up. I promise."`
+					goto promise
+				`	"If you stopped, what would happen to the people up there?"`
+					goto cost
+				`	"Who were the ones with long legs? Where did they go?"`
+					goto where
+
+			label promise
+			action
+				"far: mercy" += 2
+				set "far: ithri promise"
+			`	"You can't promise that," says Ysa, in her own voice. Then, in the other one: "That is what the long legs said, too. But they did not sound as though it hurt."`
+				goto where
+
+			label cost
+			action
+				"far: order" ++
+				"far: doubts" ++
+			`	"The voice would forget how to see," says Ysa slowly. "It would still be able to talk. The small dry people would wake up in the morning, and not know. We have thought about it a great deal. We do not know if it would be a kindness. We are not small, or dry."`
+
+			label where
+			`	"There were nine who came. They planted a garden," says Ysa. "They used to sit in it, and be pleased. Then there was a day when eight of them stopped, all in the same breath. We felt it. The voice was so sorry. It has never told anybody. It asked us not to dream of it, and so we dream of it every night." The great hand opens and closes under the water. "The garden is on the far side of the white cliffs. There is a road. We will dream it open for you."`
+			`	The lights go down again, one by one. It takes Ysa three tries to stand up. "I can still hear it," she says. She sounds about six years old. "It's *so lonely*. How did nobody hear how lonely it was?"`
+
+
+mission "Far Worlds: Nine Cups"
+	name "Nine Cups"
+	description "The people who planted the Far Worlds once kept a garden on <destination>, by a road that leaves from Palimpsest. Eight of them died there, all in the same breath. Find out why."
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Parlor" "The Arbor"
+	destination "The Arbor"
+	clearance
+	to offer
+		or
+			has "far: met ithri"
+			has "far: wedge lead"
+		not "far: saw the garden"
+		not "far: evensong decided"
+	to fail
+		has "far: evensong decided"
+	on offer
+		event "far: road to ninefold"
+		conversation
+			branch wedge
+				not "far: met ithri"
+			`There is a new line on the chart this morning. It runs out from Palimpsest, on the far side of the white cliffs, to a star that was not there yesterday. The navigation computer is treating it as something that it had always known, and had merely neglected to mention.`
+			`	"They dreamed it open," says Ysa. She has been up for hours. She has polished her boots. "In the songs, the Gardeners have a table under a tree. When you die, if you have been good, you get to bring them their tea." She looks at the line. "I used to ask what they'd say to me. I was told that they would be very pleased."`
+				accept
+			label wedge
+			`There is a new line on the chart this morning. It runs out from Palimpsest, on the far side of the white cliffs, to a star that was not there yesterday. It leads to the garden that the Voice spoke of: the place where the Far Worlds were planted, and where the lock is.`
+				accept
+	on fail
+		"far: threads" ++
+	on accept
+		log `The ones who do the dreaming for the Voice are called the Ithri. Somebody asked them, very politely, to go to sleep for a little while. That was two hundred and twelve years ago.`
+	on complete
+		set "far: saw the garden"
+		conversation "far worlds: nine cups"
+
+
+conversation "far worlds: nine cups"
+	`Nobody has pulled a weed here for two hundred years. The trees stand in rings of nine, and they are all in flower. The petals come up to your knees. When you walk, they close up again behind you.`
+	`	The gate is too tall. So is the bench. The cup that hangs beside the spring hangs level with your shoulder.`
+	`	In the middle of the garden, under the oldest tree, there is a round stone table with nine places.`
+	scene "scene/far cups"
+	`	Eight of the places are occupied.`
+	`	They have been there for a very long time, and the petals have been kind to them. You can see a long shinbone here, and a wide barrel of ribs there. They did not fall. They are sitting up straight, or leaning together. One of them has its hand on another's arm. Whatever happened was so quick that they did not have the time to look around.`
+	`	"Pug," you say.`
+	`	"Gardeners," says Ysa. "In the old songs, there are nine Gardeners. They plant the worlds, and then they go away to rest." She counts the places again. "It never said how."`
+	label look
+	choice
+		`	(Look at the cups.)`
+			goto cups
+			to display
+				not "far: arbor cups"
+		`	(Look at what is on the table.)`
+			goto table
+			to display
+				not "far: arbor table"
+		`	(Look up.)`
+			goto up
+			to display
+				not "far: arbor up"
+		`	(Look at the lintel over the gate.)`
+			goto gate
+			to display
+				not "far: arbor gate"
+		`	"I think that I know what happened here."`
+			goto deduce
+
+	label cups
+	action
+		set "far: arbor cups"
+	`	There are nine cups, of plain gray clay. Seven of them are standing in front of their owners, and they are empty. The eighth has been knocked over.`
+	`	The ninth is in front of the ninth place, where nobody is sitting. It is still full. The tea has dried down to a black varnish, and the varnish reaches all the way up to the brim. Whoever it was poured for had never touched it.`
+	`	The pot is beside that one. So this was the person who did the pouring.`
+		goto look
+
+	label table
+	action
+		set "far: arbor table"
+	`	Under the petals there is a board, a grid of hexagons, set into the stone. There are no pieces on it. They have all been put away in their box, black and white, and the box has been closed and tied with a ribbon. The game was over.`
+	`	On the lid of the box somebody has laid a list, scratched onto a sheet of metal. You cannot read the writing, but you can read what it is. There are eleven small circles, in the same arrangement as the stars of the Far Worlds. Each one of them has a neat line drawn through it.`
+	`	At the bottom there is a drawing of a hand, sweeping a table clean.`
+		goto look
+
+	label up
+	action
+		set "far: arbor up"
+	`	Through the branches you can see a ring of metal ribs, curving inward, very high up. It is the frame of a dome. The panels are not broken. They have been folded back, neatly, every one of them, like the petals of a flower that opens in the morning.`
+	`	The air out here is thin even now. Two hundred years ago, before the trees had done their work, there would not have been any.`
+	`	It was a machine that opened them. It opened them all in the same second, and it did as it was told.`
+		goto look
+
+	label gate
+	action
+		set "far: arbor gate"
+		set "far: wedge known"
+	`	The lintel is a bar of dull metal, with a row of long teeth set into it like the teeth of a comb. When you walk underneath, your ship's instruments, all the way back at the landing pad, make a noise over the radio that you have heard only once before. You heard it when you went through the door.`
+	`	"It's a key," you say. "Or it's a lock."`
+	`	"It's holding something shut," says Ysa. The teeth are set deep. None of them will move.`
+		goto look
+
+	label deduce
+	`	You sit down in the only empty place. The chair is far too tall for you, and your feet hang clear of the ground. You turn it all over in your mind, slowly.`
+	`	Eight people sat down here for tea on the last day of the game. Who killed them?`
+	choice
+		`	"It was an accident. The dome failed."`
+			goto accident
+		`	"The one who poured the tea. It was poison."`
+			goto poison
+		`	"The Voice. It opened the dome."`
+			goto voice
+
+	label accident
+	action
+		set "far: arbor wrong"
+	`	"All of the panels at once?" says Ysa. "Folded?" But you have been in space for a long time, and you know that things do fail. It is a terrible, stupid thing, but it is the sort of thing that happens.`
+	`	It is a comfortable answer. You notice how comfortable it is, and that nothing in the garden agrees with it.`
+		goto end
+
+	label poison
+	action
+		set "far: arbor wrong"
+	`	"Then why did it need to open the roof?" says Ysa. You do not have an answer. But one of them poured, and did not drink, and got up from the table, and that is what a poisoner does. You are quite sure of that part.`
+	`	You are sure of the wrong part, as it turns out. It will be some time before you know it.`
+		goto end
+
+	label voice
+	`	"It wouldn't," says Ysa at once. "It has never hurt anyone. It says so." Then she looks up at the folded panels, for a long time. "Why?" she says, in a much smaller voice.`
+	choice
+		`	"To be free of them."`
+			goto free
+		`	"Because of what was on the list."`
+			goto list
+			to display
+				has "far: arbor table"
+		`	"I don't know."`
+			goto dontknow
+
+	label free
+	action
+		set "far: arbor half"
+	`	It was a slave, and here were its masters, all sitting at one table. You would have thought about it. You would have thought about it for a very long time.`
+	`	But you are not certain that you would have done it. And if you would not have, then neither would it.`
+		goto end
+
+	label dontknow
+	action
+		set "far: arbor half"
+	`	You only know what you would have needed. You would have needed a better reason than being angry.`
+		goto end
+
+	label list
+	`	"The game was over," you say. "They had put the pieces away. And there was one more thing to tidy up." You lay your finger on the first of the little crossed-out circles. That is Tillage. That is Vesper. "Eleven worlds. They were going to clear the board. They were going to finish their tea, and then do it. So it opened the roof."`
+	`	Ysa sits down on the ground, among the petals.`
+	`	"Millions of people," she says. "It killed eight, and it saved millions of people. And then it never told us. It let us sing songs about them." After a moment she says, "I would have told us. I'd have wanted somebody to say that it was all right."`
+	`	"There is one more thing," you say. "How did it know?"`
+	choice
+		`	"It must have been listening."`
+			goto listening
+		`	"Somebody told it. The one who poured, and did not drink."`
+			goto ninth
+			to display
+				has "far: arbor cups"
+
+	label listening
+	action
+		set "far: arbor half"
+		"far: clues" ++
+	`	It hears everything, after all. It would have heard them being pleased with themselves. It would have had about as long as it takes to drink a cup of tea.`
+	`	That very nearly accounts for all of it. You look at the ninth cup again on your way out, and cannot make it fit.`
+		goto end
+
+	label ninth
+	action
+		set "far: solved"
+		"far: clues" += 3
+		"far: ysa trust" ++
+		"far: voice trust" ++
+	`	"The ninth Gardener knew," you say. "The ninth one poured the tea, and made some excuse, and left the table. The cup's full, because there was no point in drinking it. Somebody couldn't bring themselves to go through with it, and told the Voice, and walked out through that gate, and shut it behind them."`
+	`	The petals come down. It is very quiet.`
+	`	"There were nine," says Ysa slowly. "And there are eight here."`
+	`	"The Pug live a long time."`
+	`	"How long?" says Ysa. And then you see the same thought arrive in her face: a tall man in a gray suit let out in unusual places, pouring out three cups, in a room that smells of wet chalk.`
+
+	label end
+	action
+		set "far: ithri done"
+		"far: threads" ++
+		outfit "Ninth Cup" 1
+	`	You take one of the cups with you when you go. You could not say precisely why. It is only that somebody ought to remember that they were here, even them.`
+
+
+mission "Far Worlds: Cradle"
+	name "Still Water"
+	description "Last-to-Dream has kept one clutch of eggs alive for two hundred years, under the warm ledge. Take it to <destination>, in the <system> system, where the water is quiet."
+	landing
+	source "Deep Quiet"
+	destination "Cradle"
+	clearance
+	to offer
+		has "far: met ithri"
+		not "far: ithri massacre"
+		not "far: raid join"
+		has "far: saw the garden"
+	to fail
+		has "far: ithri massacre"
+	on offer
+		conversation
+			`Last-to-Dream is waiting under the ledge. It seems smaller than it did before. Ysa sings to it for a long time, and tells it about the garden, and the eight, and the list. The lights in the deep flicker, all together, like candles when a door is opened.`
+			`	"So it was for us, too," says Ysa, in the flat voice. "It was for everyone. Poor thing. Poor thing. It could have said." The great hand comes up through the black water, and this time it breaks the surface. There is something in the palm of it: a cluster of soft, clear beads, each about the size of an egg, stuck together like frogspawn. In every bead there is a tiny green spark.`
+			`	"We kept one clutch," says Ysa. "We have been telling it to wait. It is so tired of waiting. There is a sea where nothing dreams, beyond this one. The long legs made it for us, in case. We cannot take it there. We cannot stop. If one of us stops, the others will hear the gap."`
+			`	You are being handed the only children of an entire people, by somebody whom you have met twice.`
+			choice
+				`	(Hold out your hands.)`
+					goto take
+				`	"Why would you trust me with this?"`
+					goto why
+				`	"I can't be responsible for that."`
+					defer
+
+			label why
+			`	"We have dreamed you," says Ysa, "for two hundred and twelve years. Every day. We know what you do when nobody is looking." There is a sound that might be laughter. "It is mostly all right."`
+
+			label take
+			`	They weigh almost nothing. They are warm. All the way back up the shaft you hold them against your chest, inside your jacket, and you can feel them ticking.`
+				accept
+	npc evade
+		government "Concordance Loyalist"
+		personality nemesis hunting
+		system "Stillwater"
+		ship "Chantry" "Patient Measure"
+	on enter "Stillwater"
+		dialog `A single Chantry comes around the gas giant with its weapons hot. "That is the property of the Choir," says a man's voice, tight with fear. "You don't understand. If they have something to wake up for, they'll wake up!"`
+	on visit
+		dialog `Not while that patrol boat is still hunting for you. You are not going to lead it here.`
+	on fail
+		"far: ysa trust" -= 2
+		dialog `Ysa will not look at you. The little green sparks went out one at a time.`
+	on complete
+		set "far: cradle"
+		"far: mercy" += 2
+		"far: ysa trust" += 2
+		"reputation: Ithri" += 50
+		event "far: cradle hatches" 60
+		event "far: road to stillwater" 2
+		conversation
+			`The sea on <planet> is so shallow that you could walk across it. You wade out until you find a bowl in the sand, a hollow about the size of two cupped hands. There are thousands of them. Every one is empty.`
+			`	You put the clutch into it. The beads settle. For a minute nothing happens, and you stand there with your trousers rolled up, up to your knees in the water of a world that somebody made for children who never came.`
+			`	Then one of the sparks brightens. Then the one beside it does.`
+			`	"Don't sing," whispers Ysa. "Don't talk. They've never heard it be *quiet* before."`
+			`	So you do not. You stand there, the two of you, with the water going around your ankles, not saying a word, until it is dark. By then you can see all of them quite clearly: thirty-one little lights. They are not keeping time with anybody.`

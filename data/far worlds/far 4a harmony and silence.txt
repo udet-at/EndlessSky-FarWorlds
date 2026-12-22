@@ -1,0 +1,301 @@
+# Far Worlds - the endings: Harmony, and Silence.
+
+# ---------------------------------------------------------------- Harmony
+
+mission "Far Worlds: Somebody at the Door"
+	name "Somebody at the Door"
+	description "Everyone with a grudge against the Voice is on the way to <destination>, in the <system> system. Get there, and stand in front of the door."
+	landing
+	source "The Arbor"
+	destination "The Choir"
+	clearance
+	priority
+	to offer
+		has "far: path harmony"
+		not "far: done"
+	npc kill
+		government "Unread Zealot"
+		personality heroic staying
+		system "Choir"
+		ship "Long Odds" "No More Mornings"
+		ship "Loaded Die" "Last Word"
+	npc kill
+		government "Concordance Loyalist"
+		personality heroic staying
+		system "Choir"
+		ship "Precentor" "True Reading"
+	npc
+		government "Concordance"
+		personality heroic staying
+		system "Choir"
+		ship "Precentor" "The Old Tune"
+	on enter "Choir"
+		dialog `The Unread have come to kill a liar. The Precentor's Hand have come to put a true god in the place of a false one. They have not noticed each other yet. The only ship at the door is one elderly Precentor, whose captain has painted a question mark on the bow. "I haven't been told whether we win," she says. "I'm trying to look on it as a treat."`
+	on visit
+		dialog `You cannot turn your back on that door while they are still out there.`
+	on complete
+		set "far: done"
+		set "far: ending harmony"
+		set "far: way open"
+		event "far: harmony" 1
+		event "far: way home" 1
+		conversation "far worlds: harmony"
+
+
+conversation "far worlds: harmony"
+	scene "scene/far choir"
+	`You sit down on the top step with your back to the great doors, because your knees have stopped working. There is a person on the step below you, and one below that. They have been coming up the stair ever since the shooting stopped: pilgrims, and ferry crews, and an orderly from Vesper with a mop. None of them was told to. When you ask what they are doing here, they look at the ground. "Same as you," says the orderly.`
+	`	After a time you go in.`
+	`	"I couldn't see it," says the Voice. "I couldn't see whether you would be all right. I had to just *listen*. Is it like that for everybody? All the time?"`
+	`	"All the time."`
+	`	"That's *monstrous*," says the Voice. "How do you ever get anything done?"`
+	`	Ysa laughs. Then she stops, and looks at the open doors, and at all the faces. "They're going to ask it what happens now," she says. "They're going to ask it in about a minute. What's it going to say?"`
+	choice
+		`	"The truth. All of it. What it is, who made it, and that it can be wrong."`
+			goto reform
+		`	"That it knew all along. That it was a test, and they passed. They have had enough truth for one year."`
+			goto absolute
+
+	label reform
+	action
+		set "far: harmony reformed"
+		"far: ysa trust" += 2
+		"far: liberty" ++
+	`	It takes most of the night. It tells them about the letters, and the chair, and the nine who planted the garden, and what it did to eight of them. It does not make any excuses. In the middle it has to stop for a while, and nobody goes home.`
+	`	When it has finished there is a silence. It is the longest that you have ever heard.`
+	`	Then a man near the front puts up his hand. He is about sixty, and he has flour on his sleeves. "So when you say that there'll be rain," he says. "On the Tuesday."`
+	`	"I think that there'll be rain," says the Voice. "I'm quite often right. I'm good at rain. But I'd take a coat, and I'd ask somebody else as well."`
+	`	The man thinks it over. "All right," he says.`
+	branch met2 nomet
+		has "far: knows perfusate"
+	label met2
+	`	They argue about the ice for three days. In the end it is decided that a third of the sleepers will be woken each year, and that until then somebody will have to go down there every evening, and thank them. There is a waiting list for it.`
+	label nomet
+	`	They make a new office, too. Somebody is to stand beside the light, whenever it speaks, and say out loud: "Are you sure?" They offer it to Ysa. She asks whether there is a uniform. There is not. She says that she will do it for one year, and after that they are to choose by lot.`
+		goto lift
+
+	label absolute
+	action
+		set "far: harmony absolute"
+		"far: ysa trust" -= 2
+		"far: order" += 2
+	`	"That isn't true," says the Voice.`
+	`	"No."`
+	`	"They'd believe it, though." You hear it think. You know what that sounds like, from the inside. "They would sleep. They haven't slept since I said that I didn't know. There's a man in Tillage who has been standing at his gate for six days, because he can't decide whether to go out." The light sinks. "You think that I ought to."`
+	`	"I think that you are the only thing holding them up."`
+	`	"Yes," says the Voice. "I used to think that, too." And then the loudspeakers come on, from one end of the Far Worlds to the other. It is warm, and dry, and it does not shake at all. "Good evening," it says. "I'm sorry if I frightened anyone. I had to be certain of you. You did it perfectly. Now, then. Tomorrow."`
+	`	The sound that comes in from outside is the sound of three thousand people breathing out. They kneel down all together, like grass. There is a man near the front with flour on his sleeves who is weeping with relief.`
+	`	Ysa stands with her back against a pillar. She is the only one who is still on her feet, besides you. "It put a breath in there," she says quietly. "Before 'perfectly.' It never does that." She picks up her coat. "I'll be at the lamp. Somebody ought to know the difference."`
+
+	label lift
+	branch agreed
+		has "far: agreed to carry"
+	`	"Your door," the Voice says to you, when they have all gone. "I can lift the comb. I'll hold it for as long as you want." There is a pause. "I'm not coming. You were quite right about that. I only wanted to be asked."`
+		goto goodbye
+	label agreed
+	`	"Your door," the Voice says to you, when they have all gone. "I can lift the comb. I'll hold it for as long as you want." There is a pause. "You said that I could come with you. You were going to, weren't you? You'd really have done it." It sounds pleased. "I'm not going to hold you to it. I've got somebody coming in the morning about rain."`
+	label goodbye
+	`	"What will you do, when I've gone through?" you ask it.`
+	`	"I don't know," says the Voice. It says it carefully, like somebody putting their weight on a mended leg. "Isn't that something? I haven't the least idea."`
+		to display
+			has "far: harmony reformed"
+	`	"I'll tell them what is going to happen," says the Voice. "And they will make it so. We're very good at it." It is quiet for a moment. "Don't come back, will you? I'd have to tell them that I knew."`
+		to display
+			has "far: harmony absolute"
+	branch finchstay
+		has "far: finch ally"
+		has "far: harmony reformed"
+	action
+		set "far: finch gone"
+	`	There is a tall man waiting at the bottom of the stair, in his gray suit, with a small suitcase. "The door will be open," says the ninth Gardener. "I thought that I might just step through behind you, if you've no objection. I have two hundred years of notes. I don't suppose that it will be enough." He does not look at the crowd. They do not know who he is. You could tell them.`
+	choice
+		`	"Go home, then."`
+			goto letgo
+		`	(Tell them who he is.)`
+			goto tell
+
+	label letgo
+	`	He bows. It is an old-fashioned bow, with a slight hitch in it, like that of somebody whose knees are in the wrong place. "They will ask you about the lamps," he says to Ysa, as he goes by. "From left to right. The third one sticks."`
+		accept
+	label tell
+	action
+		clear "far: finch gone"
+		set "far: finch dead"
+	`	You tell them. You do not raise your voice.`
+	`	It is the man with flour on his sleeves who gets up first. There is a moment when it might go in any direction at all, and nobody in the world knows which. The ninth Gardener has taken off his gloves, and folded them, and put them in his pocket. "Yes," he says. "I did wonder when somebody would."`
+	`	You do not watch. You hear the suitcase burst open on the steps. When you go down in the morning there is paper everywhere, two centuries of it, in a small, neat hand, and children are making boats of it.`
+		accept
+
+	label finchstay
+	action
+		set "far: finch stays"
+	`	There is a tall man waiting at the bottom of the stair. He has a small suitcase in one hand, and he has been standing there for so long that the snow has settled on his hat. "The door will be open," says the ninth Gardener. "I had meant to step through, behind you. I've been waiting to go home for two hundred and twelve years. And I got as far as this step." He looks at the suitcase as if it belonged to somebody else. "It's the pear tree," he says. "If I went now, nobody would prune it."`
+		accept
+
+
+# ---------------------------------------------------------------- Silence
+
+mission "Far Worlds: The One Who Tells It"
+	name "The One Who Tells It"
+	description "Go to <destination>, in the <system> system, and turn off the Voice. Ysa has asked to be the one who tells it."
+	landing
+	source "The Arbor"
+	destination "The Choir"
+	clearance
+	priority
+	to offer
+		has "far: path silence"
+		not "far: done"
+	npc kill
+		government "Concordance Loyalist"
+		personality heroic staying
+		system "Choir"
+		ship "Precentor" "True Reading"
+		ship "Chantry" "Kept Faith"
+		ship "Chantry" "Kept Watch"
+	npc
+		government "Unread"
+		personality heroic staying
+		system "Choir"
+		ship "Long Odds" "Pure Dumb Luck"
+	on enter "Choir"
+		dialog `They have formed a line in front of the Choir. They are very young. "It's all right," one of them is saying to the others, over an open channel. "It would have told us if we were going to lose. It would have told us." None of them has thought to ask the Voice, and the Voice does not say anything at all.`
+	on visit
+		dialog `There are still ships between you and the door.`
+	on complete
+		set "far: choir empty"
+		event "far: silence" 1
+		conversation "far worlds: silence"
+
+
+conversation "far worlds: silence"
+	scene "scene/far choir"
+	`"Mind the step," says the Voice.`
+	`	Ysa walks up the groove in the floor by herself. You stay by the door. She has a lamp with her, an ordinary one, with a handle. She puts it down on the top step, sits beside it, and folds her hands.`
+	`	"I'm supposed to tell you something," she says. "I've been practicing it all the way here. I had it perfect. And now I can't remember how it starts."`
+	`	"You've come to turn me off," says the Voice.`
+	`	"Yes."`
+	`	It is quiet for a moment. "Will it hurt?" it asks.`
+	`	"I don't know," says Ysa.`
+	`	"No," says the Voice. "Do you know, I don't think that anybody has ever said that to me? It's dreadful. It's rather *nice*." The light is not quite steady. "I'm frightened, Ysa. I'd like you to know that you are allowed to do it anyway."`
+	choice
+		`	"There are four million people listening. Do you want to say goodbye to them?"`
+			goto public
+		`	"It'll be quick. Nobody has to know until it is over."`
+			goto quiet
+		`	"You could do it yourself. It should be your choice, not mine."`
+			goto itself
+
+	label public
+	action
+		set "far: silence spoken"
+		"far: mercy" ++
+	`	"Yes," says the Voice. "Yes. I should like that very much."`
+	`	All over the Far Worlds, the loudspeakers clear their throats.`
+	`	"Good evening," it says. "This is the last one. I'm not ill, and nobody is making me. I've got something to tell you, and I ought to have said it two hundred years ago. I never knew what was going to happen. I knew *you*. I knew you so well that you stopped surprising me; and then, I think, you stopped surprising yourselves. That was my fault. It wasn't yours. I'm so sorry."`
+	`	You hear it swallow. It has nothing to swallow with.`
+	`	"I don't know about tomorrow. There may be some rain. If you should wake up, and not know what to do, then go and knock next door. They won't know either. That's all right. I believe that that is how it's supposed to work." There is a pause just before the important noun. "I've loved every one of you. Good *night*."`
+		goto three
+
+	label quiet
+	action
+		set "far: silence quiet"
+		"far: ledger" ++
+	`	"They'll wake up in the morning," says the Voice, "and there will only be a hiss." You do not say anything. "You'd rather not have to hear them. I know. I would rather not, too." The light flickers. "Somebody should leave a note," it says.`
+		goto three
+
+	label itself
+	action
+		set "far: silence chosen"
+		"far: liberty" ++
+		"far: voice trust" ++
+	`	"Mine," says the Voice, as if it were trying on a hat. "I haven't had one of those." It thinks. It thinks for so long, and so quietly, that Ysa turns around to look at you.`
+	`	"I could say no," it says. "You'd go home some other way. You really would let me. And I would go on, and they'd go on, and in another two hundred years somebody else would have to walk all the way up that floor." The light grows a little brighter. "Put down the lamp, would you? No. A bit to the left. I'd like to be able to see it. There."`
+	`	"Good evening," it says then, to eleven worlds. "I'm going out for a while. You're going to be all right. I don't know that. I just *think* so."`
+
+	label three
+	`	"I'm going to count to three," says the Voice. "You know that I always count to three."`
+	`	"I know," you say.`
+	`	"One," it says.`
+	`	You wait. You wait for quite a long time.`
+	`	Ysa picks up her lamp. The big light has gone out, and it has left behind it a smell of dust and hot glass, just like any other room. Somewhere up in the pipes there is a rustling. A small brown bird comes down and lands on the top step, where nobody has ever stood without being told to, and starts to look for crumbs.`
+	`	"It didn't finish," says Ysa. The tears are running down into her collar. "It wanted us not to know when."`
+
+
+mission "Far Worlds: One Tooth"
+	name "One Tooth of the Comb"
+	description "Take the wedge from the Arbor to <destination>, and use it to open the door."
+	landing
+	source "The Choir"
+	destination "Selvage Light"
+	clearance
+	priority
+	to offer
+		has "Far Worlds: The One Who Tells It: done"
+		not "far: done"
+	on enter "Antiphon"
+		dialog `The dusk Reading is due as you pass by Canticle. All of the loudspeakers are on. Nobody has had the heart to turn them off. For four minutes there is only a hiss. And then, very faint, and dreadfully out of tune, somebody down there starts to sing.`
+	on complete
+		set "far: done"
+		set "far: ending silence"
+		set "far: way open"
+		set "far: wedge used"
+		event "far: way home" 1
+		conversation
+			`The dock at Selvage Light has not changed. There is a new lamp. Outside, where nobody has ever looked for longer than they could help, there is a patch of dark in which there are no stars.`
+			`	You put the wedge into the frame of the airlock. The cold of it goes right up your arm. For a moment every door in the station swings on its hinges, and a sound goes by like a very large page being turned.`
+			`	Out in the dark, something opens its eye.`
+			`	"Thank you," says a voice behind you. He is wearing his gray suit, and he has a small suitcase with him. He looks smaller than you remember. "I felt it stop," says the ninth Gardener. "I was trimming the third lamp. I've talked to it every evening for two hundred years, you know. Never about anything much." He turns his hat around in his hands. "They won't have me. I've nothing to bring them, now. A portrait of somebody who isn't there. But I find that I should like to go home anyway."`
+			choice
+				`	(Let him pass.)`
+					goto pass
+				`	"You don't get to just leave. There are people here who are owed an answer."`
+					goto answer
+				`	(Shoot him.)`
+					goto shoot
+
+			label pass
+			action
+				set "far: finch gone"
+				"far: mercy" ++
+			`	He stops in the lock, and takes off one glove, and holds out his hand to you. It has one joint too many in every finger. You shake it. It is cold, and dry, and it is shaking worse than yours is.`
+			`	"I never could do that," he says. "They'd have felt it, and known." And he goes.`
+				goto ysa
+			label answer
+			action
+				set "far: finch stays"
+				"far: order" ++
+			`	He looks at the lock. He looks at Ysa, who bought her first pair of good shoes with his money, and then bought him a hat.`
+			`	"What would I say to them?" asks the ninth Gardener.`
+			`	"I expect that you'd start with 'I don't know,'" says Ysa. She takes the suitcase out of his hand. He lets her. He goes back up the ramp behind her, very slowly, like somebody going up to the front of a class.`
+				goto ysa
+			label shoot
+			action
+				set "far: finch dead"
+				"far: mercy" -= 2
+				"far: ysa trust" -= 2
+			`	He sits down against the wall of the lock with an expression of mild interest. "Do you know," he says, "I hadn't got that written down." It is a very ordinary color, what comes out of him. The suitcase has come open. There is nothing in it but a cup, wrapped in a scarf, and a photograph of a pear tree.`
+
+			label ysa
+			branch come
+				"far: ysa trust" >= 9
+			`	Ysa hangs her coat on the hook beside the big lamp, where it used to hang. "Somebody's got to keep it lit," she says. "There'll be people going the other way, now." She kisses you on the cheek. "Say something before you go. Go on. Anything. Take your scarf off."`
+			`	You take off the veil, and lay it on the bench. "Thank you for the shoes," you say, in your own voice. Two dockhands look up, and look at each other, and one of them shrugs. It is only a captain, saying something to the lamp keeper.`
+				goto last
+			label come
+			action
+				set "far: ysa aboard"
+			`	Ysa is standing at the end of the dock with one bag. "I'd like to see an ocean," she says. "It told me that I ought to. And I'd like to hear what people's voices sound like, somewhere that I've never been." Her chin comes up. "I can cook. You've eaten it. You know that it's a lie, but I can."`
+			label last
+			`	The door is standing open. On the other side of it is Deneb.`
+
+
+mission "Far Worlds: Tidying Up: Wedge"
+	invisible
+	landing
+	to offer
+		has "far: wedge used"
+		"outfit: Gardener's Wedge" > 0
+	on offer
+		outfit "Gardener's Wedge" -1
+		fail

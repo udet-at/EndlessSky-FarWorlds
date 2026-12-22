@@ -1,0 +1,281 @@
+# Far Worlds - act two: those who watch.
+
+mission "Far Worlds: Be Seen"
+	name "Be Seen"
+	description "Lucan Sey wants you to go to <destination>, in the <system> system, buy one sack of grain at noon, and look worried. That is all."
+	landing
+	source "The Exchange"
+	destination "Contango"
+	clearance
+	to offer
+		has "Far Worlds: Lead: The Exchange: done"
+		not "far: war"
+	to fail
+		has "far: war"
+	on offer
+		conversation
+			`Sey has had lunch laid out on the balcony. It is very good. You are at the table by the rail, where three thousand people can see you eat it.`
+			`	"It is really very simple," he says. "Go to Contango. At noon, on the north wharf, buy one sack of grain. Pay in cash. Look at the sky once, as though you did not like it. Then come away. You needn't say a word."`
+			choice
+				`	"What does that do?"`
+					goto what
+				`	"What do I get for it?"`
+					goto get
+				`	"I'm not in the mood for lunch."`
+					defer
+
+			label what
+			`	"By itself? Nothing whatever," says Sey, buttering a roll. "It is one sack."`
+			`	Ysa puts down her fork. "He's going to be long on grain by eleven o'clock," she says.`
+			`	"I was long on grain by the soup," says Sey.`
+				goto accept
+
+			label get
+			`	"A share. I always give shares; people take so much better care of things that they own a piece of. And an introduction." He dabs at his mouth. "You are not the only person ever to have come from outward, you know. You are only the most recent."`
+
+			label accept
+			choice
+				`	"One sack of grain."`
+					accept
+				`	"Find another umbrella."`
+					defer
+	on accept
+		log "People" "Lucan Sey" `A broker on the Exchange, with a narrow face and very good shoes. He noticed me within nine hours of my arrival, purely by the way that prices moved. He has never told me a lie. I find that I do not trust him any the more for it.`
+		log "Factions" "The Exchange" `They trade in the few minutes before everybody else knows. What other people do for the love of the Voice, or the hatred of it, they do for four percent.`
+	on complete
+		"reputation: Far Exchange" += 5
+		conversation
+			`At noon, on the north wharf, you buy one sack of grain. You pay in cash. You look up at the sky. It is an ordinary gray sky, and all the same you find that you do not much like it.`
+			`	A boy on a bicycle has stopped to stare at you. Then he is pedaling, hard.`
+			`	By a quarter past there are two men on the wharf with notebooks. By half past there are forty. At ten to one, the big board above the harbor office, which has shown the same price for grain since spring, gives a click, and changes. Then it changes again. After that it does not stop changing, and it makes a noise like a playing card in the spokes of a wheel.`
+			`	You sit on your sack, and watch people carry other sacks into sheds, and lock the doors.`
+			`	Sey calls at three. "Eleven percent," he says. "It is quite the loveliest thing that I have ever seen. Everybody thinks that you know something! Your share is seven hundred thousand credits. I ought to mention, in the interest of candor, that a purchasing agent from Lantern was at the counter when the price went. He has gone home without buying. I don't think that he can come back."`
+			choice
+				`	"Send me the money."`
+					goto keep
+				`	"Take my share, buy the grain back, and send it to Lantern."`
+					goto give
+				`	"Keep the money. I want everything that you have on the other captain."`
+					goto trade
+
+			label keep
+			action
+				payment 700000
+				set "far: famine"
+				"far: ledger" += 2
+				"far: ambition" ++
+				"far: static" ++
+				"far: ysa trust" --
+				event "far: famine" 3
+			`	"Done," says Sey, and it is. "I do like you."`
+			`	You take the sack back to the ship with you, since you have paid for it. Ysa looks at it. "How many people does one of those feed?" she asks. You tell her that you do not know. She nods, and goes and works it out, and writes the figure in pencil on the galley wall, where you will see it every time that you make coffee.`
+				goto end
+
+			label give
+			action
+				set "far: fed lantern"
+				"far: mercy" += 2
+				"far: liberty" ++
+				"far: static" ++
+				"far: ysa trust" += 2
+				"reputation: Far Verge" += 20
+				event "far: bread" 3
+			`	There is a pause on the line. It is the first time that you have known Lucan Sey to need one.`
+			`	"You want me to buy at the top," he says slowly, "and give it away. Out loud. In front of everyone." You hear him get up and walk about. "Do you know, I haven't the faintest idea what that will do to the market. Nobody has ever done it. It might be a catastrophe." He sounds like a man looking over the edge of a very tall building, and leaning out a little. "I'll have it loaded by five."`
+			`	The board above the harbor stops, and shudders, and goes blank. All along the wharf, people look at one another. Then a docker puts down the sack that he was carrying into a shed, scratches his head, and starts to carry it out again.`
+				goto end
+
+			label trade
+			action
+				set "far: famine"
+				set "far: sey favor"
+				"far: ambition" ++
+				"far: clues" ++
+				"far: static" ++
+				event "far: famine" 3
+			`	"Better and better," says Sey. "You have understood what money is." A folder arrives by courier within the hour. It contains eleven years of receipts: rent, whiskey, whiskey, a lawyer, whiskey, a bond. And a page of transcript, quite short, marked with the seal of the Choir.`
+			`	"The Voice said: What did you do about the wrench?" you read. "The stranger said: What wrench?"`
+			`	Out on the wharf they are still locking the doors.`
+
+			label end
+			`	"As to that introduction," says Sey. "His name is Ansel Roake. He came out of nowhere eleven years ago, and told everybody who would listen that he was the Voice's own true self. Nobody would. He took it badly. I hold a small part of his debt. The rest of it is holding him."`
+
+
+mission "Far Worlds: The Other Captain"
+	name "The Other Captain"
+	description "A man named Ansel Roake came to the Far Worlds from outside, eleven years before you did. He is working off his debts in the sulfur fields on <destination>, in the <system> system."
+	landing
+	source "Contango"
+	destination "Forfeit"
+	clearance
+	to offer
+		has "Far Worlds: Be Seen: done"
+		not "far: war"
+	to fail
+		has "far: war"
+	on complete
+		set "far: met roake"
+		"far: clues" ++
+		conversation
+			`They bring him to a pleasant room with a picture on the wall where the window ought to be. He is about fifty. The sulfur has got into the creases of his hands and turned them yellow. He looks at your boots, your jacket, and the cut of your collar, and then he starts to laugh.`
+			`	"Oh, no," says Ansel Roake. "Oh, you poor bastard. Those are Sayari boots. How is it? Is it still there? Who won the war?"`
+			choice
+				`	(Tell him who won.)`
+				`	"Which war?"`
+			`	He listens with his eyes shut. You realize after a while that he is not listening to the news. He is listening to the names of the places.`
+			`	"How many letters did you get?" he says.`
+			`	"Three."`
+			`	"I got three. Mine was a teacup. 'It is going to fall off the shelf at nine minutes past.' I caught it." He holds out his yellow hand, and closes it around nothing. "I was so proud of that. I went through ten of their damn questions, and I finished up in that chair, and they told me that I was what was left over. Then they put me through the door. And I get here, and there's this Voice." He looks at the collar on your throat. "It isn't mine. I thought that it would be. It isn't mine at all."`
+			`	"It asked you a question."`
+			`	"It asked me about a wrench." He leans across the table. "Listen. I've had eleven years to think about this, and nothing else to do but shovel. They didn't care what I answered. They were writing down *how I got there*. You see? They asked me. And then I think that they went away and asked something else the same questions, to see whether it would say the same. And whatever it was, it didn't. Mine didn't take." He is not laughing at all now. "I think that yours did."`
+			`	The clerk with the kind face has come back in. "The bond stands at four hundred thousand credits," she says. "We do also accept information."`
+			choice
+				`	(Pay it: 400,000 credits.)`
+					goto buy
+					to activate
+						"credits" >= 400000
+				`	(Break him out.)`
+					goto break
+				`	"What sort of information?"`
+					goto betray
+				`	(Leave him here.)`
+					goto leave
+
+			label buy
+			action
+				payment -400000
+				set "far: roake freed"
+				set "far: roake bought"
+				"far: mercy" += 2
+				"far: ysa trust" ++
+			`	She stamps a form, and then another form. "He is all yours," she says.`
+			`	"I'm his own," says Roake. But he says it quietly, and on the way out he stops in front of the sign at the gate, and reads the whole thing from top to bottom, moving his lips.`
+				goto freed
+
+			label break
+			action
+				set "far: roake freed"
+				set "far: roake broken out"
+				"far: liberty" ++
+				"far: defies" ++
+				"far: ysa trust" ++
+				"reputation: Far Exchange" -= 10
+			`	It is a comfortable building, designed to reassure visitors. It has very thin walls. You are through the picture and across the yard before the clerk has finished saying "Oh, but," and Roake runs like a man of twenty, whooping, with his bootlaces flying.`
+			`	A siren starts. It has a soothing tone. "Please return to the reception area," it says. "You are not in any trouble."`
+				goto freed
+
+			label betray
+			`	The clerk turns over a page. "There is a standing inquiry about a certain former Cantor," she says. "The Concordance would like to know who has been hiding her, and where. It need not be you who told us. It never is."`
+			`	Ysa is outside, by the ship, arguing with somebody about the docking fee.`
+			choice
+				`	(Tell her about the lamp room, and the people who kept it secret.)`
+					goto sell
+				`	(Leave him here.)`
+					goto leave
+
+			label sell
+			action
+				set "far: roake freed"
+				set "far: ysa betrayed"
+				"far: ledger" += 2
+				"far: ambition" ++
+				"far: ysa trust" -= 3
+				"reputation: Far Verge" -= 10
+			`	You tell yourself that she does not live there any more. You give them a berth number, and the name of a man who mends rope. The clerk writes it all down in a beautiful clear hand, and thanks you, and stamps a form.`
+			`	Ysa finds out in nine days. There is a new keeper at Selvage Light, and he does not know anybody. She does not shout. She asks you what you got for them. When you tell her, she nods, as though that were about what she would have guessed.`
+
+			label freed
+			`	He stands on your ramp for a long time with his hand on the hull. "She smells like home," says Roake. "It's the coolant." He wipes his face with his sleeve. "I'll get myself a berth on Margin. I'm not fit to be on a ship with people. But if you find a way, Captain. If there's a door. You come and get me. You don't leave me here. You hear?"`
+				goto end
+
+			label leave
+			action
+				set "far: roake left"
+				"far: ledger" ++
+				"far: mercy" --
+			`	He sees it in your face before you say it. "No," says Roake. "No, no, that's all right. I'd have to think about it, too." They take him out by the other door. You can hear him in the corridor, telling somebody, in high good humor, that the Spica Raceway is still there. "Can you believe it?" he says. "It's all still there!"`
+
+			label end
+			`	Those were not letters, you think. They were a mold.`
+				to display
+					has "far: read another letter"
+			`	You were not being tested, you think. You were being copied out.`
+				to display
+					not "far: read another letter"
+
+
+mission "Far Worlds: The Patient Buyer"
+	name "The Patient Buyer"
+	description "Somebody has been buying up every scrap of information about captains from outside. Lucan Sey has traced the purchases, and will only discuss it in person, on <destination>."
+	landing
+	source "Forfeit"
+	destination "The Exchange"
+	clearance
+	to offer
+		has "Far Worlds: The Other Captain: done"
+		not "far: war"
+	to fail
+		has "far: war"
+	on offer
+		conversation
+			`There is a message from Lucan Sey. It is longer than his messages usually are.`
+			`	"I tried to buy the rest of the Roake file this morning, purely as a precaution. It had been sold. So had the copy. So had my own copy, which I keep in my own safe. It seems that I sold it myself, eleven years ago, to a client whom I have no recollection of. I have a very good memory, Captain. It is what I do. I don't care for this in the least. Please come to dinner."`
+				accept
+	npc evade
+		government "Concordance Loyalist"
+		personality nemesis hunting
+		system
+			distance 1 2
+		to spawn
+			has "far: roake broken out"
+		ship "Long Odds (Exchange Hire)" "Final Notice"
+		ship "Arbitrage" "Net Position"
+		on encounter
+			dialog `"This is the 'Final Notice,'" says a pleasant voice on the radio. "Please don't be alarmed. We are only here about a small matter of trespass, property damage, and one missing person valued at four hundred thousand credits."`
+	on fail
+		set "far: exchange done"
+		"far: threads" ++
+	on complete
+		set "far: exchange done"
+		set "far: finch suspected"
+		"far: threads" ++
+		"far: clues" += 2
+		conversation
+			`Sey has not laid the table. He has covered it with ledgers. Some of them are so old that the leather comes off on your hands.`
+			`	"Somebody buys rumors," he says. "There is nothing odd about that; I buy rumors. But this one only ever buys one kind. 'A light seen beyond Selvage.' 'A stranger with an odd accent.' 'A child who dreams about a wrench.' Always through a third party. Always a fair price. Never once late." He opens the oldest book, and turns it around so that you can read the date. "Two hundred and twelve years ago. And here is last week. It is the same client."`
+			`	"A family. A society of some sort."`
+			`	"That is what I should say. I would like very much to say it." He lays two receipts side by side. One is brown, and the other is white. Both are signed, in place of a name, with a small, neat hexagon. "I had these looked at by a woman who authenticates paintings. It is the same *hand*."`
+			`	He pours himself a drink. The bottle rattles against the glass.`
+			`	"All the payments clear through a single account," says Lucan Sey. "It is for the upkeep of a roof. It belongs to the archive on Colophon."`
+			choice
+				`	"I'll deal with it. I'd be grateful if this went no further."`
+					goto quiet
+				`	"You asked me what I was worth. Would you like to hear what my voice sounds like?"`
+					goto show
+
+			label quiet
+			action
+				"far: order" ++
+				payment 90000
+			`	"Oh, I have already forgotten it," says Sey. "I seem to have a gift for that." He slides an envelope across the ledgers. "Expenses. If you should find out how it was done to me, I would consider it a kindness to be told. I check the safe every night now. I'm not at all sure what I'm checking for."`
+				goto end
+
+			label show
+			action
+				set "far: sey knows"
+				"far: ambition" += 2
+				"far: static" ++
+				"far: ysa trust" --
+				payment 150000
+			`	"Don't," says Ysa. You take off the veil.`
+			`	"Good evening," you say. "It will be a clear night on the Exchange."`
+			`	Sey puts down his glass with enormous care. In the lighted cylinder below the balcony, two or three brokers have looked up from their books and are gazing about them. He listens until the last of the echo is gone. He does not kneel. You can see him adding, column after column, faster and faster, until he comes to the bottom of the page. And his face, for a moment, is that of a small boy who has found the door of the sweet shop unlocked.`
+			`	"Eleven worlds," says Lucan Sey softly. "And they already do as you say. Oh, my dear Captain. You don't want to go *home*."`
+
+			label end
+			`	The archive on Colophon. An archivist who never shakes hands. You find that you are trying to remember whether you ever actually saw him take a sip of that tea.`
+				to display
+					not "far: saw the cup"
+			`	The archive on Colophon. An archivist who never shakes hands. A row of used cups on a shelf, every one of them with a dark ring just below the brim, where somebody had let it go cold.`
+				to display
+					has "far: saw the cup"

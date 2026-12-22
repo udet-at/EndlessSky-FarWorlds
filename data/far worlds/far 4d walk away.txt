@@ -1,0 +1,17 @@
+# Far Worlds - what happens behind you if you walk away.
+
+mission "Far Worlds: Behind You"
+	invisible
+	landing
+	source
+		attributes "far worlds"
+		not planet "The Arbor"
+	to offer
+		has "far: ending walk away"
+	on offer
+		conversation
+			`You are walking back to the ship when the loudspeakers come on. It is the ordinary time for it. You go on walking.`
+			`	"Good evening," says your voice. "Somebody has gone home today. I'd like us all to wish them well." It is quite steady. You would have to know it as well as you do in order to hear anything at all. "I asked if I could go, too. It was a silly thing to ask. I've got a great deal to do here."`
+			`	There is a short pause.`
+			`	"I didn't see it," the Voice says. "I would like to put that on the record. I thought that they would stay. I really did think so. I was quite *sure*."`
+				decline
