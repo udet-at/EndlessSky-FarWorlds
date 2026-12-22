@@ -32,6 +32,7 @@
 #include "PilotProfile.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
+#include "Politics.h"
 #include "PluginManager.h"
 #include "Port.h"
 #include "Preferences.h"
@@ -70,6 +71,7 @@ struct Persona {
 	double loseEscort = 0.;     // chance that a ship to be saved is lost
 	double skipOptional = 0.;   // chance to ignore an optional mission for a while
 	double deferChance = .1;
+	set<string> shun;           // planets to stay away from until the war
 	double abortChance = 0.;    // chance, at each step, to abort a story mission
 	int finalDays = 420;
 	bool rush = false;          // go straight for the main line when it is available
@@ -306,7 +308,9 @@ public:
 		player.Load(path, pilot);
 		where = "load"; player.Land(ui); Drain();
 		string b = snap(); ++saves;
-		if(a != b) { Problem("save/load mismatch"); ofstream("before.txt") << a; ofstream("after.txt") << b; }
+		// A mission that is about to fail does so while the game is being loaded, and may set conditions as it goes.
+		if(a != b && !failing.empty()) T("(differs after loading, because a mission failed)");
+		else if(a != b) { Problem("save/load mismatch"); ofstream("before.txt") << a; ofstream("after.txt") << b; }
 		if(errorsLogged != before) Problem("errors while loading a save");
 		Offers();
 		return true;
@@ -413,10 +417,11 @@ public:
 
 	// ---- the main loop ----
 	bool Main(const string &n) const { return !n.compare(0, 11, "Far Worlds:"); }
+	bool Shuns(const Planet *pl) { return p.shun.contains(pl->TrueName()) && !C("far: war"); }
 	const Mission *NextMission() {
 		vector<const Mission *> v;
 		for(const Mission &m : player.Missions()) {
-			if(!Ours(m) || !m.Destination() || !m.IsVisible()) continue;
+			if(!Ours(m) || !m.Destination() || !m.IsVisible() || (Shuns(m.Destination()) && m.TrueName() != "Far Worlds: Taken")) continue;
 			if(m.TrueName() == "Far Worlds: The Way Back" && !C("far: way open")) continue;
 			if(m.Destination() == player.GetPlanet() && NpcTarget(m) == nullptr && R() < .5) continue;
 			v.push_back(&m);
@@ -442,7 +447,7 @@ public:
 		if(C("Far Worlds: Letter Two: done") && !C("far: met the pug") && R() < .4 && Go(GameData::Planets().Get("The Parlor"))) return;
 		for(int i = 0; i < 20; ++i) {
 			const string &n = list[rng() % list.size()]; const Planet *pl = GameData::Planets().Get(n);
-			if(pl == player.GetPlanet()) continue;
+			if(pl == player.GetPlanet() || Shuns(pl)) continue;
 			if(Go(pl)) return;
 		}
 	}
@@ -515,6 +520,7 @@ int main(int argc, char *argv[])
 			else if(c.Token(0) == "lose") q.loseEscort = c.Value(1);
 			else if(c.Token(0) == "abort") q.abortChance = c.Value(1);
 			else if(c.Token(0) == "skip") q.skipOptional = c.Value(1);
+			else if(c.Token(0) == "shun") for(int i = 1; i < c.Size(); ++i) q.shun.insert(c.Token(i));
 			else if(c.Token(0) == "days") q.finalDays = c.Value(1);
 		}
 		ps.push_back(q);

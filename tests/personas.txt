@@ -181,3 +181,23 @@ persona "drifter"
 persona "dawdler"
 	noise 3
 	skip .55
+# Keep away from somebody altogether.
+persona "never-met-quill"
+	noise 3
+	shun "Whim"
+persona "never-met-achterberg"
+	noise 3
+	shun "Canticle"
+persona "hermit"
+	noise 3
+	shun "Whim" "Canticle" "The Exchange"
+persona "pell-aboard"
+	noise 1
+	want `pell divert` -30
+	want `pell refused` -30
+	shun "The Quiet House"
+persona "pell-diverted"
+	noise 1
+	want `pell divert` 30
+	want `pell refused` -30
+	shun "Whim"

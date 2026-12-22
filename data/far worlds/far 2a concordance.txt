@@ -114,6 +114,7 @@ mission "Far Worlds: The Unforeseen"
 		or
 			has "far: war"
 			has "far: pell divert"
+			has "far: pell free"
 	on offer
 		conversation
 			`Achterberg is waiting at the foot of your ramp. He is holding a small girl by the mitten. She is about eleven, with a serious face and one untied bootlace, and she is examining your ship as though she might make an offer for it.`
@@ -262,7 +263,9 @@ mission "Far Worlds: Somewhere Unwritten"
 		has "far: pell divert"
 		not "far: war"
 	to fail
-		has "far: war"
+		or
+			has "far: war"
+			has "Far Worlds: Taken: active"
 	on fail
 		set "far: pell free"
 		dialog `There are warships in every lane now. A lamplighter heading outward offers to take Pell the rest of the way to Whim, and she decides that a ship with an eye in it is worth seeing. She shakes your hand. She has left her notebook in the galley, where you will find it: the last page says "Ask <first> what they are afraid of."`

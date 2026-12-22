@@ -54,6 +54,13 @@ mission "Far Worlds: Taken"
 					has "far: roake left"
 			label dest
 			`	They have taken her to the Quiet House.`
+			branch pellaboard nopell
+				"Far Worlds: The Unforeseen: active" > 0
+			label pellaboard
+			action
+				set "far: pell free"
+			`	Pell is standing in the doorway of the galley. She has put a saucer on top of Ysa's cup, to keep it warm. "That's where I was going," she says. "I don't think that I ought to, now." An hour later a lamplighter who is taking his own children out to Cairn says that he has room for one more. She gives you a page out of the notebook. It has her name on it, and an address that is mostly question marks. "That's for when you've got her back," says Pell.`
+			label nopell
 			`	The envelope is still lying on the pilot's seat. "Kindly do not open this until you have decided what is to be done about Mr. Roake."`
 			choice
 				`	(Leave it sealed.)`
@@ -283,13 +290,6 @@ mission "Far Worlds: Evensong"
 			`	The third has no name on it. There is a lot of noise in the background. "This is the ward sister at Vesper General," says a woman's voice. "We've got three ships, and we've loaded everybody who can't walk. We're painted white. It doesn't seem to be helping. If there's anybody at all up there who isn't on a side, we should be very glad to hear from you."`
 				to display
 					has "far: convoy lost"
-			branch pellaboard nopell
-				"Far Worlds: The Unforeseen: active" > 0
-			label pellaboard
-			action
-				set "far: pell free"
-			`	"I suppose that I'm not going to the Quiet House, then," says a small voice behind you. Pell has been listening to all three. "There won't be anybody to sit next to me. They'll all be here." An hour later a lamplighter who is taking his own children out to Cairn says that he has room for one more. She gives you a page out of the notebook. It has her name on it, and an address that is mostly question marks.`
-			label nopell
 			choice
 				`	(Hold the line with the Concordance.)`
 					goto order
